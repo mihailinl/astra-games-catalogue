@@ -3,13 +3,143 @@
   "signatures": [
     {
       "key_id": "astra-games-2026a",
-      "sig": "UcOjeEL5Vt6/yiZKvz1jOcbSztFz1qWNkA/uCVY6qhZrJGPyQlYukQNt4xVKPznkudVMkZKMR4FXilpzLPj7BQ=="
+      "sig": "6PkLvHhkHnRMaTM0F3bXGrW1aoMRGP2UPBKmB+G/Gf9roiYw6/CAUUVFX7XxA2HOSwGMJLnlrAOqBxbYyIT/CA=="
     }
   ],
   "signed": {
     "anticheat": [],
     "engine_codes": {},
     "entries": [
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
+              "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": false,
+        "content": [
+          {
+            "credit": "KnlCE",
+            "kind": "animations",
+            "licence": "MIT",
+            "licence_source": "declared",
+            "path": "packs/knlce.valheim-actions.astrapack",
+            "sha256": "a5fcd35b69e7063688585bebc85dd66e282c10e562bcba37d980161330ab5fb9",
+            "title": "Valheim: work, fight, rest"
+          }
+        ],
+        "content_confirmed": {
+          "market.rights.animations": 1
+        },
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [
+          "F_CONTENT_LICENCE_DECLARED"
+        ],
+        "foundation": null,
+        "id": "KnlCE/valheim",
+        "kind": "integration",
+        "licence": "MIT",
+        "link": {
+          "context": true,
+          "digest": "d3f4c11809c571cb3702c7b801276361ab24bcdab4c0b61e2ce55192ddefd7ea",
+          "game_tools": 4,
+          "knowledge_digest": "c06fd1abda0a24c87f5bba347b51cba43e066aa3551e4dab3757128263e0ef80",
+          "knowledge_licence": "CC0-1.0",
+          "low_tools": 10,
+          "shares_other_players": false,
+          "skill_digest": "6920ce9eeba672173dc6af0bf8e18e6e8c8d4b9a449f27ce3ee0b3e97e828146",
+          "speaks": true,
+          "talk": false
+        },
+        "min_astra": "0.2.8",
+        "notes": {},
+        "publisher": {
+          "account": "KnlCE",
+          "repo_id": 1472004467,
+          "repo_owner_id": 114572819
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {
+          "astra/context.json": "f212a5674d1a0a6ca21d9784cea2d1211d58aea074f7975dfa2a5896ea30d2bc",
+          "astra/events/goal_reached.json": "fec247abfb4e8f787311a733a35b1814ab495b863bad90b649b60d29d1f8e53c",
+          "astra/events/player_died.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/player_fell.json": "e831d57b740c7f04a2b1827e5907d57e269795c28e2dea051607cffabb785d53",
+          "astra/events/player_hurt.json": "32f90260ef4e5be5433bcd14048b4325ca03da870508616a6776a29465b2203c",
+          "astra/events/player_revived.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/session_ended.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/session_started.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/work_ended.json": "b622fc677c4d0c8400659ede91c75f7ac3606bb70a32246a445b37c73e07f0fc",
+          "astra/tools/bag_contents.json": "03dba3bd58206ba67d8afe9b028416a52c013051a0606dd261b01fe9222f9f42",
+          "astra/tools/bag_contents.result.json": "937c2cb3a5b89e0e2e37fd447d533abe4373c023017c9451efbc9e3ea816bbaa",
+          "astra/tools/enemies_nearby.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/enemies_nearby.result.json": "20c48a82355efc9483671840407b887bd56ab3915e30cf20a96a94cac6a02187",
+          "astra/tools/fight.json": "8fe5ad4107a9511a4af70390ddf6111f4e7c0853822ea3b1e996cbad577a9545",
+          "astra/tools/fight.result.json": "f92248760f337739f9d0cfb85052f70ef574ca679e34f37f03607ccddec72d05",
+          "astra/tools/gather.json": "a5457b286fd29edbd28b075cfdd08a8084c58605f52ad8919ef3da16e53cc1fd",
+          "astra/tools/gather.result.json": "f0b6aabc95cf354647f5fc26ab3813003b44362ee8ae4b804d60582b76ea1b04",
+          "astra/tools/get_status.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/get_status.result.json": "3aeb5b8387dc53cdad4ac0b227b92e48a30bd637ebb215999afd0c9e912c73d9",
+          "astra/tools/give.json": "d420a6b9ff95125e486aeb07d7823bebffe6d0c2c358f853d247ccf0256dbd89",
+          "astra/tools/give.result.json": "104fc8523c5cde1393fe759cc9e96c757a59457110180d65a0860a9e9ada473e",
+          "astra/tools/look_at.json": "89ff2fdd64276edf57743a3f44c0ac71ebdd044975d607fab113b68de67c7197",
+          "astra/tools/look_at.result.json": "fabafb5cfa24eaa9076dc79933ec1a375d3780190bae81764fb2bf413824c92f",
+          "astra/tools/map_pin_add.json": "239010fcc61ddb178bc6893c3cefce58fe6d380e540563a3f7c94990a68bc35b",
+          "astra/tools/map_pin_add.result.json": "20e47c4afa3a48cf8c560bec91d0d416f9eb47ed7877a804a73604b714c9931f",
+          "astra/tools/map_pin_remove.json": "4992dcc1847ac0dcbc810ff5796a3efc19e7dafcf5c6cd267409eff43704048c",
+          "astra/tools/map_pin_remove.result.json": "11acdaf1089bd094519f2c310c91bd02052dbaa13da280009a052ca827c1f301",
+          "astra/tools/move.json": "3a559012da1c022ff15d6ed51a6f1c29d635e947da22f31962ed79a7fd279408",
+          "astra/tools/move.result.json": "c5bfd790ce5e852280780c565f56102c72027533587c6565916a824c73755165",
+          "astra/tools/say_bubble.json": "a0518ea2d6fa7462d73c775e43aedf51e0e817e73a9591e9898b9ecbc3cae855",
+          "astra/tools/say_bubble.result.json": "127882736c9713b159bc74a49d61fe1a0480d50cf52ab84aff44f8c47e392eb9",
+          "astra/tools/stop_work.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/stop_work.result.json": "6d09f2a141da5c586f7a1c33621461b4d104b4600255a80dc473fe2d22129aec",
+          "astra/tools/take.json": "4c160e9c8c5826fb18cc6e88e4bd437325b88119f6e02ffaa53648bba47718d7",
+          "astra/tools/take.result.json": "b7bfe8c7da016d2e34788d37e70ca94cbaca6e6c55acfce0c3a37c8a65032fa3",
+          "astra/tools/time_until_night.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/time_until_night.result.json": "8b71aef37c4d79700b1ffc59aa62388d36959c16a8d9c48867f1208780c01e10"
+        },
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "7e03b2050601255538479f09648725f8e5677844",
+          "event": "push",
+          "host": "github.com",
+          "release_tag": "v0.2.9",
+          "repo": "KnlCE/astra-valheim",
+          "repo_id": 1472004467,
+          "repo_owner_id": 114572819,
+          "sha256": "31da42d95a9607e12711731dfb0e5e25250f89224eec0de069abec9dd27ca203",
+          "size": 1053973,
+          "workflow_path": ".github/workflows/release.yml"
+        },
+        "supersedes": [],
+        "target": {
+          "exe": "valheim.exe",
+          "id": 892970,
+          "store": "steam"
+        },
+        "version": "0.2.9"
+      },
       {
         "built_on": null,
         "capabilities": [
@@ -275,9 +405,9 @@
         "version": "0.2.1"
       }
     ],
-    "expires_at": 1796497010,
+    "expires_at": 1796516727,
     "games": [],
-    "issued_at": 1795892210,
+    "issued_at": 1795911927,
     "key_id": "games-current",
     "loaders": [
       {
@@ -287,6 +417,6 @@
       }
     ],
     "schema": "astra.games.index/1",
-    "serial": 1795892210
+    "serial": 1795911927
   }
 }

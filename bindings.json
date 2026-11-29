@@ -62,5 +62,12 @@
     "first_party": true,
     "repo_id": 1427110216,
     "repo_owner_id": 193032699
+  },
+  "1472004467": {
+    "account": "KnlCE",
+    "binding_token": "GeqR23vBqtXbSQmINHM__LS1VEHzB6gGMYD1q17XCQY",
+    "bound_at": 1795911927,
+    "repo_id": 1472004467,
+    "repo_owner_id": 114572819
   }
 }
