@@ -987,5 +987,189 @@
       "released_at": 1796238960,
       "status": "listed"
     }
+  },
+  {
+    "entry": {
+      "built_on": null,
+      "capabilities": [
+        "companion.presentation"
+      ],
+      "changes": {
+        "config_writes": true,
+        "game_files": [
+          {
+            "loader": "allowlisted",
+            "path": "winhttp.dll",
+            "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+          },
+          {
+            "loader": "none",
+            "path": "doorstop_config.ini",
+            "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+          }
+        ],
+        "launch": true,
+        "profile_files": true
+      },
+      "code_changed": false,
+      "content": [],
+      "descriptor": null,
+      "descriptor_sha256": null,
+      "engine_versions": null,
+      "flags": [],
+      "foundation": null,
+      "id": "wer195458-alt/valheim-friend",
+      "kind": "integration",
+      "licence": "MIT",
+      "link": {
+        "context": true,
+        "digest": "f69781b612cc48cb9d35336c9b945fea5ae1c016305044ea89e3e3a269316866",
+        "game_tools": 2,
+        "knowledge_digest": null,
+        "knowledge_licence": null,
+        "low_tools": 6,
+        "shares_other_players": false,
+        "skill_digest": "c055010eee84197a43dfe7ed60570f77aa23105ce9f4bdc98018ad6faf7fde0b",
+        "speaks": true,
+        "talk": false
+      },
+      "min_astra": "0.2.8",
+      "notes": {},
+      "publisher": {
+        "account": "wer195458-alt",
+        "repo_id": 1486340447,
+        "repo_owner_id": 365791510
+      },
+      "review": "unchecked",
+      "schema": 1,
+      "schema_digests": {
+        "astra/context.json": "58ee6ce9e8862c77d8b1063ab094b3f08576a37c5342726a01df05423d85ad3a",
+        "astra/events/goal_reached.json": "78cff0537516cc9af25e2a880acc0b62bd0010033a2da4450751d89adef56e99",
+        "astra/events/player_died.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/player_hurt.json": "5fe1fa181f7fc2cc45fba04b26bb072dbb6448c70baf52a1e7727efc9b3f34a6",
+        "astra/events/player_revived.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/session_ended.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/session_started.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/work_ended.json": "24924dc9359b53bf4ad376685e02dd262ab33c634f9d1e56b416e770b01f3b95",
+        "astra/tools/enemies.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/enemies.result.json": "fbe8b0a76da8c5b3cbab6e9cde6454807091074a7c2ca3ed8c3e6bce956575b5",
+        "astra/tools/fight.json": "08812562c427672317072b624887ee21b349e436f4e8e33bc39e331fa0978d8b",
+        "astra/tools/fight.result.json": "08812562c427672317072b624887ee21b349e436f4e8e33bc39e331fa0978d8b",
+        "astra/tools/gather.json": "4b43f8ce2129e69214e4e5e0ba211162c3a8e9a24122578a90578e5c4d75d0ec",
+        "astra/tools/gather.result.json": "4b43f8ce2129e69214e4e5e0ba211162c3a8e9a24122578a90578e5c4d75d0ec",
+        "astra/tools/look_at.json": "91f79b38b82b3a0130ea1f765bc3c66332f532301f2c9284f1e7f010116e9037",
+        "astra/tools/look_at.result.json": "e43233e3219b3f43417f70526110abc945cdefc8330f65f2d505fcfccee42566",
+        "astra/tools/move.json": "392935a940724573c063137a3bdf2e81f727b5cdb7fc8be6903e704c3333f796",
+        "astra/tools/move.result.json": "392935a940724573c063137a3bdf2e81f727b5cdb7fc8be6903e704c3333f796",
+        "astra/tools/say.json": "31f3d9c0df281065ba1544c4bb88d7d66c2f90913be12c91ef7a7859cbf7092f",
+        "astra/tools/say.result.json": "52cd68d07479400ee2e920c3c33d942c1ce29cb187b946772f1df23af49d4e3b",
+        "astra/tools/status.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/status.result.json": "3f6f3367e0b5cf2fc5a526279ab48360bddecb1dbe30cecd719037fca38a0fc7",
+        "astra/tools/stop_work.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/stop_work.result.json": "d0cd941dbb40354bb70174ea85f65670fd451570dd29aec06332484f8671114e"
+      },
+      "sdk": null,
+      "shares_other_players": false,
+      "source": {
+        "asset": "astra-gi.zip",
+        "commit": "5b1afc98342e07b4e3a9a22bedf86ea5b220bedc",
+        "event": "push",
+        "host": "github.com",
+        "release_tag": "v0.1.3",
+        "repo": "wer195458-alt/AstraValheimFriend",
+        "repo_id": 1486340447,
+        "repo_owner_id": 365791510,
+        "sha256": "77d6ca74e6a157d7f53493d95d3f8530451ffbf7695886e82da1cf8da2a3fa01",
+        "size": 897303,
+        "workflow_path": ".github/workflows/release.yml"
+      },
+      "supersedes": [],
+      "target": {
+        "exe": "valheim.exe",
+        "id": 892970,
+        "store": "steam"
+      },
+      "version": "0.1.3"
+    },
+    "meta": {
+      "accepted_at": 1796603698,
+      "files": {
+        "BepInEx/core/0Harmony.dll": "1a21cc03424fc82c3dd1346905d16494536b9595ae4162228d99fb7c285c1031",
+        "BepInEx/core/0Harmony.xml": "d1f02fc3ada3a13da307de421225bfe56ebe24064370980979391c4be021672f",
+        "BepInEx/core/0Harmony20.dll": "c755a5ab2712915a32f9a850d580a8c1b70ff1653bc76600f2767aa8ffccc663",
+        "BepInEx/core/BepInEx.Harmony.dll": "00c8f2ac48593e4d45ce4eb26ce4e68b18113c5c489b38b8bf0850f65830d601",
+        "BepInEx/core/BepInEx.Harmony.xml": "a04fedf08f7c81f5d01aba6f2840a7ffce50b79bbd24587d8dbe69ab73971d29",
+        "BepInEx/core/BepInEx.Preloader.dll": "55d3895351a9d16b63b6f35f1c01b44ac650979e853d0bd3a442b92a082af64f",
+        "BepInEx/core/BepInEx.Preloader.xml": "33275b2783b7b99495a02c098ee86d6a9a2783e884a5c9369021f20c94cf99e7",
+        "BepInEx/core/BepInEx.dll": "8255b28902886085c578b9e427d3073c97002db85176d2090cdeda90ef14ce70",
+        "BepInEx/core/BepInEx.xml": "7ba2266061b9f8a9f146218a312bfdd0d7f2b53a99a7e66c957215c6b66ca0d7",
+        "BepInEx/core/HarmonyXInterop.dll": "7ce1342d3afa0334b59a3e38c0aed15e162b9abe9d46f95f34be44af47f3b493",
+        "BepInEx/core/Mono.Cecil.Mdb.dll": "5896d1898f616701fff18f3b2c71e6b844d2390ef9f41e1c5fccce8cb27c698e",
+        "BepInEx/core/Mono.Cecil.Pdb.dll": "174db44a067f58561510af746f3caeb032037762c57a31c8d9ee32db25174984",
+        "BepInEx/core/Mono.Cecil.Rocks.dll": "54ac539fb5ddc8b44c0e9acd0fcb7324f89d1a072edf8ebc1b06dd691e3d3927",
+        "BepInEx/core/Mono.Cecil.dll": "7ae470288fff4a402899c254d0a76cefef55877f5c54f96e83c797cc5bb6e2f6",
+        "BepInEx/core/MonoMod.RuntimeDetour.dll": "40e49bb314391cd7bddc2644f8553eeba92c194b940836b103df16955c464e0c",
+        "BepInEx/core/MonoMod.RuntimeDetour.xml": "54887808960d156550b37d602d08847607aa9e908d039f2765fb0b5e79394aa4",
+        "BepInEx/core/MonoMod.Utils.dll": "9d1495f147ac93c4f81f84538c1a326e8f8a6aefc78d6289d798f3ce1162c5e9",
+        "BepInEx/core/MonoMod.Utils.xml": "0577b362023a3432d6e8d7934c5eddc3e08fdbb19e191af083e341562c5ede38",
+        "BepInEx/plugins/Astra/Astra.Bridge.Core.dll": "9494de4570918cc3387dbaf811875556e4946f4b61c7767967434a5ffc6fd7c5",
+        "BepInEx/plugins/Astra/Astra.Hdrp.dll": "b0be878619f5e84f703b8dd764711ad5d56f2afd61cf0df2e64fcb770010ee99",
+        "BepInEx/plugins/Astra/Astra.Unity.dll": "01169ab91393fd149845c46491d3210f560e745f1cb9b0391666db7d2b9eac8c",
+        "BepInEx/plugins/Astra/Astra.Urp14.dll": "89420e45242181bff7b1ae273a4439d4dc3efe320277231cf360c127537e6817",
+        "BepInEx/plugins/Astra/Astra.Urp17.dll": "f047b7a313606ec4dc4e70b62d27eb75f1f5786d2f8eba2a5f62b6aeb740de83",
+        "BepInEx/plugins/Astra/astra-item.json": "1bd7a9cfa00189cbda950746de09e23d5cad330f707f2557d00fa5767d2be214",
+        "BepInEx/plugins/AstraValheimFriend/AstraValheimFriend.dll": "fd6482ce1f187057fc84fbf89eceae8dd0849c4c4f941ca4c6d7cd5c4f57667e",
+        "BepInEx/plugins/AstraValheimFriend/astra-item.json": "e27da5cca5396f6fb6b08c137484ece734242b3ebe74e54e69ab11f4a8426d13",
+        "astra-gi.toml": "813eee4bb8ae7b49d878ce03c215814794c407e91a19ca659a5e7738ec430bee",
+        "astra/SKILL.md": "c055010eee84197a43dfe7ed60570f77aa23105ce9f4bdc98018ad6faf7fde0b",
+        "astra/context.json": "58ee6ce9e8862c77d8b1063ab094b3f08576a37c5342726a01df05423d85ad3a",
+        "astra/events/goal_reached.json": "78cff0537516cc9af25e2a880acc0b62bd0010033a2da4450751d89adef56e99",
+        "astra/events/player_died.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/player_hurt.json": "5fe1fa181f7fc2cc45fba04b26bb072dbb6448c70baf52a1e7727efc9b3f34a6",
+        "astra/events/player_revived.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/session_ended.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/session_started.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/work_ended.json": "24924dc9359b53bf4ad376685e02dd262ab33c634f9d1e56b416e770b01f3b95",
+        "astra/tools/enemies.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/enemies.result.json": "fbe8b0a76da8c5b3cbab6e9cde6454807091074a7c2ca3ed8c3e6bce956575b5",
+        "astra/tools/fight.json": "08812562c427672317072b624887ee21b349e436f4e8e33bc39e331fa0978d8b",
+        "astra/tools/fight.result.json": "08812562c427672317072b624887ee21b349e436f4e8e33bc39e331fa0978d8b",
+        "astra/tools/gather.json": "4b43f8ce2129e69214e4e5e0ba211162c3a8e9a24122578a90578e5c4d75d0ec",
+        "astra/tools/gather.result.json": "4b43f8ce2129e69214e4e5e0ba211162c3a8e9a24122578a90578e5c4d75d0ec",
+        "astra/tools/look_at.json": "91f79b38b82b3a0130ea1f765bc3c66332f532301f2c9284f1e7f010116e9037",
+        "astra/tools/look_at.result.json": "e43233e3219b3f43417f70526110abc945cdefc8330f65f2d505fcfccee42566",
+        "astra/tools/move.json": "392935a940724573c063137a3bdf2e81f727b5cdb7fc8be6903e704c3333f796",
+        "astra/tools/move.result.json": "392935a940724573c063137a3bdf2e81f727b5cdb7fc8be6903e704c3333f796",
+        "astra/tools/say.json": "31f3d9c0df281065ba1544c4bb88d7d66c2f90913be12c91ef7a7859cbf7092f",
+        "astra/tools/say.result.json": "52cd68d07479400ee2e920c3c33d942c1ce29cb187b946772f1df23af49d4e3b",
+        "astra/tools/status.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/status.result.json": "3f6f3367e0b5cf2fc5a526279ab48360bddecb1dbe30cecd719037fca38a0fc7",
+        "astra/tools/stop_work.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/stop_work.result.json": "d0cd941dbb40354bb70174ea85f65670fd451570dd29aec06332484f8671114e",
+        "chain/Astra.Chain.Hooks.dll": "e05779eae7b9fdf3ff8de7595ec17f3f16d35e5f0c226909d958eeb81c931559",
+        "chain/Astra.Chain.dll": "f28d6b7525255284a8caa92daa9e64e72ed4e69c5cfb059b87e130fd507cdcc0",
+        "doorstop_config.ini": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b",
+        "licenses/AstraValheimFriend-LICENSE.txt": "16fd436bfb789f7ec2c08ee4ea0304bf57c26dcb4eca400106bd13a06953c09d",
+        "licenses/BepInEx-LICENSE.txt": "b27e744148b2b3be23b6e1907182c63d7e7f6edc4f900cef4f3c2aa2f16f36ec",
+        "licenses/astra-foundation-LICENSE.txt": "3dee37bd4bea19eadc16803fcebeb4eb3bc46e0de72fc0c86ce264df71dd328e",
+        "winhttp.dll": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+      },
+      "first_party": false,
+      "manifest_id": "wer195458-alt.valheim-friend",
+      "online": [],
+      "probe": {
+        "name": "gi-probe",
+        "notices": [
+          "check:link-schemas-unvalidated"
+        ],
+        "ran": [
+          "check"
+        ],
+        "source_tree_sha256": "d4c11518de9d35fbf76cb38214f79830d05b68fec3c80d0eec3777d860546312",
+        "version": "0.7.0"
+      },
+      "released_at": 1796603025,
+      "status": "listed"
+    }
   }
 ]

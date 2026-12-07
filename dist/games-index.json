@@ -3,7 +3,7 @@
   "signatures": [
     {
       "key_id": "astra-games-2026a",
-      "sig": "jrlqUm41VT4Tg5e4KBzCS7K2sGfU6JyAqBr6iV2AfruDx1QwgYGA2Unf45+fPyaqFoRBoMCiHvvWdke6UuTKAg=="
+      "sig": "iGl+UKBh/pOx3T6/4pvv2rK5EmuCQdMYxX2I4LkCzEpysxU717y2qvUxRuSRlRyIFP5FACuVrVXl20ourDL+AA=="
     }
   ],
   "signed": {
@@ -533,11 +533,113 @@
           "store": "steam"
         },
         "version": "0.2.1"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
+              "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": false,
+        "content": [],
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [],
+        "foundation": null,
+        "id": "wer195458-alt/valheim-friend",
+        "kind": "integration",
+        "licence": "MIT",
+        "link": {
+          "context": true,
+          "digest": "f69781b612cc48cb9d35336c9b945fea5ae1c016305044ea89e3e3a269316866",
+          "game_tools": 2,
+          "knowledge_digest": null,
+          "knowledge_licence": null,
+          "low_tools": 6,
+          "shares_other_players": false,
+          "skill_digest": "c055010eee84197a43dfe7ed60570f77aa23105ce9f4bdc98018ad6faf7fde0b",
+          "speaks": true,
+          "talk": false
+        },
+        "min_astra": "0.2.8",
+        "notes": {},
+        "publisher": {
+          "account": "wer195458-alt",
+          "repo_id": 1486340447,
+          "repo_owner_id": 365791510
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {
+          "astra/context.json": "58ee6ce9e8862c77d8b1063ab094b3f08576a37c5342726a01df05423d85ad3a",
+          "astra/events/goal_reached.json": "78cff0537516cc9af25e2a880acc0b62bd0010033a2da4450751d89adef56e99",
+          "astra/events/player_died.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/player_hurt.json": "5fe1fa181f7fc2cc45fba04b26bb072dbb6448c70baf52a1e7727efc9b3f34a6",
+          "astra/events/player_revived.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/session_ended.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/session_started.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/work_ended.json": "24924dc9359b53bf4ad376685e02dd262ab33c634f9d1e56b416e770b01f3b95",
+          "astra/tools/enemies.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/enemies.result.json": "fbe8b0a76da8c5b3cbab6e9cde6454807091074a7c2ca3ed8c3e6bce956575b5",
+          "astra/tools/fight.json": "08812562c427672317072b624887ee21b349e436f4e8e33bc39e331fa0978d8b",
+          "astra/tools/fight.result.json": "08812562c427672317072b624887ee21b349e436f4e8e33bc39e331fa0978d8b",
+          "astra/tools/gather.json": "4b43f8ce2129e69214e4e5e0ba211162c3a8e9a24122578a90578e5c4d75d0ec",
+          "astra/tools/gather.result.json": "4b43f8ce2129e69214e4e5e0ba211162c3a8e9a24122578a90578e5c4d75d0ec",
+          "astra/tools/look_at.json": "91f79b38b82b3a0130ea1f765bc3c66332f532301f2c9284f1e7f010116e9037",
+          "astra/tools/look_at.result.json": "e43233e3219b3f43417f70526110abc945cdefc8330f65f2d505fcfccee42566",
+          "astra/tools/move.json": "392935a940724573c063137a3bdf2e81f727b5cdb7fc8be6903e704c3333f796",
+          "astra/tools/move.result.json": "392935a940724573c063137a3bdf2e81f727b5cdb7fc8be6903e704c3333f796",
+          "astra/tools/say.json": "31f3d9c0df281065ba1544c4bb88d7d66c2f90913be12c91ef7a7859cbf7092f",
+          "astra/tools/say.result.json": "52cd68d07479400ee2e920c3c33d942c1ce29cb187b946772f1df23af49d4e3b",
+          "astra/tools/status.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/status.result.json": "3f6f3367e0b5cf2fc5a526279ab48360bddecb1dbe30cecd719037fca38a0fc7",
+          "astra/tools/stop_work.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/stop_work.result.json": "d0cd941dbb40354bb70174ea85f65670fd451570dd29aec06332484f8671114e"
+        },
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "5b1afc98342e07b4e3a9a22bedf86ea5b220bedc",
+          "event": "push",
+          "host": "github.com",
+          "release_tag": "v0.1.3",
+          "repo": "wer195458-alt/AstraValheimFriend",
+          "repo_id": 1486340447,
+          "repo_owner_id": 365791510,
+          "sha256": "77d6ca74e6a157d7f53493d95d3f8530451ffbf7695886e82da1cf8da2a3fa01",
+          "size": 897303,
+          "workflow_path": ".github/workflows/release.yml"
+        },
+        "supersedes": [],
+        "target": {
+          "exe": "valheim.exe",
+          "id": 892970,
+          "store": "steam"
+        },
+        "version": "0.1.3"
       }
     ],
-    "expires_at": 1797207182,
+    "expires_at": 1797208498,
     "games": [],
-    "issued_at": 1796602382,
+    "issued_at": 1796603698,
     "key_id": "games-current",
     "loaders": [
       {
@@ -547,6 +649,6 @@
       }
     ],
     "schema": "astra.games.index/1",
-    "serial": 1796602382
+    "serial": 1796603698
   }
 }
