@@ -3,7 +3,7 @@
   "signatures": [
     {
       "key_id": "astra-games-2026a",
-      "sig": "P0NWcuAFyfqUBuZa2qMTMvZ+z1tct0RvfFwJWNf2PnKVo4GKsFH5sGwoWVVV6hpBuu6AteU8LCMnWmZ2dFTEDg=="
+      "sig": "io+YiP1rHctUEB1SXvzqvJRW8FbmbQEuOuvw4vyC1RSNY73AVGeCtHoVcKSKpS4nvRs1SaY8Kh5inRhOo6PuAQ=="
     }
   ],
   "signed": {
@@ -535,9 +535,9 @@
         "version": "0.2.1"
       }
     ],
-    "expires_at": 1797162605,
+    "expires_at": 1797206683,
     "games": [],
-    "issued_at": 1796557805,
+    "issued_at": 1796601883,
     "key_id": "games-current",
     "loaders": [
       {
@@ -547,6 +547,6 @@
       }
     ],
     "schema": "astra.games.index/1",
-    "serial": 1796557805
+    "serial": 1796601883
   }
 }
