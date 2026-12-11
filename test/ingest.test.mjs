@@ -889,6 +889,14 @@ test("description: no en, a bad locale key, a 601-code-point text and a non-stri
     const c = await run({ zip: withDescription(table) });
     assert.ok(codes(c).includes("E_MANIFEST_INVALID"), `${table.slice(0, 30)}: ${JSON.stringify(c.findings)}`);
   }
+  // 33 locales, and a bidi override or a control character in a text (the vendored schema's own rules)
+  const many = Array.from({ length: 33 }, (_, i) => `${String.fromCharCode(97 + (i % 26))}${String.fromCharCode(97 + Math.floor(i / 26))} = "x"`).join("\n").replace("aa = ", "en = ");
+  for (const table of [many, 'en = "abc\\u202Edef"', 'en = "abc\\u0007def"', 'en = "abc\\u007Fdef"']) {
+    const c = await run({ zip: withDescription(table) });
+    assert.ok(codes(c).includes("E_MANIFEST_INVALID"), `${table.slice(0, 40)}: ${JSON.stringify(c.findings)}`);
+  }
+  const lines = await run({ zip: withDescription('en = "one\\ntwo"') });
+  assert.deepEqual(lines.entry.description, { en: "one\ntwo" });
   const ok = await run({ zip: withDescription(`en = "${"я".repeat(600)}"`) });
   assert.ok(!codes(ok).includes("E_MANIFEST_INVALID"));
 });
