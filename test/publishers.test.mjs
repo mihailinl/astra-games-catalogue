@@ -6,7 +6,6 @@
 // grant rules (lib/publishers.mjs names them).
 
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
@@ -22,11 +21,13 @@ const FIRST_PARTY = { schema: "astra.registry.first-party/1", github_ids: { [TEA
 const knlce = (extra = {}) => ({
   schema: "astra.registry.publisher/1", owner: "KnlCE", covers: ["MINICE-AI"],
   owner_ids: { KnlCE: String(TEAM_ID), "MINICE-AI": String(TEAM_ORG_ID) },
-  display_name: "KNICE", description_text: "Astra's co-founder", tier: "astra_team", verified_at: "2026-08-19", ...extra,
+  display_name: "KNICE", description_text: "Astra's co-founder", tier: "astra_team", verified_at: "2026-08-19",
+  evidence: { kind: "first-party", note: "team" }, ...extra,
 });
 const verified = (extra = {}) => ({
   schema: "astra.registry.publisher/1", owner: "someone", owner_ids: { someone: "777000111" },
-  display_name: "Someone", tier: "verified", verified_at: "2026-10-01", last_confirmed_at: "2026-11-01", ...extra,
+  display_name: "Someone", tier: "verified", verified_at: "2026-10-01", last_confirmed_at: "2026-11-01", expires_at: "2099-01-01",
+  evidence: { kind: "domain", domain: "someone.example", proof: "https://someone.example/astra" }, ...extra,
 });
 
 /** a registry checkout: publishers/<owner>.json for each record, policy/first-party.json */
@@ -40,7 +41,10 @@ function registryDir(records, { firstParty = FIRST_PARTY } = {}) {
 }
 
 const entryOf = (account, id) => ({ publisher: { account, repo_id: 1, repo_owner_id: id } });
-const run = (records, entries, opts) => publishersFor(entries, loadPublisherRegistry(registryDir(records, opts)));
+const run = (records, entries, opts) => {
+  const reg = loadPublisherRegistry(registryDir(records, opts));
+  return { ...publishersFor(entries, reg, { today: "2026-12-11" }), problems: reg.problems };
+};
 
 test("a matching numeric id gets the record's row, with github_id required and the optional members carried", () => {
   const { publishers, warnings } = run([knlce(), verified()], [entryOf("KnlCE", TEAM_ID), entryOf("someone", 777000111)]);
@@ -55,10 +59,22 @@ test("a login that matches a record but carries a different id gets nothing (the
   assert.deepEqual(warnings, []);
 });
 
-test("an id matches whatever login the entry names: a renamed account keeps its badge under its new key", () => {
-  const { publishers } = run([verified()], [entryOf("someone-new-name", 777000111)]);
-  assert.equal(publishers["someone-new-name"].github_id, 777000111);
-  assert.ok(!("someone" in publishers));
+test("login and id must agree: a record that names bob's id under another login does not badge bob", () => {
+  const acme = verified({ owner: "acme", owner_ids: { acme: "4242" }, display_name: "Acme" });
+  assert.deepEqual(run([acme], [entryOf("bob", 4242)]).publishers, {});
+  assert.equal(Object.keys(run([acme], [entryOf("ACME", 4242)]).publishers).length, 1, "logins compare case-insensitively");
+});
+
+test("only owner and covers ids are read: an owner_ids key for any other login gives no row, and is reported", () => {
+  const rec = verified({ owner: "mihailinl", owner_ids: { mihailinl: "193032699", evil: "666" } });
+  const r = run([rec], [entryOf("evil", 666), entryOf("mihailinl", 193032699)]);
+  assert.deepEqual(Object.keys(r.publishers), ["mihailinl"]);
+  assert.ok(r.problems.some((p) => /evil/.test(p)), JSON.stringify(r.problems));
+});
+
+test("a record past its expires_at gives no row; one not yet past does", () => {
+  assert.deepEqual(run([verified({ expires_at: "2026-12-10" })], [entryOf("someone", 777000111)]).publishers, {});
+  assert.equal(Object.keys(run([verified({ expires_at: "2026-12-11" })], [entryOf("someone", 777000111)]).publishers).length, 1);
 });
 
 test("covers: an organisation id of a record matches, and astra_team needs every login it speaks for to be first-party", () => {
@@ -95,23 +111,42 @@ test("one login carried by entries with two owner ids gets no row (a row is keye
   assert.match(warnings[0], /2 different owner ids/);
 });
 
-test("the registry's loader refusals: a record not named for its owner, two records for a login, a bad tier, a non-id, unreadable JSON, a missing policy", () => {
-  const bad = (records, opts) => assert.throws(() => loadPublisherRegistry(registryDir(records, opts)), /not usable/);
-  const dir = registryDir([verified()]);
-  fs.writeFileSync(path.join(dir, "other.json"), JSON.stringify(verified())); // owner `someone` in other.json
-  assert.throws(() => loadPublisherRegistry(dir), /does not match the file name/);
-  bad([verified({ tier: "gold" })]);
-  bad([verified({ owner_ids: { someone: "0123" } })]);
-  bad([verified(), knlce({ covers: ["someone"] })]); // covers takes a login another record owns
-  bad([verified({ verified_at: "yesterday" })]);
-  bad([verified()], { firstParty: null });
-  const garbled = registryDir([verified()]);
-  fs.writeFileSync(path.join(garbled, "x.json"), "{ not json");
-  assert.throws(() => loadPublisherRegistry(garbled), /not readable JSON/);
-  assert.throws(() => loadPublisherRegistry(path.join(garbled, "absent")), /cannot be read/);
+test("the loader never throws: a record without owner_ids or with a non-canonical id matches nothing; a malformed one is left out with a problem; the others still badge", () => {
+  const { owner_ids, ...noIds } = verified({ owner: "noids", display_name: "NoIds" });
+  const r = run([
+    noIds,
+    verified({ owner: "zeroid", owner_ids: { zeroid: "0123" }, display_name: "Zero" }),
+    verified({ owner: "badtier", owner_ids: { badtier: "55" }, tier: "gold", display_name: "Bad" }),
+    verified({ owner: "good", owner_ids: { good: "66" }, display_name: "Good" }),
+  ], [entryOf("noids", 1), entryOf("zeroid", 123), entryOf("badtier", 55), entryOf("good", 66)]);
+  assert.deepEqual(Object.keys(r.publishers), ["good"]);
+  assert.equal(r.problems.length, 1);
+  assert.match(r.problems[0], /badtier\.json.*publisher-v1/);
 });
 
-test("the signed index carries publishers, validates under the vendored schema, and the run reports the warnings", () => {
+test("a record whose file name is not its owner, unreadable JSON, a symlink-free stray file and a login claimed twice are each left out, never thrown", () => {
+  const dir = registryDir([verified()]);
+  fs.writeFileSync(path.join(dir, "other.json"), JSON.stringify(verified({ owner_ids: { someone: "1" } })));
+  fs.writeFileSync(path.join(dir, "x.json"), "{ not json");
+  fs.writeFileSync(path.join(dir, "zclaimer.json"), JSON.stringify(verified({ owner: "zclaimer", covers: ["someone"], owner_ids: { zclaimer: "9", someone: "8" } })));
+  const reg = loadPublisherRegistry(dir);
+  assert.deepEqual(reg.records.map((r) => r.file), ["publishers/someone.json"]);
+  assert.equal(reg.problems.length, 3, JSON.stringify(reg.problems));
+});
+
+test("a missing directory or policy gives no records and a problem, never a throw", () => {
+  const absent = loadPublisherRegistry(path.join(tmpdir("agc-none-"), "publishers"));
+  assert.deepEqual(absent.records, []);
+  assert.match(absent.problems[0], /cannot be read/);
+  const noPolicy = loadPublisherRegistry(registryDir([verified()], { firstParty: null }));
+  assert.deepEqual(noPolicy.records, []);
+  assert.match(noPolicy.problems[0], /first-party\.json is missing/);
+  const broken = loadPublisherRegistry(registryDir([verified()], { firstParty: { schema: "nope" } }));
+  assert.deepEqual(broken.records, []);
+  assert.match(broken.problems[0], /not usable/);
+});
+
+test("the signed index carries publishers, validates under the vendored schema, and a clean run has no publisher problems", () => {
   const c = makeCatalogue();
   const registry = loadPublisherRegistry(registryDir([knlce(), verified()]));
   const report = c.sign({
@@ -121,10 +156,10 @@ test("the signed index carries publishers, validates under the vendored schema, 
   const idx = c.dist("games-index.json").signed;
   assert.deepEqual(Object.keys(idx.publishers).sort(), ["KnlCE", "someone"]);
   assert.equal(idx.publishers.KnlCE.github_id, TEAM_ID);
-  assert.deepEqual(report.warnings.filter((w) => w.startsWith("publishers:")), []);
+  assert.deepEqual(report.publisherProblems, []);
 });
 
-test("a run with a conflict still signs: the conflicting account gets no row and the report carries the warning", () => {
+test("a conflict is reported once and the run still signs without that account's row", () => {
   const c = makeCatalogue();
   const registry = loadPublisherRegistry(registryDir([verified()]));
   const report = c.sign({
@@ -132,27 +167,47 @@ test("a run with a conflict still signs: the conflicting account gets no row and
     publisherRegistry: registry,
   });
   assert.equal("publishers" in c.dist("games-index.json").signed, false);
-  assert.ok(report.warnings.some((w) => /someone.*2 different owner ids/.test(w)), JSON.stringify(report.warnings));
+  assert.equal(report.publisherProblems.filter((w) => /someone.*2 different owner ids/.test(w)).length, 1, JSON.stringify(report.publisherProblems));
 });
 
-test("without a registry the index has no publishers member", () => {
+test("an entry whose publisher id and source owner id disagree leaves its account out, with a warning, and the run signs", () => {
   const c = makeCatalogue();
-  c.sign({ candidates: [candidate({ account: "KnlCE", slug: "n1", owner_id: TEAM_ID })] });
+  const bad = candidate({ account: "someone", slug: "m1", owner_id: 777000111 });
+  bad.entry.source.repo_owner_id = 999;
+  const report = c.sign({ candidates: [bad], publisherRegistry: loadPublisherRegistry(registryDir([verified()])) });
   assert.equal("publishers" in c.dist("games-index.json").signed, false);
+  assert.ok(report.publisherProblems.some((w) => /m1.*someone gets no publisher row/.test(w)), JSON.stringify(report.publisherProblems));
 });
 
-test("bin/sign.mjs and bin/resign.mjs refuse a malformed --publishers before anything moves", () => {
-  const data = tmpdir("agc-bin-data-");
-  fs.mkdirSync(path.join(data, "dist"));
-  fs.writeFileSync(path.join(data, "dist", "games-index.json"), "unchanged");
-  const bad = registryDir([verified({ tier: "gold" })]);
-  for (const [bin, extra] of [["sign.mjs", []], ["resign.mjs", []]]) {
-    const r = spawnSync(process.execPath, [path.join(ROOT, "bin", bin), "--data", data, "--trust", path.join(data, "no-trust.json"), "--publishers", bad, ...extra], { encoding: "utf8" });
-    assert.equal(r.status, 1, r.stderr);
-    assert.match(r.stderr, /publisher records are not usable.*tier/, r.stderr);
+test("registry trouble never stops a sign: with no directory, no policy or a broken record the run signs, dist moves, and the problems are in the report", () => {
+  for (const make of [
+    () => loadPublisherRegistry(path.join(tmpdir("agc-none-"), "publishers")),
+    () => loadPublisherRegistry(registryDir([verified()], { firstParty: null })),
+    () => loadPublisherRegistry(registryDir([verified({ tier: "gold" })])),
+  ]) {
+    const c = makeCatalogue();
+    const reg = make();
+    const report = c.sign({ candidates: [candidate({ account: "someone", slug: "r1", owner_id: 777000111 })], publisherRegistry: reg });
+    const idx = c.dist("games-index.json").signed;
+    assert.equal(idx.entries.length, 1, "dist moved");
+    assert.equal("publishers" in idx, false);
+    assert.ok(report.publisherProblems.length >= 1);
   }
-  assert.equal(fs.readFileSync(path.join(data, "dist", "games-index.json"), "utf8"), "unchanged");
-  assert.deepEqual(fs.readdirSync(data).sort(), ["dist"]);
+});
+
+test("without a registry the index has no publishers member and no problems", () => {
+  const c = makeCatalogue();
+  const report = c.sign({ candidates: [candidate({ account: "KnlCE", slug: "n1", owner_id: TEAM_ID })] });
+  assert.equal("publishers" in c.dist("games-index.json").signed, false);
+  assert.deepEqual(report.publisherProblems, []);
+});
+
+test("bin/sign.mjs and bin/resign.mjs print publisher problems as ::error:: annotations and do not refuse on them", () => {
+  const src = (f) => fs.readFileSync(path.join(ROOT, "bin", f), "utf8");
+  for (const f of ["sign.mjs", "resign.mjs"]) {
+    assert.match(src(f), /report\.publisherProblems[^\n]*::error::/, f);
+    assert.match(src(f), /loadPublisherRegistry\(opt\("--publishers"\)\)/, f);
+  }
 });
 
 test("the committed sign.yml and resign.yml check out publishers/ and policy/first-party.json and pass --publishers", () => {

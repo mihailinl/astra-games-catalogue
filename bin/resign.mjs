@@ -27,6 +27,7 @@ try {
   console.log(JSON.stringify(report));
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `issued_at=${report.issuedAt}\nkey_id=${report.keyId}\n`);
   // signed, but a person should know (signing.mjs droppedCoSigners); an annotation in Actions
+  for (const w of report.publisherProblems ?? []) console.error(`${process.env.GITHUB_ACTIONS === "true" ? "::error::" : "error: "}${w}`);
   for (const w of report.warnings ?? []) console.error(`${process.env.GITHUB_ACTIONS === "true" ? "::warning::" : "warning: "}${w}`);
 } catch (e) {
   console.error(`resign refused: ${e.message}`);

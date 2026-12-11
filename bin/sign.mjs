@@ -117,6 +117,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       fs.appendFileSync(process.env.GITHUB_OUTPUT, `issued_at=${report.issuedAt}\nkey_id=${report.keyId}\nrefused_acts=${report.refusedActs.length}\n`);
     }
     // signed, but a person should know (signing.mjs droppedCoSigners); an annotation in Actions
+    for (const w of report.publisherProblems ?? []) console.error(`${process.env.GITHUB_ACTIONS === "true" ? "::error::" : "error: "}${w}`);
     for (const w of report.warnings ?? []) console.error(`${process.env.GITHUB_ACTIONS === "true" ? "::warning::" : "warning: "}${w}`);
     if (report.firstPartyBound?.length) console.log(`first-party bindings written for ${report.firstPartyBound.join(", ")}: the plugins service polls these repositories from this commit of data`);
     for (const l of report.leftOut) console.log(`candidate ${l.lease_id ?? "(no lease)"} left out: ${l.reason}; it is not settled, and nothing listed moves`);
