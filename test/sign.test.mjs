@@ -1125,6 +1125,6 @@ test("a throw inside acceptCandidate leaves the state untouched, and the run sti
   const r = c.sign({ now: T0 + 10 });
   assert.deepEqual(r.pinnedHoldsAdmitted, []);
   assert.ok(r.warnings.some((w) => w.includes("1409552680@v9.9.9")), JSON.stringify(r.warnings));
-  assert.deepEqual(["holds.json", "entries.json"].map((f) => c.state(f)), [files[0], files[1]]);
+  assert.deepEqual(["holds.json", "entries.json", "bindings.json"].map((f) => c.state(f)), files);
   assert.ok(c.dist("games-index.json").signed.serial > serial, "dist was written and the serial moved");
 });
