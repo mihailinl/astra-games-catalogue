@@ -17,7 +17,7 @@ import { LIFT_KEEP_SECONDS, LIFTS_MAX } from "../lib/model.mjs";
 import { lastWithdrawn, listProblemsIntroduced, syncFirstPartyBindings, tryAct } from "../lib/pipeline.mjs";
 import { actsUnaccounted } from "../lib/acts.mjs";
 import { verifyingKeys } from "../lib/trust.mjs";
-import { validateMany } from "../lib/schemas.mjs";
+import { loadReserved, validateMany } from "../lib/schemas.mjs";
 import { nextIssuedAt, selectSigner, selectSigners, signBoth } from "../lib/signing.mjs";
 import { emptyModeration, loadPolicy, loadState, writeJson } from "../lib/state.mjs";
 import { act, candidate, FOO_DESCRIPTOR, kindKeyRow, makeCatalogue, T0 } from "./catalogue.mjs";
@@ -1059,4 +1059,72 @@ test("the pinned admission and an accepted M_RELEASE_HOLD write the same entry r
   assert.equal(b.released_by, "mod-1");
   assert.deepEqual(a.entry, b.entry);
   assert.deepEqual(a.meta, b.meta);
+});
+
+// ── the pin must name THIS release; only the sole unpinned code is settled ──
+
+const seedHolds = (c, mutate) => {
+  const holds = c.state("holds.json");
+  mutate(holds[0]);
+  fs.writeFileSync(path.join(c.data, "holds.json"), JSON.stringify(holds));
+};
+const addPin = (c, row) => {
+  const fpFile = path.join(c.root, "first-party.json");
+  const fp = JSON.parse(fs.readFileSync(fpFile, "utf8"));
+  fp.pins.push(row);
+  fs.writeFileSync(fpFile, JSON.stringify(fp));
+};
+
+for (const [name, change] of [
+  ["another repository_id", { repository_id: 1408152993 }],
+  ["another asset name", { asset: "other.zip" }],
+  ["another tag", { tag: "v9.9.8" }],
+]) {
+  test(`a pin with ${name} (same digest) does not admit the hold`, () => {
+    const { c, held, sha } = heldFirstParty();
+    const s = held.entry.source;
+    addPin(c, { repository_id: s.repo_id, tag: s.release_tag, asset: s.asset, sha256: sha, ...change });
+    const r = c.sign({ now: T0 + 10 });
+    assert.deepEqual(r.pinnedHoldsAdmitted, []);
+    assert.equal(c.state("holds.json").length, 1);
+    assert.deepEqual(c.state("entries.json"), []);
+    assert.deepEqual(indexIds(c), []);
+  });
+}
+
+test("a first-party hold whose only code is R_BINDING_CHANGED stays held beside a matching pin", () => {
+  const { c, pin, sha } = heldFirstParty();
+  seedHolds(c, (h) => { h.codes = ["R_BINDING_CHANGED"]; h.candidate.findings = [{ code: "R_BINDING_CHANGED", message: "moved" }]; });
+  pin(sha);
+  const r = c.sign({ now: T0 + 10 });
+  assert.deepEqual(r.pinnedHoldsAdmitted, []);
+  assert.equal(c.state("holds.json").length, 1);
+  assert.deepEqual(c.state("entries.json"), []);
+});
+
+test("a throw from verify leaves the state untouched and is a warning", async () => {
+  const { admitPinnedHolds } = await import("../lib/accept.mjs");
+  const { c, pin, sha } = heldFirstParty();
+  pin(sha);
+  const state = loadState(c.data);
+  const before = structuredClone(state);
+  const policy = loadPolicy(c.root);
+  const r = admitPinnedHolds(state, { reserved: loadReserved(), now: T0 + 10, firstParty: policy.firstParty, verify: () => { throw new Error("boom"); } });
+  assert.deepEqual(r.admitted, []);
+  assert.ok(r.warnings.some((w) => w.includes("1409552680@v9.9.9") && /boom/.test(w)), JSON.stringify(r.warnings));
+  assert.deepEqual(r.state, before);
+  assert.deepEqual(state, before);
+});
+
+test("a throw inside acceptCandidate leaves the state untouched, and the run still signs", () => {
+  const { c, pin, sha } = heldFirstParty();
+  pin(sha);
+  seedHolds(c, (h) => { h.candidate.findings = null; }); // the findings filter throws on a copy
+  const files = ["holds.json", "entries.json", "bindings.json"].map((f) => fs.existsSync(path.join(c.data, f)) ? c.state(f) : null);
+  const serial = c.dist("games-index.json").signed.serial;
+  const r = c.sign({ now: T0 + 10 });
+  assert.deepEqual(r.pinnedHoldsAdmitted, []);
+  assert.ok(r.warnings.some((w) => w.includes("1409552680@v9.9.9")), JSON.stringify(r.warnings));
+  assert.deepEqual(["holds.json", "entries.json"].map((f) => c.state(f)), [files[0], files[1]]);
+  assert.ok(c.dist("games-index.json").signed.serial > serial, "dist was written and the serial moved");
 });
