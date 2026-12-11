@@ -2100,5 +2100,129 @@
       "released_by": "first-party-pin",
       "status": "listed"
     }
+  },
+  {
+    "entry": {
+      "built_on": null,
+      "capabilities": [
+        "companion.presentation"
+      ],
+      "changes": {
+        "config_writes": true,
+        "game_files": [
+          {
+            "loader": "allowlisted",
+            "path": "winhttp.dll",
+            "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+          },
+          {
+            "loader": "none",
+            "path": "doorstop_config.ini",
+            "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+          }
+        ],
+        "launch": true,
+        "profile_files": true
+      },
+      "code_changed": true,
+      "content": [],
+      "description": {
+        "en": "Goes down to the Old World with you and walks beside you, a little taller than you. Your video camera films her too, selfie mode included, and mirrors show her. She keeps you company: she takes no actions in the game and needs no switch in Games.",
+        "ru": "Спускается с тобой в Старый мир и идёт рядом, чуть выше тебя ростом. Попадает в кадр твоей видеокамеры, и в режиме селфи тоже, и отражается в зеркалах. Она спутница: в игре ничего не делает и переключателей в «Играх» не требует."
+      },
+      "descriptor": null,
+      "descriptor_sha256": null,
+      "engine_versions": null,
+      "flags": [],
+      "foundation": null,
+      "id": "mihailinl/astra-content-warning",
+      "kind": "integration",
+      "licence": "MIT",
+      "link": null,
+      "min_astra": "0.2.8",
+      "notes": {},
+      "publisher": {
+        "account": "mihailinl",
+        "repo_id": 1409552609,
+        "repo_owner_id": 193032699
+      },
+      "review": "unchecked",
+      "schema": 1,
+      "schema_digests": {},
+      "sdk": null,
+      "shares_other_players": false,
+      "source": {
+        "asset": "astra-gi.zip",
+        "commit": "4dc4bc48b892503bfe9f01abbb026493a2485ceb",
+        "event": "release",
+        "host": "github.com",
+        "release_tag": "v0.2.3",
+        "repo": "mihailinl/astra-content-warning",
+        "repo_id": 1409552609,
+        "repo_owner_id": 193032699,
+        "sha256": "f8a7dc59c02af148c3620c173173fa150df566f085644a34729eb096524c2002",
+        "size": 861750,
+        "workflow_path": "first-party.json"
+      },
+      "supersedes": [],
+      "target": {
+        "exe": "Content Warning.exe",
+        "id": 2881650,
+        "store": "steam"
+      },
+      "version": "0.2.3"
+    },
+    "meta": {
+      "accepted_at": 1797011804,
+      "files": {
+        "BepInEx/core/0Harmony.dll": "1a21cc03424fc82c3dd1346905d16494536b9595ae4162228d99fb7c285c1031",
+        "BepInEx/core/0Harmony.xml": "d1f02fc3ada3a13da307de421225bfe56ebe24064370980979391c4be021672f",
+        "BepInEx/core/0Harmony20.dll": "c755a5ab2712915a32f9a850d580a8c1b70ff1653bc76600f2767aa8ffccc663",
+        "BepInEx/core/BepInEx.Harmony.dll": "00c8f2ac48593e4d45ce4eb26ce4e68b18113c5c489b38b8bf0850f65830d601",
+        "BepInEx/core/BepInEx.Harmony.xml": "a04fedf08f7c81f5d01aba6f2840a7ffce50b79bbd24587d8dbe69ab73971d29",
+        "BepInEx/core/BepInEx.Preloader.dll": "55d3895351a9d16b63b6f35f1c01b44ac650979e853d0bd3a442b92a082af64f",
+        "BepInEx/core/BepInEx.Preloader.xml": "33275b2783b7b99495a02c098ee86d6a9a2783e884a5c9369021f20c94cf99e7",
+        "BepInEx/core/BepInEx.dll": "8255b28902886085c578b9e427d3073c97002db85176d2090cdeda90ef14ce70",
+        "BepInEx/core/BepInEx.xml": "7ba2266061b9f8a9f146218a312bfdd0d7f2b53a99a7e66c957215c6b66ca0d7",
+        "BepInEx/core/HarmonyXInterop.dll": "7ce1342d3afa0334b59a3e38c0aed15e162b9abe9d46f95f34be44af47f3b493",
+        "BepInEx/core/Mono.Cecil.Mdb.dll": "5896d1898f616701fff18f3b2c71e6b844d2390ef9f41e1c5fccce8cb27c698e",
+        "BepInEx/core/Mono.Cecil.Pdb.dll": "174db44a067f58561510af746f3caeb032037762c57a31c8d9ee32db25174984",
+        "BepInEx/core/Mono.Cecil.Rocks.dll": "54ac539fb5ddc8b44c0e9acd0fcb7324f89d1a072edf8ebc1b06dd691e3d3927",
+        "BepInEx/core/Mono.Cecil.dll": "7ae470288fff4a402899c254d0a76cefef55877f5c54f96e83c797cc5bb6e2f6",
+        "BepInEx/core/MonoMod.RuntimeDetour.dll": "40e49bb314391cd7bddc2644f8553eeba92c194b940836b103df16955c464e0c",
+        "BepInEx/core/MonoMod.RuntimeDetour.xml": "54887808960d156550b37d602d08847607aa9e908d039f2765fb0b5e79394aa4",
+        "BepInEx/core/MonoMod.Utils.dll": "9d1495f147ac93c4f81f84538c1a326e8f8a6aefc78d6289d798f3ce1162c5e9",
+        "BepInEx/core/MonoMod.Utils.xml": "0577b362023a3432d6e8d7934c5eddc3e08fdbb19e191af083e341562c5ede38",
+        "BepInEx/plugins/Astra/Astra.Bridge.Core.dll": "9494de4570918cc3387dbaf811875556e4946f4b61c7767967434a5ffc6fd7c5",
+        "BepInEx/plugins/Astra/Astra.Hdrp.dll": "b0be878619f5e84f703b8dd764711ad5d56f2afd61cf0df2e64fcb770010ee99",
+        "BepInEx/plugins/Astra/Astra.Unity.dll": "01169ab91393fd149845c46491d3210f560e745f1cb9b0391666db7d2b9eac8c",
+        "BepInEx/plugins/Astra/Astra.Urp14.dll": "89420e45242181bff7b1ae273a4439d4dc3efe320277231cf360c127537e6817",
+        "BepInEx/plugins/Astra/Astra.Urp17.dll": "f047b7a313606ec4dc4e70b62d27eb75f1f5786d2f8eba2a5f62b6aeb740de83",
+        "BepInEx/plugins/Astra/astra-item.json": "1bd7a9cfa00189cbda950746de09e23d5cad330f707f2557d00fa5767d2be214",
+        "BepInEx/plugins/AstraContentWarning/AstraContentWarning.dll": "9b937640bc577eaa9a4984a09c8e65c8150a2e366c8c38353290f2746593ac61",
+        "BepInEx/plugins/AstraContentWarning/astra-item.json": "d7a5f6aea23670e7bf198882d9ddb9bb9ec511caedec510d62a01a99ac617f55",
+        "astra-gi.toml": "4788be979187a65870e99da4d8dd135e2acbde0d30134b5b964bb23a42ff886e",
+        "doorstop_config.ini": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b",
+        "licenses/BepInEx-LICENSE.txt": "b27e744148b2b3be23b6e1907182c63d7e7f6edc4f900cef4f3c2aa2f16f36ec",
+        "licenses/astra-content-warning-LICENSE.txt": "3dee37bd4bea19eadc16803fcebeb4eb3bc46e0de72fc0c86ce264df71dd328e",
+        "licenses/astra-foundation-LICENSE.txt": "293d901cd0600e7de392961e180cd675303dd27b375655739b3eafb8f2ec5cb3",
+        "winhttp.dll": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+      },
+      "first_party": true,
+      "manifest_id": "astra.content-warning",
+      "online": [],
+      "probe": {
+        "name": "gi-probe",
+        "notices": [],
+        "ran": [
+          "check",
+          "compat"
+        ],
+        "source_tree_sha256": "d4c11518de9d35fbf76cb38214f79830d05b68fec3c80d0eec3777d860546312",
+        "version": "0.7.0"
+      },
+      "released_at": 1797011278,
+      "status": "listed"
+    }
   }
 ]

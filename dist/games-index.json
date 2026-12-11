@@ -3,7 +3,7 @@
   "signatures": [
     {
       "key_id": "astra-games-2026a",
-      "sig": "5bsO+38W2Ndiv60GtqoEGe85janZhY1J1nqU2ufM9omFgEC7zX5Bc+B5KxYlzRJS+TTjwG8JGjhmdQJPvhCDBA=="
+      "sig": "vbZxvwn9/D99kRKTK232eb20eTweuQV9YSY5s0mtdDVe0LWnzsO8xIFBwNSky8WgneVVw3ieTj9Vr/rTW8IiAQ=="
     }
   ],
   "signed": {
@@ -405,6 +405,76 @@
           "store": "steam"
         },
         "version": "0.2.2"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
+              "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": true,
+        "content": [],
+        "description": {
+          "en": "Goes down to the Old World with you and walks beside you, a little taller than you. Your video camera films her too, selfie mode included, and mirrors show her. She keeps you company: she takes no actions in the game and needs no switch in Games.",
+          "ru": "Спускается с тобой в Старый мир и идёт рядом, чуть выше тебя ростом. Попадает в кадр твоей видеокамеры, и в режиме селфи тоже, и отражается в зеркалах. Она спутница: в игре ничего не делает и переключателей в «Играх» не требует."
+        },
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [],
+        "foundation": null,
+        "id": "mihailinl/astra-content-warning",
+        "kind": "integration",
+        "licence": "MIT",
+        "link": null,
+        "min_astra": "0.2.8",
+        "notes": {},
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1409552609,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {},
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "4dc4bc48b892503bfe9f01abbb026493a2485ceb",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "v0.2.3",
+          "repo": "mihailinl/astra-content-warning",
+          "repo_id": 1409552609,
+          "repo_owner_id": 193032699,
+          "sha256": "f8a7dc59c02af148c3620c173173fa150df566f085644a34729eb096524c2002",
+          "size": 861750,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "exe": "Content Warning.exe",
+          "id": 2881650,
+          "store": "steam"
+        },
+        "version": "0.2.3"
       },
       {
         "built_on": null,
@@ -945,9 +1015,9 @@
         "version": "0.10.0"
       }
     ],
-    "expires_at": 1797616289,
+    "expires_at": 1797616604,
     "games": [],
-    "issued_at": 1797011489,
+    "issued_at": 1797011804,
     "key_id": "games-current",
     "loaders": [
       {
@@ -973,6 +1043,6 @@
       }
     },
     "schema": "astra.games.index/1",
-    "serial": 1797011489
+    "serial": 1797011804
   }
 }
