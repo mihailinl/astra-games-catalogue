@@ -159,6 +159,7 @@ abandoned code moves only by a moderator act that cites its evidence.
 |---|---|
 | `first-party.json` | the owner's repositories by GitHub `repository_id`, and the per-release digest pins |
 | `loaders.json` | the seed allowlist of loader builds that ship off by default (A§4.5); moderator acts add or remove on top |
+| `excluded.json` | repositories kept out of the signed index for a while, by `repository_id`, each row with its `reason` and `restore_when`. Every release of the repository leaves the index, later ones included; the catalogue keeps them, so removing the row brings them back with the next signing. Unlike a delist (a withdrawn row), it also hides the entry from a client that counts a game's integrations from the index alone. A pull request to main, like `first-party.json` |
 | `gi-probe.json` | the pinned `gi-probe` build ingest runs: `version`, the Linux binary's `url` and `sha256`, and the build's `source_tree_sha256` every report must carry; with no `version`, ingest waits |
 | `.github/action-pins.json` | every action, by the commit its release tag peels to |
 | `fixtures/` | the staging fixtures ingest is tested against, and the list-shape recordings (R29) |

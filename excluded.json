@@ -1,0 +1,14 @@
+{
+  "$comment": "Repositories kept out of the signed games index for a while, by GitHub repository_id. Every release of the repository leaves the index, later ones included; the catalogue keeps them, so removing a row brings them back with the next signing. Changing this file is a pull request to main; the catalogue never writes it. Each row says why and when it ends (lib/documents.mjs excludedRepoIds).",
+  "schema": "astra.games.excluded/1",
+  "rows": [
+    {
+      "repo_id": 1486340447,
+      "entry_id": "wer195458-alt/valheim-friend",
+      "since": "2026-12-10",
+      "requested_by": "Nikita (co-owner), 2026-12-10",
+      "reason": "Valheim (steam:892970) has two community integrations, KnlCE/valheim and this one. Astra 0.2.8 offers none when a game has more than one (catalogue_installer::community_of returns Community::Several), so nobody on 0.2.8 can install Valheim support. Nothing is wrong with this integration; the author has been told.",
+      "restore_when": "Fewer than 5% of active installs still run Astra 0.2.8 or older. Not at the 0.2.9 release: 0.2.8 counts a game's integrations without reading min_astra, so restoring earlier closes Valheim again for everyone who has not updated."
+    }
+  ]
+}

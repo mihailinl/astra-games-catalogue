@@ -12,14 +12,14 @@ import path from "node:path";
 import { test } from "node:test";
 
 import { verifyEnvelope, publicKeyFromBase64 } from "../lib/vendor/astra-registry/bot/lib/sign.mjs";
-import { bodyProblemsMany, declaredMembers, INDEX_SCHEMA, signatureCheck, successorProblems, verifyDocument, verifyEnvelopeAll, WITHDRAWN_SCHEMA, buildIndexBody } from "../lib/documents.mjs";
+import { bodyProblemsMany, declaredMembers, INDEX_SCHEMA, signatureCheck, successorProblems, verifyDocument, verifyEnvelopeAll, WITHDRAWN_SCHEMA, buildIndexBody, excludedRepoIds } from "../lib/documents.mjs";
 import { LIFT_KEEP_SECONDS, LIFTS_MAX } from "../lib/model.mjs";
 import { lastWithdrawn, listProblemsIntroduced, syncFirstPartyBindings, tryAct } from "../lib/pipeline.mjs";
 import { actsUnaccounted } from "../lib/acts.mjs";
 import { verifyingKeys } from "../lib/trust.mjs";
 import { validateMany } from "../lib/schemas.mjs";
 import { nextIssuedAt, selectSigner, selectSigners, signBoth } from "../lib/signing.mjs";
-import { emptyModeration, loadState, writeJson } from "../lib/state.mjs";
+import { emptyModeration, loadPolicy, loadState, writeJson } from "../lib/state.mjs";
 import { act, candidate, FOO_DESCRIPTOR, kindKeyRow, makeCatalogue, T0 } from "./catalogue.mjs";
 import { throwawayKey } from "./helpers.mjs";
 
@@ -842,4 +842,57 @@ test("first-party rows: a row with a token line, or with another owner id, on a 
   assert.deepEqual(syncFirstPartyBindings(state, fp, T0), [1409552680, 1409552749]);
   for (const id of ["1409552680", "1409552749"]) assert.deepEqual(state.bindings[id], { account: "mihailinl", repo_id: Number(id), repo_owner_id: 193032699, binding_token: null, bound_at: T0, first_party: true });
   assert.equal(state.bindings["0"], undefined, "a row that is not a repository id is never written");
+});
+
+// ── excluded.json: a repository kept out of the index for a while ──────────
+
+test("excluded.json takes every release of a repository out of the signed index, the state keeps them, and removing the row brings them back", () => {
+  const c = makeCatalogue();
+  const kept = candidate({ account: "knlce", slug: "valheim", appid: 892970 });
+  const hidden = candidate({ account: "friend", slug: "valheim-friend", appid: 892970 });
+  const hiddenLater = candidate({ account: "friend", slug: "valheim-friend", appid: 892970, repo_id: hidden.entry.publisher.repo_id, version: "1.0.1" });
+  c.sign({ candidates: [kept, hidden, hiddenLater] });
+  const ids = () => c.dist("games-index.json").signed.entries.map((e) => `${e.id}@${e.version}`).sort();
+  assert.deepEqual(ids(), ["friend/valheim-friend@1.0.0", "friend/valheim-friend@1.0.1", "knlce/valheim@1.0.0"]);
+
+  const row = { repo_id: hidden.entry.publisher.repo_id, entry_id: "friend/valheim-friend", since: "2026-12-10", requested_by: "test", reason: "two integrations for one game", restore_when: "never in this test" };
+  fs.writeFileSync(path.join(c.root, "excluded.json"), JSON.stringify({ schema: "astra.games.excluded/1", rows: [row] }));
+  c.sign();
+  assert.deepEqual(ids(), ["knlce/valheim@1.0.0"], "both releases of the excluded repository left the index");
+  const listed = c.state("entries.json").filter((e) => e.meta.status === "listed").map((e) => e.entry.id);
+  assert.equal(listed.filter((id) => id === "friend/valheim-friend").length, 2, "the state still holds them");
+
+  fs.rmSync(path.join(c.root, "excluded.json"));
+  c.sign();
+  assert.deepEqual(ids(), ["friend/valheim-friend@1.0.0", "friend/valheim-friend@1.0.1", "knlce/valheim@1.0.0"], "they come back with the next signing");
+});
+
+test("excluded.json: a row without its reason or its end, a bad repo_id or a repeated one is refused before anything is signed", () => {
+  const base = { repo_id: 123, entry_id: "a/b", since: "2026-12-10", requested_by: "test", reason: "r", restore_when: "w" };
+  for (const [rows, says] of [
+    [[{ ...base, restore_when: "" }], "restore_when"],
+    [[{ ...base, reason: undefined }], "reason"],
+    [[{ ...base, repo_id: "123" }], "repo_id"],
+    [[base, { ...base }], "appears twice"],
+  ]) {
+    const c = makeCatalogue();
+    c.sign({ candidates: [candidate({ slug: "x1" })] });
+    const before = fs.readFileSync(path.join(c.data, "dist", "games-index.json"), "utf8");
+    fs.writeFileSync(path.join(c.root, "excluded.json"), JSON.stringify({ schema: "astra.games.excluded/1", rows }));
+    assert.throws(() => c.sign({ candidates: [candidate({ slug: "x2" })] }), (e) => String(e.message).includes(says), says);
+    assert.equal(fs.readFileSync(path.join(c.data, "dist", "games-index.json"), "utf8"), before, `${says}: the signed index did not move`);
+  }
+  assert.throws(() => excludedRepoIds({ schema: "astra.games.excluded/0", rows: [] }), /schema must be/);
+  assert.equal(excludedRepoIds(null).size, 0);
+});
+
+// Every sign and resign run reads the committed file and refuses a bad one, so
+// a bad edit merged to main would stop re-signing (and the 8-day expiry with
+// it): the file this repository carries is held to the rules here, in CI.
+test("the excluded.json this repository carries passes the rules the signer holds it to", () => {
+  const root = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
+  const { excluded } = loadPolicy(root);
+  assert.notEqual(excluded, null, "excluded.json is missing from the repository root");
+  const ids = excludedRepoIds(excluded);
+  assert.equal(ids.size, excluded.rows.length);
 });
