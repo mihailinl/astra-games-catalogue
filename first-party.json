@@ -40,6 +40,7 @@
     { "repository_id": 1409552609, "tag": "v0.2.2", "asset": "astra-gi.zip", "sha256": "f75e6ed6bdc8ac068cbe7e19ba381ab1852840781c6cead59ec4a3d88ecc9f15" },
     { "repository_id": 1409552539, "tag": "v0.2.4", "asset": "astra-gi.zip", "sha256": "6754bf858c2e028f1c8264e5d2fa087d7209e922f148af1d2fbfd5a5612e940c" },
     { "repository_id": 1409552749, "tag": "v0.2.2", "asset": "astra-gi.zip", "sha256": "8be965c465228b05393f0b711e57e7f976c0140105c24b1b112d2836eb999f1c" },
-    { "repository_id": 1409552609, "tag": "v0.2.3", "asset": "astra-gi.zip", "sha256": "f8a7dc59c02af148c3620c173173fa150df566f085644a34729eb096524c2002" }
+    { "repository_id": 1409552609, "tag": "v0.2.3", "asset": "astra-gi.zip", "sha256": "f8a7dc59c02af148c3620c173173fa150df566f085644a34729eb096524c2002" },
+    { "repository_id": 1409552749, "tag": "v0.3.0", "asset": "astra-gi.zip", "sha256": "5e993dc2e9cb105dd606bcb67b3ca154804f98707374c88f0fec712176518954" }
   ]
 }
