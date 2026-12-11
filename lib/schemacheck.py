@@ -120,7 +120,19 @@ SCHEMAS = {
     "games-withdrawn-v1": VENDOR / "spec/games/schemas/games-withdrawn-v1.schema.json",
     "manifest": VENDOR / "spec/games/schemas/manifest.schema.json",
     "engine-descriptor-v1": VENDOR / "spec/games/schemas/engine-descriptor-v1.schema.json",
+    # astra-registry's publisher record (lib/publishers.mjs), vendored at its own pin
+    "publisher-v1": HERE / "vendor" / "astra-registry" / "schema" / "publisher-v1.json",
 }
+
+
+def _without_unsupported(node):
+    """schemalite refuses a keyword it does not check; `uniqueItems` on a record's `covers` is the one
+    the registry's schema uses. Its rule (a login claimed once) is enforced by lib/publishers.mjs's claims."""
+    if isinstance(node, dict):
+        return {k: _without_unsupported(v) for k, v in node.items() if k != "uniqueItems"}
+    if isinstance(node, list):
+        return [_without_unsupported(v) for v in node]
+    return node
 
 MANIFEST_NAME = "astra-gi.toml"
 MANIFEST_CAP = 256 * 1024
@@ -135,7 +147,8 @@ def validate(items):
             out.append({"ok": False, "error": f"unknown schema {name!r}"})
             continue
         if name not in cache:
-            cache[name] = json.loads(SCHEMAS[name].read_text(encoding="utf-8"))
+            schema = json.loads(SCHEMAS[name].read_text(encoding="utf-8"))
+            cache[name] = _without_unsupported(schema) if name == "publisher-v1" else schema
         try:
             schemalite.validate(item.get("doc"), cache[name])
             out.append({"ok": True, "error": ""})

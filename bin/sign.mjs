@@ -7,7 +7,7 @@
 // exist; reads them from the environment, never from arguments.
 //
 //   node bin/sign.mjs --data <data-branch checkout> --trust <trust.json>
-//                     [--candidates <dir>] [--signable <signable.json>] [--acts <acts.json>] [--health <health.json>] [--report <file>]
+//                     [--candidates <dir>] [--signable <signable.json>] [--acts <acts.json>] [--health <health.json>] [--report <file>] [--publishers <dir>]
 //
 //   --trust        the published, root-signed trust.json (astra-registry
 //                  registry/v1/trust.json); its `kind_keys` say which two keys
@@ -21,6 +21,11 @@
 //   --acts         a JSON list of astra.games.act/1, oldest first, as sign.yml's
 //                  work job pulled them (GET bot/games/work); absent = none
 //   --health       the plugins service's counts, a JSON object or null
+//   --publishers   astra-registry's publishers/ directory (its policy/first-party.json
+//                  beside it): the index gains `publishers` for accounts a reviewed
+//                  record names by numeric id (lib/publishers.mjs). An unreadable
+//                  directory or a malformed record refuses the run; absent, the
+//                  index has no `publishers` member
 //   --report       where to write the run's report for the report job
 //
 // Nothing a service or a dispatcher wrote is read from an event or
@@ -34,6 +39,7 @@ import path from "node:path";
 
 import { runSign } from "../lib/pipeline.mjs";
 import { readCandidates } from "../lib/candidates.mjs";
+import { loadPublisherRegistry } from "../lib/publishers.mjs";
 import { checkSignable } from "../lib/service.mjs";
 import { writeJson } from "../lib/state.mjs";
 import { ROOT } from "../lib/vendored.mjs";
@@ -90,7 +96,7 @@ export function readWorkFiles({ actsFile, healthFile, signableFile = null, now =
 if (import.meta.url === `file://${process.argv[1]}`) {
   try {
     const data = opt("--data");
-    if (!data || !opt("--trust")) throw new Error("usage: bin/sign.mjs --data <dir> --trust <trust.json> [--candidates <dir>] [--signable <file>] [--acts <file>] [--health <file>] [--report <file>]");
+    if (!data || !opt("--trust")) throw new Error("usage: bin/sign.mjs --data <dir> --trust <trust.json> [--candidates <dir>] [--signable <file>] [--acts <file>] [--health <file>] [--report <file>] [--publishers <dir>]");
     const { acts, health, signable, signableProblem } = readWorkFiles({ actsFile: opt("--acts"), healthFile: opt("--health"), signableFile: opt("--signable") });
     if (signable === null) console.error(`::warning::${signableProblem}; no new candidate is signed this run (acts, health and the re-sign go on)`);
     const report = runSign({
@@ -103,6 +109,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       signable,
       acts,
       health,
+      publisherRegistry: opt("--publishers") ? loadPublisherRegistry(opt("--publishers")) : null,
     });
     console.log(JSON.stringify({ ...report, acts: report.acts.map((a) => ({ ref: a.confirmation.ref, type: a.type, seq: a.seq })) }));
     if (opt("--report")) writeJson(opt("--report"), report);
@@ -110,6 +117,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       fs.appendFileSync(process.env.GITHUB_OUTPUT, `issued_at=${report.issuedAt}\nkey_id=${report.keyId}\nrefused_acts=${report.refusedActs.length}\n`);
     }
     // signed, but a person should know (signing.mjs droppedCoSigners); an annotation in Actions
+    for (const w of report.publisherProblems ?? []) console.error(`${process.env.GITHUB_ACTIONS === "true" ? "::error::" : "error: "}${w}`);
     for (const w of report.warnings ?? []) console.error(`${process.env.GITHUB_ACTIONS === "true" ? "::warning::" : "warning: "}${w}`);
     if (report.firstPartyBound?.length) console.log(`first-party bindings written for ${report.firstPartyBound.join(", ")}: the plugins service polls these repositories from this commit of data`);
     for (const l of report.leftOut) console.log(`candidate ${l.lease_id ?? "(no lease)"} left out: ${l.reason}; it is not settled, and nothing listed moves`);

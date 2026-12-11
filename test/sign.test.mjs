@@ -207,6 +207,18 @@ test("§5.2: health, unmaintained and recommended_foundations are emitted only w
   assert.equal("failure_rate" in fewer.entries[0].health, false, "fewer than 20 reports means no value");
 });
 
+test("description: the index carries each entry's description, {} for an entry that has none, and the signed index validates", () => {
+  const c = makeCatalogue();
+  const withText = candidate({ slug: "d1" });
+  withText.entry.description = { en: "Climb together.", ru: "Лазайте вместе." };
+  const without = candidate({ slug: "d2" });
+  delete without.entry.description; // an entry listed before the member existed
+  c.sign({ candidates: [withText, without] });
+  const idx = c.dist("games-index.json").signed;
+  assert.deepEqual(idx.entries.find((e) => e.id.endsWith("/d1")).description, { en: "Climb together.", ru: "Лазайте вместе." });
+  assert.deepEqual(idx.entries.find((e) => e.id.endsWith("/d2")).description, {});
+});
+
 // ── K12: AstraPlugins' index and withdrawn goldens through this validator ──
 
 test("K12: every index and withdrawn golden gets the verdict vectors.json records", () => {

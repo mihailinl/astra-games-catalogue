@@ -1,0 +1,22 @@
+# VENDORED from mihailinl/AstraPlugins at e6f87bacc3d317af846e49bfbd6b6dfd01b4d5ee, path testdata/games/manifests/valid/integration-description.toml.
+# Do not edit. lib/vendored.mjs (canary K9/K12) compares everything below the next line with that commit.
+# END OF VENDOR HEADER
+# Valid: [integration.description] with en plus other locales (manifest.md §2.10).
+schema = 1
+
+[integration]
+id = "someone.peak-astra"
+name = "Astra in PEAK"
+version = "1.2.0"
+license = "MIT"
+
+[integration.description]
+en = "Climb ledges together: she calls out the next hold and cheers at the summit."
+ru = "Лазайте вместе: она подсказывает следующую зацепку и радуется на вершине."
+pt-BR = "Escale juntos."
+
+[target]
+steam_appid = 1966720
+exe = "Lethal Company.exe"
+platforms = ["windows-x64"]
+anti_cheat = "none"

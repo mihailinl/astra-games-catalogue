@@ -47,13 +47,16 @@ jobs:
           path: catalogue-data
           persist-credentials: false
 
-      - name: Check out the published trust.json (astra-registry; verified under the compiled roots)
+      - name: Check out the published trust.json and the reviewed publisher records (astra-registry; verified under the compiled roots)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: mihailinl/astra-registry
           ref: main
           path: registry
-          sparse-checkout: registry/v1/trust.json
+          sparse-checkout: |
+            registry/v1/trust.json
+            /publishers/
+            /policy/first-party.json
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
@@ -66,7 +69,7 @@ jobs:
         env:
           GAMES_SIGNING_KEY_CURRENT: ${{ secrets.GAMES_SIGNING_KEY_CURRENT }}
           GAMES_SIGNING_KEY_NEXT: ${{ secrets.GAMES_SIGNING_KEY_NEXT }}
-        run: node bin/resign.mjs --data catalogue-data --trust registry/registry/v1/trust.json
+        run: node bin/resign.mjs --data catalogue-data --trust registry/registry/v1/trust.json --publishers registry/publishers
 
       - name: Push the documents to `data`
         env:

@@ -15,6 +15,16 @@ the two documents every Astra client reads:
 | `astra.games.index/1` | every listed release, the moderator rows (`games[]`, `anticheat[]`, `loaders[]`) and who owns each engine code | [`games-index-v1.md`](https://github.com/mihailinl/AstraPlugins/blob/main/spec/games/games-index-v1.md) |
 | `astra.games.withdrawn/1` | yanks, delistings, deprecations and revocations | [`games-withdrawn-v1.md`](https://github.com/mihailinl/AstraPlugins/blob/main/spec/games/games-withdrawn-v1.md) |
 
+Each entry carries a per-locale `description` copied from the manifest's
+`[integration.description]` table (`{}` when absent; `manifest.md` §2.10), so a
+card says what the integration does instead of listing generic capabilities.
+
+When signing is given astra-registry's `publishers/` (`--publishers`, as `sign.yml` and
+`resign.yml` do), the index gains `publishers`: the registry's reviewed record for an
+account, matched by the entry's numeric `repo_owner_id` and never by login, with the
+registry's own rule that `astra_team` goes only to ids in its `policy/first-party.json`
+(`lib/publishers.mjs`). A client shows the badge only when that id equals the entry's.
+
 Both are small JSON documents in the plugin envelope, signed with Ed25519, and
 re-signed every day and on every change. A copy older than 7 days stops new
 installs and updates; Play and repair of what is already installed keep

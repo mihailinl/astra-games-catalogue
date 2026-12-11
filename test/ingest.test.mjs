@@ -870,3 +870,33 @@ test("a knowledge folder over 64 MiB is refused by its declared size, before an 
   assert.equal(r.ok, false);
   assert.match(r.error, /holds more than 67108864 bytes/);
 });
+
+// ── [integration.description] (manifest.md §2.10) ───────────────────────
+const withDescription = (table) => stagingZip(fixtureText("astra-gi.toml").replace("\n[target]", `\n[integration.description]\n${table}\n\n[target]`));
+
+test("description: the manifest's [integration.description] is copied into the entry, per locale", async () => {
+  const c = await run({ zip: withDescription('en = "Climb together."\nru = "Лазайте вместе."') });
+  assert.deepEqual(c.entry.description, { en: "Climb together.", ru: "Лазайте вместе." }, JSON.stringify(c.findings));
+});
+
+test("description: no table gives {}", async () => {
+  const c = await run();
+  assert.deepEqual(c.entry.description, {});
+});
+
+test("description: no en, a bad locale key, a 601-code-point text and a non-string are each refused E_MANIFEST_INVALID", async () => {
+  for (const table of ['ru = "Лазайте вместе."', 'en = "ok"\nEnglish = "x"', `en = "${"я".repeat(601)}"`, "en = 5"]) {
+    const c = await run({ zip: withDescription(table) });
+    assert.ok(codes(c).includes("E_MANIFEST_INVALID"), `${table.slice(0, 30)}: ${JSON.stringify(c.findings)}`);
+  }
+  // 33 locales, and a bidi override or a control character in a text (the vendored schema's own rules)
+  const many = Array.from({ length: 33 }, (_, i) => `${String.fromCharCode(97 + (i % 26))}${String.fromCharCode(97 + Math.floor(i / 26))} = "x"`).join("\n").replace("aa = ", "en = ");
+  for (const table of [many, 'en = "abc\\u202Edef"', 'en = "abc\\u0007def"', 'en = "abc\\u007Fdef"']) {
+    const c = await run({ zip: withDescription(table) });
+    assert.ok(codes(c).includes("E_MANIFEST_INVALID"), `${table.slice(0, 40)}: ${JSON.stringify(c.findings)}`);
+  }
+  const lines = await run({ zip: withDescription('en = "one\\ntwo"') });
+  assert.deepEqual(lines.entry.description, { en: "one\ntwo" });
+  const ok = await run({ zip: withDescription(`en = "${"я".repeat(600)}"`) });
+  assert.ok(!codes(ok).includes("E_MANIFEST_INVALID"));
+});
