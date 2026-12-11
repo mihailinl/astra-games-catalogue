@@ -993,18 +993,70 @@ test("a hold whose repository owner differs from the first-party.json row stays"
   assert.equal(c.state("holds.json").length, 1);
 });
 
-test("an admitted hold whose version is already listed stays, with the reason", () => {
+test("an admission acceptCandidate refuses leaves the hold and is a warning, not a result", () => {
   const { c, pin, sha } = heldFirstParty();
   pin(sha);
   // the same version reached the catalogue by another path meanwhile
-  const dup = candidate({ ...FP_PEAK, version: "9.9.9" });
-  const state = JSON.parse(fs.readFileSync(path.join(c.data, "holds.json"), "utf8"));
-  assert.equal(state.length, 1);
-  c.sign({ candidates: [dup], now: T0 + 5 });
-  // accepting dup cleared the hold itself (same hold id), so seed it back
-  fs.writeFileSync(path.join(c.data, "holds.json"), JSON.stringify(state));
+  const held = c.state("holds.json");
+  c.sign({ candidates: [candidate({ ...FP_PEAK, version: "9.9.9" })], now: T0 + 5 });
+  // accepting it cleared the hold itself (same hold id), so seed the hold back
+  fs.writeFileSync(path.join(c.data, "holds.json"), JSON.stringify(held));
   const r = c.sign({ now: T0 + 10 });
-  assert.equal(r.pinnedHoldsAdmitted[0].result, "refused");
-  assert.match(r.pinnedHoldsAdmitted[0].reason, /already in the catalogue/);
+  assert.deepEqual(r.pinnedHoldsAdmitted, []);
+  assert.ok(r.warnings.some((w) => /1409552680@v9\.9\.9 stays held: .*already in the catalogue/.test(w)), JSON.stringify(r.warnings));
   assert.equal(c.state("holds.json").length, 1);
+});
+
+test("a hold for a game moderators refused stays held, with a warning", () => {
+  const { c, pin, sha } = heldFirstParty();
+  pin(sha);
+  const moderation = { ...c.state("moderation.json"), games: [{ store: "steam", id: 4000001, refuse: { reason: "the developer asked" } }] };
+  fs.writeFileSync(path.join(c.data, "moderation.json"), JSON.stringify(moderation));
+  const r = c.sign({ now: T0 + 10 });
+  assert.deepEqual(r.pinnedHoldsAdmitted, []);
+  assert.ok(r.warnings.some((w) => /stays held: E_GAME_REFUSED/.test(w)), JSON.stringify(r.warnings));
+  assert.equal(c.state("holds.json").length, 1);
+  assert.deepEqual(indexIds(c), []);
+});
+
+test("a fresh candidate for a refused game is refused by the signer too", () => {
+  const c = makeCatalogue();
+  c.sign();
+  const moderation = { ...c.state("moderation.json"), games: [{ store: "steam", id: 4000001, refuse: { reason: "the developer asked" } }] };
+  fs.writeFileSync(path.join(c.data, "moderation.json"), JSON.stringify(moderation));
+  const r = c.sign({ candidates: [candidate()], now: T0 + 10 });
+  assert.equal(r.accepted[0].result, "refused");
+  assert.match(r.accepted[0].reason, /E_GAME_REFUSED/);
+});
+
+test("an admission that would leave a withdrawn list the signer refuses stays held; the run still signs", () => {
+  const { c, pin, sha } = heldFirstParty();
+  // a second entry id in the repository, and a repository-wide row naming no entry_id: admitting makes it ambiguous (R43)
+  c.sign({ candidates: [candidate({ ...FP_PEAK, slug: "astra-peak", version: "9.0.0" })], now: T0 + 1 });
+  c.sign({ acts: [act("M_YANK", { repo_id: FP_PEAK.repo_id, versions: "9.0.0", reason_code: "policy", reason_text: "x" }, T0 + 2)], now: T0 + 3 });
+  pin(sha);
+  const hold = c.state("holds.json")[0];
+  hold.candidate.entry.id = "mihailinl/astra-peak-two";
+  hold.candidate.meta.manifest_id = "mihailinl.astra-peak-two";
+  fs.writeFileSync(path.join(c.data, "holds.json"), JSON.stringify([hold]));
+  const r = c.sign({ now: T0 + 10 });
+  assert.deepEqual(r.pinnedHoldsAdmitted, []);
+  assert.ok(r.warnings.some((w) => /stays held: /.test(w) && /R43|withdrawn list/.test(w)), JSON.stringify(r.warnings));
+  assert.equal(c.state("holds.json").length, 1);
+  assert.equal(c.dist("games-index.json").signed.issued_at, T0 + 10);
+});
+
+test("the pinned admission and an accepted M_RELEASE_HOLD write the same entry row", () => {
+  const viaPin = heldFirstParty();
+  viaPin.pin(viaPin.sha);
+  viaPin.c.sign({ now: T0 + 10 });
+  const viaAct = heldFirstParty();
+  viaAct.c.sign({ acts: [act("M_RELEASE_HOLD", { hold_id: "1409552680@v9.9.9", decision: "accept" }, T0 + 10)], now: T0 + 10 });
+  const row = (x) => { const e = x.c.state("entries.json"); assert.equal(e.length, 1); const { released_by, ...meta } = e[0].meta; return { entry: e[0].entry, meta, released_by }; };
+  const a = row(viaPin);
+  const b = row(viaAct);
+  assert.equal(a.released_by, "first-party-pin");
+  assert.equal(b.released_by, "mod-1");
+  assert.deepEqual(a.entry, b.entry);
+  assert.deepEqual(a.meta, b.meta);
 });
