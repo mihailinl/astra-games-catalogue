@@ -3,7 +3,7 @@
   "signatures": [
     {
       "key_id": "astra-games-2026a",
-      "sig": "IfaR23oISPbPnbqTnmGQZw3BRF2q4qaPQf+bIlVKP+yt7ornUiDBNtX0URqfE9ryT6vryING2hLJKCn4K0B3DA=="
+      "sig": "QERjIKJ3i1y8Swy1LjqyNElsp6+8DdshCeBWQAxoOlmySCDJpJOxxyLDy7VJY05kS80fD31W9R9pe8URZnIaCA=="
     }
   ],
   "signed": {
@@ -358,6 +358,72 @@
           "launch": true,
           "profile_files": true
         },
+        "code_changed": true,
+        "content": [],
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [],
+        "foundation": null,
+        "id": "mihailinl/astra-content-warning",
+        "kind": "integration",
+        "licence": "MIT",
+        "link": null,
+        "min_astra": "0.2.8",
+        "notes": {},
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1409552609,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {},
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "24afa30225c51dc7fdd557920ae9fbdbe66d2369",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "v0.2.2",
+          "repo": "mihailinl/astra-content-warning",
+          "repo_id": 1409552609,
+          "repo_owner_id": 193032699,
+          "sha256": "f75e6ed6bdc8ac068cbe7e19ba381ab1852840781c6cead59ec4a3d88ecc9f15",
+          "size": 861220,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "exe": "Content Warning.exe",
+          "id": 2881650,
+          "store": "steam"
+        },
+        "version": "0.2.2"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
+              "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
         "code_changed": false,
         "content": [],
         "descriptor": null,
@@ -401,6 +467,72 @@
           "store": "steam"
         },
         "version": "0.2.3"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
+              "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": true,
+        "content": [],
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [],
+        "foundation": null,
+        "id": "mihailinl/astra-lethal-company",
+        "kind": "integration",
+        "licence": "MIT",
+        "link": null,
+        "min_astra": "0.2.8",
+        "notes": {},
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1409552539,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {},
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "0352b7fab9c05cf85abf877c7da625728bd0e3af",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "v0.2.4",
+          "repo": "mihailinl/astra-lethal",
+          "repo_id": 1409552539,
+          "repo_owner_id": 193032699,
+          "sha256": "6754bf858c2e028f1c8264e5d2fa087d7209e922f148af1d2fbfd5a5612e940c",
+          "size": 860880,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "exe": "Lethal Company.exe",
+          "id": 1966720,
+          "store": "steam"
+        },
+        "version": "0.2.4"
       },
       {
         "built_on": null,
@@ -490,6 +622,72 @@
           "launch": true,
           "profile_files": true
         },
+        "code_changed": true,
+        "content": [],
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [],
+        "foundation": null,
+        "id": "mihailinl/astra-peak",
+        "kind": "integration",
+        "licence": "MIT",
+        "link": null,
+        "min_astra": "0.2.8",
+        "notes": {},
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1409552680,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {},
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "a41a6e0ea5244e254ce6da4cb13cd1f7e8754733",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "v0.3.3",
+          "repo": "mihailinl/astra-peak",
+          "repo_id": 1409552680,
+          "repo_owner_id": 193032699,
+          "sha256": "496cfda8e2bfd4c493f8735e38c804be0c4ddbc8a67c4c6bb974961587975604",
+          "size": 862700,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "exe": "PEAK.exe",
+          "id": 3527290,
+          "store": "steam"
+        },
+        "version": "0.3.3"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
+              "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
         "code_changed": false,
         "content": [],
         "descriptor": null,
@@ -533,11 +731,211 @@
           "store": "steam"
         },
         "version": "0.2.1"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
+              "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": true,
+        "content": [],
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [],
+        "foundation": null,
+        "id": "mihailinl/astra-repo",
+        "kind": "integration",
+        "licence": "MIT",
+        "link": null,
+        "min_astra": "0.2.8",
+        "notes": {},
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1409552749,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {},
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "04f78a9709bc1271f15b607049da69c638a77663",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "v0.2.2",
+          "repo": "mihailinl/astra-repo",
+          "repo_id": 1409552749,
+          "repo_owner_id": 193032699,
+          "sha256": "8be965c465228b05393f0b711e57e7f976c0140105c24b1b112d2836eb999f1c",
+          "size": 860663,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "exe": "REPO.exe",
+          "id": 3241660,
+          "store": "steam"
+        },
+        "version": "0.2.2"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
+              "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": false,
+        "content": [],
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [],
+        "foundation": null,
+        "id": "mihailinl/astra-unity",
+        "kind": "foundation",
+        "licence": "MIT",
+        "link": null,
+        "min_astra": "0.2.8",
+        "notes": {
+          "en": "**0.10.0 — lively follow: a companion beside you, not a shadow behind you**\n\n**Following you (every game, `FollowBrain`)** (#13)\n- **When you stand still,** she stays where she is however you look around. Every 3–8 s she strolls to a spot near you (more often one you can see), looks around, and turns back to you.\n  - New knob `Follow.RoamRadius` (default 5; 0 = she stays put). It is also an `IntegrationDefaults` / `FollowSettings` field.\n- **When you walk off** past `FollowStart`, she comes along **beside** you on her own side, 50–105° off your heading. The angle is re-picked every 3–7 s, and she paces you and closes the gap. When you stop, she stops about there.\n- She never heads toward you inside `KeepDistance`. Standing, she turns to face you smoothly, with no twitching when you're right at her.\n- Your pace is sampled over 0.15 s, so a game whose feet jitter (PEAK's ragdoll) no longer reads as walking.\n- `TrySpotNear`, used when she reappears and for an integration's leap, tries in front at a side first and behind last.\n- `[Diagnostics] Follow` (off by default) logs her decisions for testers.\n\n**Compatibility.** No existing key or default changed, so saved configs keep meaning what they meant. Integrations built against 0.8.x–0.9.x keep working. Each integration bundles its own copy of the foundation, so an integration gets the new follow when it is rebuilt against 0.10.0. The template moves to 0.10.0 in a follow-up (`tools/pin-template.sh 0.10.0`).\n\n**Checked**\n- Live in PEAK by the owner, with the same patch on foundation 0.8.1.\n- `check-game-members` found 0 missing members:\n  - URP 17 adapter against Content Warning (6000.0.67) and PEAK (6000.3.15);\n  - URP 14 adapter against a Unity 2022.3.50 URP player;\n  - HDRP adapter against Lethal Company (2022.3.62).\n- Not tested live: a third-person game, and the IL2CPP build.\n\n| asset | sha256 |\n|---|---|\n| astra-gi.zip | `c7ea81f88663cdce701f42220e045e773e6e8c8b9c30ab3563b05ecd19bd39f1` |\n| astra-gi-il2cpp.zip | `df"
+        },
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {},
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "9ff28b860c62aefe8aebf58f0ed208620b638c62",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "v0.10.0",
+          "repo": "mihailinl/astra-bepinex",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699,
+          "sha256": "c7ea81f88663cdce701f42220e045e773e6e8c8b9c30ab3563b05ecd19bd39f1",
+          "size": 865566,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "engine": "unity-mono",
+          "exe": "*"
+        },
+        "version": "0.10.0"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
+              "sha256": "dcda3de39e2dadb4a2d3ab71de02c16e501690eac7f2c81c7c7a1b4c2a934230"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": false,
+        "content": [],
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [],
+        "foundation": null,
+        "id": "mihailinl/astra-unity-il2cpp",
+        "kind": "foundation",
+        "licence": "MIT",
+        "link": null,
+        "min_astra": "0.2.8",
+        "notes": {
+          "en": "The Unity IL2CPP runner 0.10.0 as its own release, so the Workshop game catalogue lists it. It is byte-identical to v0.10.0's astra-gi-il2cpp.zip (sha256 dfd2f45e438d11435a7aa386f2a93901adeea161bf756a62b763c5eb59870847). The release notes are on v0.10.0."
+        },
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {},
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "9ff28b860c62aefe8aebf58f0ed208620b638c62",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "il2cpp-v0.10.0",
+          "repo": "mihailinl/astra-bepinex",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699,
+          "sha256": "dfd2f45e438d11435a7aa386f2a93901adeea161bf756a62b763c5eb59870847",
+          "size": 34641725,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "engine": "unity-il2cpp",
+          "exe": "*"
+        },
+        "version": "0.10.0"
       }
     ],
-    "expires_at": 1797584482,
+    "expires_at": 1797585703,
     "games": [],
-    "issued_at": 1796979682,
+    "issued_at": 1796980903,
     "key_id": "games-current",
     "loaders": [
       {
@@ -547,6 +945,6 @@
       }
     ],
     "schema": "astra.games.index/1",
-    "serial": 1796979682
+    "serial": 1796980903
   }
 }
