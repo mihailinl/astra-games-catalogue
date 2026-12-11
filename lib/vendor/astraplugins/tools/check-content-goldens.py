@@ -1,4 +1,4 @@
-# VENDORED from mihailinl/AstraPlugins at 533340f4f4be6acb5039ae8169475cc749522d88, path tools/check-content-goldens.py.
+# VENDORED from mihailinl/AstraPlugins at e6f87bacc3d317af846e49bfbd6b6dfd01b4d5ee, path tools/check-content-goldens.py.
 # Do not edit. lib/vendored.mjs (canary K9/K12) compares everything below the next line with that commit.
 # END OF VENDOR HEADER
 #!/usr/bin/env python3
