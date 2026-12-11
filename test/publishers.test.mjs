@@ -217,3 +217,12 @@ test("the committed sign.yml and resign.yml check out publishers/ and policy/fir
     assert.match(t, /node bin\/(re)?sign\.mjs [^\n]*--publishers registry\/publishers/, f);
   }
 });
+
+test("a record the validator itself cannot read (nested past its recursion limit) gives no records and a problem, never a throw", () => {
+  const dir = registryDir([knlce()]);
+  // parses in Node, but too deep for the validator process to parse
+  fs.writeFileSync(path.join(dir, "deep.json"), `{"owner":"deep","x":${"[".repeat(200000)}${"]".repeat(200000)}}`);
+  const reg = loadPublisherRegistry(dir);
+  assert.deepEqual(reg.records, []);
+  assert.match(reg.problems[0], /could not be validated/);
+});
