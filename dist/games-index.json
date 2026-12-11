@@ -3,7 +3,7 @@
   "signatures": [
     {
       "key_id": "astra-games-2026a",
-      "sig": "QERjIKJ3i1y8Swy1LjqyNElsp6+8DdshCeBWQAxoOlmySCDJpJOxxyLDy7VJY05kS80fD31W9R9pe8URZnIaCA=="
+      "sig": "q6QMA0OCofMv6381Ajb98UBIg/McnRVm3ZgzeS11jH3kB1oSEsqcUxrWqJBbfor+NGEap/PcwlIB5DVQzmk9DA=="
     }
   ],
   "signed": {
@@ -47,6 +47,7 @@
         "content_confirmed": {
           "market.rights.animations": 1
         },
+        "description": {},
         "descriptor": null,
         "descriptor_sha256": null,
         "engine_versions": null,
@@ -177,6 +178,7 @@
         "content_confirmed": {
           "market.rights.animations": 1
         },
+        "description": {},
         "descriptor": null,
         "descriptor_sha256": null,
         "engine_versions": null,
@@ -294,6 +296,7 @@
         },
         "code_changed": false,
         "content": [],
+        "description": {},
         "descriptor": null,
         "descriptor_sha256": null,
         "engine_versions": null,
@@ -360,6 +363,7 @@
         },
         "code_changed": true,
         "content": [],
+        "description": {},
         "descriptor": null,
         "descriptor_sha256": null,
         "engine_versions": null,
@@ -426,6 +430,7 @@
         },
         "code_changed": false,
         "content": [],
+        "description": {},
         "descriptor": null,
         "descriptor_sha256": null,
         "engine_versions": null,
@@ -492,6 +497,7 @@
         },
         "code_changed": true,
         "content": [],
+        "description": {},
         "descriptor": null,
         "descriptor_sha256": null,
         "engine_versions": null,
@@ -558,6 +564,7 @@
         },
         "code_changed": false,
         "content": [],
+        "description": {},
         "descriptor": null,
         "descriptor_sha256": null,
         "engine_versions": null,
@@ -624,6 +631,7 @@
         },
         "code_changed": true,
         "content": [],
+        "description": {},
         "descriptor": null,
         "descriptor_sha256": null,
         "engine_versions": null,
@@ -690,6 +698,7 @@
         },
         "code_changed": false,
         "content": [],
+        "description": {},
         "descriptor": null,
         "descriptor_sha256": null,
         "engine_versions": null,
@@ -756,6 +765,7 @@
         },
         "code_changed": true,
         "content": [],
+        "description": {},
         "descriptor": null,
         "descriptor_sha256": null,
         "engine_versions": null,
@@ -822,6 +832,7 @@
         },
         "code_changed": false,
         "content": [],
+        "description": {},
         "descriptor": null,
         "descriptor_sha256": null,
         "engine_versions": null,
@@ -889,6 +900,7 @@
         },
         "code_changed": false,
         "content": [],
+        "description": {},
         "descriptor": null,
         "descriptor_sha256": null,
         "engine_versions": null,
@@ -933,9 +945,9 @@
         "version": "0.10.0"
       }
     ],
-    "expires_at": 1797585703,
+    "expires_at": 1797615923,
     "games": [],
-    "issued_at": 1796980903,
+    "issued_at": 1797011123,
     "key_id": "games-current",
     "loaders": [
       {
@@ -944,7 +956,23 @@
         "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
       }
     ],
+    "publishers": {
+      "KnlCE": {
+        "description": "Astra's co-founder and main developer",
+        "display_name": "KNICE",
+        "github_id": 114572819,
+        "tier": "astra_team",
+        "verified_at": "2026-08-19"
+      },
+      "mihailinl": {
+        "description": "Astra's creator and main developer",
+        "display_name": "Mihailin",
+        "github_id": 193032699,
+        "tier": "astra_team",
+        "verified_at": "2026-08-19"
+      }
+    },
     "schema": "astra.games.index/1",
-    "serial": 1796980903
+    "serial": 1797011123
   }
 }
