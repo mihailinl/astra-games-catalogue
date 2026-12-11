@@ -896,3 +896,115 @@ test("the excluded.json this repository carries passes the rules the signer hold
   const ids = excludedRepoIds(excluded);
   assert.equal(ids.size, excluded.rows.length);
 });
+
+// ── a first-party hold settles itself once its pin lands ─────────────────
+//
+// The service never leases a held release again, so a release published before
+// its pin merged stayed held forever; the signer admits it from first-party.json.
+
+const FP_PEAK = { account: "mihailinl", slug: "astra-peak", repo_id: 1409552680, owner_id: 193032699, first_party: true };
+const UNPINNED = [{ code: "H_FIRST_PARTY_UNPINNED", message: "no pin" }];
+
+function heldFirstParty(over = {}) {
+  const c = makeCatalogue();
+  const held = candidate({ ...FP_PEAK, version: "9.9.9", verdict: "hold", findings: UNPINNED, ...over });
+  assert.equal(c.sign({ candidates: [held] }).accepted[0].result, "held");
+  const fpFile = path.join(c.root, "first-party.json");
+  const fp = JSON.parse(fs.readFileSync(fpFile, "utf8"));
+  const pin = (sha256) => {
+    const s = held.entry.source;
+    fp.pins.push({ repository_id: s.repo_id, tag: s.release_tag, asset: s.asset, sha256 });
+    fs.writeFileSync(fpFile, JSON.stringify(fp));
+  };
+  return { c, held, fp, fpFile, pin, sha: held.entry.source.sha256 };
+}
+const indexIds = (c) => c.dist("games-index.json").signed.entries.map((e) => `${e.id}@${e.version}`);
+
+test("a held first-party release is admitted by the run after its matching pin lands", () => {
+  const { c, pin, sha } = heldFirstParty();
+  pin(sha);
+  const r = c.sign({ now: T0 + 10 });
+  assert.deepEqual(r.pinnedHoldsAdmitted.map((a) => [a.hold_id, a.result]), [["1409552680@v9.9.9", "listed"]]);
+  assert.deepEqual(c.state("holds.json"), []);
+  assert.deepEqual(indexIds(c), ["mihailinl/astra-peak@9.9.9"]);
+  const e = c.state("entries.json")[0];
+  assert.equal(e.meta.released_by, "first-party-pin");
+  assert.equal(e.entry.publisher.account, "mihailinl");
+});
+
+test("a re-sign with no candidates and no acts admits the pinned hold", () => {
+  const { c, pin, sha } = heldFirstParty();
+  pin(sha);
+  const r = c.sign({ now: T0 + 10, candidates: [], acts: [] });
+  assert.equal(r.pinnedHoldsAdmitted.length, 1);
+  assert.deepEqual(indexIds(c), ["mihailinl/astra-peak@9.9.9"]);
+});
+
+test("a hold with no pin stays held", () => {
+  const { c } = heldFirstParty();
+  const r = c.sign({ now: T0 + 10 });
+  assert.deepEqual(r.pinnedHoldsAdmitted, []);
+  assert.equal(c.state("holds.json").length, 1);
+  assert.deepEqual(indexIds(c), []);
+});
+
+test("require_pin:false is not a pin: the hold stays", () => {
+  const { c, fp, fpFile } = heldFirstParty();
+  fp.rule.require_pin = false;
+  fs.writeFileSync(fpFile, JSON.stringify(fp));
+  assert.deepEqual(c.sign({ now: T0 + 10 }).pinnedHoldsAdmitted, []);
+  assert.equal(c.state("holds.json").length, 1);
+});
+
+test("a pin that disagrees with the held bytes leaves the hold, with a warning, and the run still signs", () => {
+  const { c, pin } = heldFirstParty();
+  pin("a".repeat(64));
+  const r = c.sign({ now: T0 + 10 });
+  assert.deepEqual(r.pinnedHoldsAdmitted, []);
+  assert.equal(c.state("holds.json").length, 1);
+  assert.ok(r.warnings.some((w) => /1409552680@v9\.9\.9 stays held.*E_PIN_MISMATCH|pins .*astra-gi\.zip/.test(w)), JSON.stringify(r.warnings));
+  assert.equal(c.dist("games-index.json").signed.issued_at, T0 + 10);
+});
+
+test("a hold with another code beside the unpinned one stays", () => {
+  const { c, pin, sha } = heldFirstParty({ findings: [...UNPINNED, { code: "R_BINDING_CHANGED", message: "moved" }] });
+  pin(sha);
+  assert.deepEqual(c.sign({ now: T0 + 10 }).pinnedHoldsAdmitted, []);
+  assert.equal(c.state("holds.json").length, 1);
+});
+
+test("a community hold with the sole unpinned code stays, pin or not", () => {
+  const c = makeCatalogue();
+  const held = candidate({ account: "mihailinl", slug: "astra-peak", repo_id: 1409552680, owner_id: 193032699, first_party: false, verdict: "hold", findings: UNPINNED });
+  c.sign({ candidates: [held] });
+  const fpFile = path.join(c.root, "first-party.json");
+  const fp = JSON.parse(fs.readFileSync(fpFile, "utf8"));
+  const s = held.entry.source;
+  fp.pins.push({ repository_id: s.repo_id, tag: s.release_tag, asset: s.asset, sha256: s.sha256 });
+  fs.writeFileSync(fpFile, JSON.stringify(fp));
+  assert.deepEqual(c.sign({ now: T0 + 10 }).pinnedHoldsAdmitted, []);
+  assert.equal(c.state("holds.json").length, 1);
+});
+
+test("a hold whose repository owner differs from the first-party.json row stays", () => {
+  const { c, pin, sha } = heldFirstParty({ owner_id: 999 });
+  pin(sha);
+  assert.deepEqual(c.sign({ now: T0 + 10 }).pinnedHoldsAdmitted, []);
+  assert.equal(c.state("holds.json").length, 1);
+});
+
+test("an admitted hold whose version is already listed stays, with the reason", () => {
+  const { c, pin, sha } = heldFirstParty();
+  pin(sha);
+  // the same version reached the catalogue by another path meanwhile
+  const dup = candidate({ ...FP_PEAK, version: "9.9.9" });
+  const state = JSON.parse(fs.readFileSync(path.join(c.data, "holds.json"), "utf8"));
+  assert.equal(state.length, 1);
+  c.sign({ candidates: [dup], now: T0 + 5 });
+  // accepting dup cleared the hold itself (same hold id), so seed it back
+  fs.writeFileSync(path.join(c.data, "holds.json"), JSON.stringify(state));
+  const r = c.sign({ now: T0 + 10 });
+  assert.equal(r.pinnedHoldsAdmitted[0].result, "refused");
+  assert.match(r.pinnedHoldsAdmitted[0].reason, /already in the catalogue/);
+  assert.equal(c.state("holds.json").length, 1);
+});

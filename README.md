@@ -50,7 +50,9 @@ catalogue gives you is *where it came from*, not a promise that it is safe.
   instead: their Unity foundations compile against files from installed games
   and cannot be built in CI, so the owner pins each release's SHA-256 in
   `first-party.json` and the catalogue signs exactly those bytes. This is
-  what Astra 0.2.7 already trusts through its compiled pins.
+  what Astra 0.2.7 already trusts through its compiled pins. A release held
+  for a missing pin is admitted by the next sign or re-sign once its pin lands
+  with the same digest.
 - **Every release** passed `gi-probe` (the launcher's own manifest and
   descriptor parser: `gi-probe check`, plus `validate-descriptor` for a
   foundation that owns an engine code and `compat` for a first-party release
