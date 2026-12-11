@@ -19,7 +19,7 @@ import { actsUnaccounted } from "../lib/acts.mjs";
 import { verifyingKeys } from "../lib/trust.mjs";
 import { validateMany } from "../lib/schemas.mjs";
 import { nextIssuedAt, selectSigner, selectSigners, signBoth } from "../lib/signing.mjs";
-import { emptyModeration, loadState, writeJson } from "../lib/state.mjs";
+import { emptyModeration, loadPolicy, loadState, writeJson } from "../lib/state.mjs";
 import { act, candidate, FOO_DESCRIPTOR, kindKeyRow, makeCatalogue, T0 } from "./catalogue.mjs";
 import { throwawayKey } from "./helpers.mjs";
 
@@ -884,4 +884,15 @@ test("excluded.json: a row without its reason or its end, a bad repo_id or a rep
   }
   assert.throws(() => excludedRepoIds({ schema: "astra.games.excluded/0", rows: [] }), /schema must be/);
   assert.equal(excludedRepoIds(null).size, 0);
+});
+
+// Every sign and resign run reads the committed file and refuses a bad one, so
+// a bad edit merged to main would stop re-signing (and the 8-day expiry with
+// it): the file this repository carries is held to the rules here, in CI.
+test("the excluded.json this repository carries passes the rules the signer holds it to", () => {
+  const root = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
+  const { excluded } = loadPolicy(root);
+  assert.notEqual(excluded, null, "excluded.json is missing from the repository root");
+  const ids = excludedRepoIds(excluded);
+  assert.equal(ids.size, excluded.rows.length);
 });
