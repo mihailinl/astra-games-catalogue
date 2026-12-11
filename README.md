@@ -15,6 +15,10 @@ the two documents every Astra client reads:
 | `astra.games.index/1` | every listed release, the moderator rows (`games[]`, `anticheat[]`, `loaders[]`) and who owns each engine code | [`games-index-v1.md`](https://github.com/mihailinl/AstraPlugins/blob/main/spec/games/games-index-v1.md) |
 | `astra.games.withdrawn/1` | yanks, delistings, deprecations and revocations | [`games-withdrawn-v1.md`](https://github.com/mihailinl/AstraPlugins/blob/main/spec/games/games-withdrawn-v1.md) |
 
+Each entry carries a per-locale `description` copied from the manifest's
+`[integration.description]` table (`{}` when absent; `manifest.md` §2.10), so a
+card says what the integration does instead of listing generic capabilities.
+
 Both are small JSON documents in the plugin envelope, signed with Ed25519, and
 re-signed every day and on every change. A copy older than 7 days stops new
 installs and updates; Play and repair of what is already installed keep
