@@ -3,7 +3,7 @@
   "signatures": [
     {
       "key_id": "astra-games-2026a",
-      "sig": "9ZPhPqozD+lsFIgNv9lmLBhUbwCFeWpadeQK4c3Q1NuwAjGNd1y/BJAmjyXm58BnoVoG9eJL19BIC2Grlfb2DQ=="
+      "sig": "tWpEqOg/AyWgUr6wx2YSeEEAS+wfAnPpNGCSpqKeUI6YN3Y6dkHsbbiJ1Sg2Avv+IUaSNpGH+hvWBYVppvBoBA=="
     }
   ],
   "signed": {
@@ -1034,6 +1034,118 @@
           "launch": true,
           "profile_files": true
         },
+        "code_changed": true,
+        "content": [],
+        "description": {
+          "en": "Follows you, waits where you leave her or comes when called. On request she pushes the cart after you, to you or to an extraction point, gently gathers the valuables you found into it, carries what you look at and helps you lift heavy things. Says what is left to the goal, where the cart, the exit and the nearest loot are, and what the thing you look at is worth. In Games turn on \"AI may act\"; the cart and items also need \"She may act in the game\".",
+          "ru": "Ходит за тобой, ждёт на месте или подходит по зову. По просьбе возит тележку за тобой, к тебе или к точке выгрузки, бережно собирает в неё найденные ценности, несёт то, на что ты смотришь, и помогает поднять тяжёлое. Скажет, сколько осталось до цели, где тележка, выход и ближняя ценность, и сколько стоит вещь, на которую ты смотришь. Включи в «Играх» «ИИ может действовать»; тележка и вещи — ещё «Она может действовать в игре»."
+        },
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [],
+        "foundation": null,
+        "id": "mihailinl/astra-repo",
+        "kind": "integration",
+        "licence": "MIT",
+        "link": {
+          "context": true,
+          "digest": "57cfbc2a7b0abc26955a8511113fb992761c10639b86f96d4e49c4cbf96cd07b",
+          "game_tools": 4,
+          "knowledge_digest": null,
+          "knowledge_licence": null,
+          "low_tools": 7,
+          "shares_other_players": false,
+          "skill_digest": "b85fdd07551ec7eaef2629913c74f00961712d14d5e185e8561679eb5800d4f0",
+          "speaks": true,
+          "talk": false
+        },
+        "min_astra": "0.2.8",
+        "notes": {},
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1409552749,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {
+          "astra/context.json": "89d5121b71b4fd9ab615f1d0d37171daf82ba957b5bcd5b2d42a004ff59aa692",
+          "astra/events/goal_reached.json": "076ff29cb5bc505727e40175ba0e8986ab7511646216e4a9eafc41d27d9d0c62",
+          "astra/events/player_died.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/player_hurt.json": "32f90260ef4e5be5433bcd14048b4325ca03da870508616a6776a29465b2203c",
+          "astra/events/player_revived.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/session_ended.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/session_started.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/work_ended.json": "0874ef03060d033a2b53f67f6a679c8bd98e544b2bd37144199f9ade11f2fbea",
+          "astra/tools/carry.json": "440d34dc5fbe18110fb03444c651e0a6214ede6a40d2c3367481fbdc21d18055",
+          "astra/tools/carry.result.json": "17d7aa20cadc6f5dd5426558d9cc1c6f3b5cb33a837f9a8c2024e37cae6676cf",
+          "astra/tools/cart.json": "7380dfa6ff1550750fd3aa6be5a44064e000777e039bcdf4665f77708084be4a",
+          "astra/tools/cart.result.json": "a6e9abb26a77ac0c2a24fcfe6c20ffe4065c39be8331d521705ad816c1a6b5fb",
+          "astra/tools/collect.json": "22d61b2d53d3a63a52ed91fff043d666caa496edccbc87d32f7f6a921cd0287c",
+          "astra/tools/collect.result.json": "cb2f21213810c0eb0e66c582be99fa74b2a5cb70f58c935f321294ce3e93c642",
+          "astra/tools/haul_status.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/haul_status.result.json": "f8993192790719ffabe7833c92bd71a38e5f38e563e35e19fc83d726c571a7ec",
+          "astra/tools/help_lift.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/help_lift.result.json": "753db12b4cb294aac56f94c46eac5e5f7ba5f2340ff424a3bc38d197d987b798",
+          "astra/tools/look_at.json": "f9018dd35734ece52001b0eb442eb99f4da0e9b7e025b48908fdcf3b5e23827e",
+          "astra/tools/look_at.result.json": "d023b676c3c6e05be541b8d6854754e8f0509666ef7267efa74b273d3c329cdb",
+          "astra/tools/move.json": "3a559012da1c022ff15d6ed51a6f1c29d635e947da22f31962ed79a7fd279408",
+          "astra/tools/move.result.json": "4b11367452a3da36f447b5983e068d1aa5b5e0510515ec493dd57b1bb1f3a7cb",
+          "astra/tools/stop_work.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/stop_work.result.json": "f6a28d5409193af6add11fae2181e81b9fec646290c4669efb62982d1c64513a",
+          "astra/tools/valuables_nearby.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/valuables_nearby.result.json": "cb4ee1c1a7a53425edb3c7bdac19d1ef7ecba30bd7d660d8bfa0597273eb1101",
+          "astra/tools/what_is_this.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/what_is_this.result.json": "51ee9b0e7e18b9d8be26cf382a2b7892af9682e5ee92542c331b9c2ec1c50d04",
+          "astra/tools/where_is.json": "f42d810e07956c3fac93251712feb7a423b1692f452bdc0cb9a5d8078ac66c8d",
+          "astra/tools/where_is.result.json": "f228fa9f2ad88dddf8b4101ac95be728d3c409b81a97893a3be9562108ad1c39"
+        },
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "7960ca19704fca957a5ab8adaa99137b84f38ee5",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "v0.3.0",
+          "repo": "mihailinl/astra-repo",
+          "repo_id": 1409552749,
+          "repo_owner_id": 193032699,
+          "sha256": "5e993dc2e9cb105dd606bcb67b3ca154804f98707374c88f0fec712176518954",
+          "size": 925052,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "exe": "REPO.exe",
+          "id": 3241660,
+          "store": "steam"
+        },
+        "version": "0.3.0"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
+              "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
         "code_changed": false,
         "content": [],
         "description": {},
@@ -1149,9 +1261,9 @@
         "version": "0.10.0"
       }
     ],
-    "expires_at": 1797622321,
+    "expires_at": 1797623961,
     "games": [],
-    "issued_at": 1797017521,
+    "issued_at": 1797019161,
     "key_id": "games-current",
     "loaders": [
       {
@@ -1177,6 +1289,6 @@
       }
     },
     "schema": "astra.games.index/1",
-    "serial": 1797017521
+    "serial": 1797019161
   }
 }
