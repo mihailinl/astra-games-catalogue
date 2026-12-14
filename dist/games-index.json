@@ -3,7 +3,7 @@
   "signatures": [
     {
       "key_id": "astra-games-2026a",
-      "sig": "qpiMY6pnMWkzHf9N19R9dIL6fXMqGSYyhM+lAO0Zi/XJkbjjBkDEixo0jJbqWai9P8YkhaMzabJgl+s8L8wYCw=="
+      "sig": "vgwziJFL72l3f8DhDaImzwQlomGs7lfQIHoEGdYgjIsJckWA2jOCYXP6Zq1Bd784dzFD1D38KuskrPn7DmlWCQ=="
     }
   ],
   "signed": {
@@ -1656,6 +1656,74 @@
             {
               "loader": "none",
               "path": "doorstop_config.ini",
+              "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": true,
+        "content": [],
+        "description": {},
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [],
+        "foundation": null,
+        "id": "mihailinl/astra-unity",
+        "kind": "foundation",
+        "licence": "MIT",
+        "link": null,
+        "min_astra": "0.2.8",
+        "notes": {
+          "en": "**0.11.1: HDRP light from Lethal Company, and she walks past bodies that physics moves**\n\n**HDRP light** (#26)\n- Lamps, suns and fog in HDRP games light her the way the game lights itself. The light is measured as in Lethal Company.\n\n**Walking past moving bodies** (#26)\n- Walks, side-steps, going round a cart and turns in the gait now account for bodies that physics moves (R.E.P.O.). A cart in her path no longer holds her up.\n\n**Compatibility**\n- The protocol has not changed. The SDK only gains new API, so integrations built on 0.11.0 keep working.\n\n**Checked**\n- `check-game-members`: 0 missing for URP 17 against Content Warning (6000.0) and PEAK (6000.3), for URP 14 against the EXTERMINATION SHIP demo (2022.3), and for HDRP against Lethal Company (2022.3). The misses in older or stripped engines are the same as in 0.11.0.\n- Bridge tests: 340 passed, 0 failed.\n- Played on Lethal Company and R.E.P.O.\n\nBuilt from `29d7600`. Assets:\n- `astra-gi.zip` (Mono: URP 17, URP 14, HDRP adapters): cd533ee4168378c5c71a29c7c900e84682d167ae5cda8301f7425fe7db3bcb14\n- `astra-gi-il2cpp.zip` (IL2CPP): 1a11fe519923309d03feb218a8bebbcf89ce73628580774a8152a41ccd6110ea\n- `Astra.Unity.Sdk.0.11.1.nupkg`: db9c5c35e94ba326d64c4753d0f27a09423d9b9b5d20d073105048503463b545\n- `Astra.Unity.Templates.0.11.1.nupkg`: 539c2d46a6ac640adfd0913cceddd0f6e91d626ae4339f9796118619d366dfe1"
+        },
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {},
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "29d7600a319a1e07d4fc505fac623c70d78a634f",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "v0.11.1",
+          "repo": "mihailinl/astra-bepinex",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699,
+          "sha256": "cd533ee4168378c5c71a29c7c900e84682d167ae5cda8301f7425fe7db3bcb14",
+          "size": 894334,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "engine": "unity-mono",
+          "exe": "*"
+        },
+        "version": "0.11.1"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
               "sha256": "dcda3de39e2dadb4a2d3ab71de02c16e501690eac7f2c81c7c7a1b4c2a934230"
             }
           ],
@@ -1775,11 +1843,79 @@
           "exe": "*"
         },
         "version": "0.11.0"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
+              "sha256": "dcda3de39e2dadb4a2d3ab71de02c16e501690eac7f2c81c7c7a1b4c2a934230"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": true,
+        "content": [],
+        "description": {},
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [],
+        "foundation": null,
+        "id": "mihailinl/astra-unity-il2cpp",
+        "kind": "foundation",
+        "licence": "MIT",
+        "link": null,
+        "min_astra": "0.2.8",
+        "notes": {
+          "en": "The Unity IL2CPP runner 0.11.1 as its own release, so the Workshop game catalogue lists it. Byte-identical to v0.11.1's astra-gi-il2cpp.zip (sha256 1a11fe519923309d03feb218a8bebbcf89ce73628580774a8152a41ccd6110ea)."
+        },
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {},
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "29d7600a319a1e07d4fc505fac623c70d78a634f",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "il2cpp-v0.11.1",
+          "repo": "mihailinl/astra-bepinex",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699,
+          "sha256": "1a11fe519923309d03feb218a8bebbcf89ce73628580774a8152a41ccd6110ea",
+          "size": 34662331,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "engine": "unity-il2cpp",
+          "exe": "*"
+        },
+        "version": "0.11.1"
       }
     ],
-    "expires_at": 1797879968,
+    "expires_at": 1797881475,
     "games": [],
-    "issued_at": 1797275168,
+    "issued_at": 1797276675,
     "key_id": "games-current",
     "loaders": [
       {
@@ -1805,6 +1941,6 @@
       }
     },
     "schema": "astra.games.index/1",
-    "serial": 1797275168
+    "serial": 1797276675
   }
 }
