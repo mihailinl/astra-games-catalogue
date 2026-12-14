@@ -3,16 +3,16 @@
   "signatures": [
     {
       "key_id": "astra-games-2026a",
-      "sig": "q/SbMDY3ZQnEjOflBrGnEMvTKHjh6efwme/Po/9IwyVf/laFQT8eKbeEIfkesjfgnMpptINrl9c3maVX3JkYCA=="
+      "sig": "uyFKzV1KmemoMqLbZjnRfr25ibFH0unCQC/33U7IiirxzB7rgj7JYh7a6rCgLyB7pEN+MtZLGDwyKckZWZ9wCA=="
     }
   ],
   "signed": {
-    "expires_at": 1797863031,
-    "issued_at": 1797258231,
+    "expires_at": 1797863591,
+    "issued_at": 1797258791,
     "key_id": "games-current",
     "lifts": [],
     "rows": [],
     "schema": "astra.games.withdrawn/1",
-    "serial": 1797258231
+    "serial": 1797258791
   }
 }
