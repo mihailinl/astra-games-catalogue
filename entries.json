@@ -2945,5 +2945,126 @@
       "released_at": 1797052863,
       "status": "listed"
     }
+  },
+  {
+    "entry": {
+      "built_on": null,
+      "capabilities": [
+        "companion.presentation"
+      ],
+      "changes": {
+        "config_writes": true,
+        "game_files": [
+          {
+            "loader": "allowlisted",
+            "path": "winhttp.dll",
+            "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+          },
+          {
+            "loader": "none",
+            "path": "doorstop_config.ini",
+            "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+          }
+        ],
+        "launch": true,
+        "profile_files": true
+      },
+      "code_changed": true,
+      "content": [],
+      "description": {},
+      "descriptor": null,
+      "descriptor_sha256": null,
+      "engine_versions": null,
+      "flags": [],
+      "foundation": null,
+      "id": "mihailinl/astra-unity",
+      "kind": "foundation",
+      "licence": "MIT",
+      "link": null,
+      "min_astra": "0.2.8",
+      "notes": {
+        "en": "**0.11.0 — she walks like a person, stands on real ground, rides the ship with you**\n\n**Gait** (#18)\n- She walks like a person in every Unity game, and integrations walk her by the same law.\n\n**Footing, carrier, HDRP light and fog** (#24)\n- Her feet stand on what is under a foot, not under a thin ray. A face above the foot is never her ground, so she no longer falls and lands several times a second at the edge of a crate.\n- Roam picks only spots with ground all the way: no more walking off a drop or into a gap.\n- A ship's deck, a lift or a cart carries her (`Her.Carrier`, `Her.Cut()`). Her speed is measured against what she stands on, so a landing ship no longer shakes her hair and clothes. `avatar.carrier` and `avatar.cut` go only to an engine that names the `carrier` cap; an older engine gets nothing new.\n- HDRP fog comes from the camera's own volume stack, Local Volumetric Fog included, lit as HDRP's volumetric lighting lights it. An HDRP before 12 now loses only the fog boxes, not all of her HDRP light.\n- Lamps: a lamp that casts no shadow is never hidden from her; a lamp's reach is eased so she does not flicker as a ship lands.\n- SDK: `GameIntegration.IgnoreLights`, plus a tester's light log once a second.\n- The look floor goes down to 0.01 (it was clamped at 0.05).\n\n**Following you** (#22)\n- \"Held up\" is her headway over 2 s, not one frame: a bush or a slanted wall no longer makes her stop and teleport.\n\n**Toggle key** (#21)\n- F8 hides her and keeps the link: a games-only Astra no longer exits on F8.\n\n**Checked**\n- Every adapter checked with `check-game-members` against every engine line at hand, 0 missing: URP 17 against Content Warning (6000.0) and PEAK (newer 6000.x), URP 14 against the EXTERMINATION SHIP demo (2022.3), HDRP against Lethal Company.\n- Played on Lethal Company, PEAK and R.E.P.O.\n\nBuilt from `0d3fbd8`. Assets: `astra-gi.zip` (Mono: URP 17, URP 14, HDRP adapters), `astra-gi-il2cpp.zip` (IL2CPP), `Astra.Unity.Sdk.0.11.0.nupkg`, `Astra.Unity.Temp"
+      },
+      "publisher": {
+        "account": "mihailinl",
+        "repo_id": 1408152993,
+        "repo_owner_id": 193032699
+      },
+      "review": "unchecked",
+      "schema": 1,
+      "schema_digests": {},
+      "sdk": null,
+      "shares_other_players": false,
+      "source": {
+        "asset": "astra-gi.zip",
+        "commit": "0d3fbd880e0ce8716c738b7408de621a114bf047",
+        "event": "release",
+        "host": "github.com",
+        "release_tag": "v0.11.0",
+        "repo": "mihailinl/astra-bepinex",
+        "repo_id": 1408152993,
+        "repo_owner_id": 193032699,
+        "sha256": "0c2a6c85dab28cfb4425e6a31d5d01436ee0993b3910b360d4f56058799b004c",
+        "size": 880874,
+        "workflow_path": "first-party.json"
+      },
+      "supersedes": [],
+      "target": {
+        "engine": "unity-mono",
+        "exe": "*"
+      },
+      "version": "0.11.0"
+    },
+    "meta": {
+      "accepted_at": 1797239796,
+      "files": {
+        "BepInEx/core/0Harmony.dll": "1a21cc03424fc82c3dd1346905d16494536b9595ae4162228d99fb7c285c1031",
+        "BepInEx/core/0Harmony.xml": "d1f02fc3ada3a13da307de421225bfe56ebe24064370980979391c4be021672f",
+        "BepInEx/core/0Harmony20.dll": "c755a5ab2712915a32f9a850d580a8c1b70ff1653bc76600f2767aa8ffccc663",
+        "BepInEx/core/BepInEx.Harmony.dll": "00c8f2ac48593e4d45ce4eb26ce4e68b18113c5c489b38b8bf0850f65830d601",
+        "BepInEx/core/BepInEx.Harmony.xml": "a04fedf08f7c81f5d01aba6f2840a7ffce50b79bbd24587d8dbe69ab73971d29",
+        "BepInEx/core/BepInEx.Preloader.dll": "55d3895351a9d16b63b6f35f1c01b44ac650979e853d0bd3a442b92a082af64f",
+        "BepInEx/core/BepInEx.Preloader.xml": "33275b2783b7b99495a02c098ee86d6a9a2783e884a5c9369021f20c94cf99e7",
+        "BepInEx/core/BepInEx.dll": "8255b28902886085c578b9e427d3073c97002db85176d2090cdeda90ef14ce70",
+        "BepInEx/core/BepInEx.xml": "7ba2266061b9f8a9f146218a312bfdd0d7f2b53a99a7e66c957215c6b66ca0d7",
+        "BepInEx/core/HarmonyXInterop.dll": "7ce1342d3afa0334b59a3e38c0aed15e162b9abe9d46f95f34be44af47f3b493",
+        "BepInEx/core/Mono.Cecil.Mdb.dll": "5896d1898f616701fff18f3b2c71e6b844d2390ef9f41e1c5fccce8cb27c698e",
+        "BepInEx/core/Mono.Cecil.Pdb.dll": "174db44a067f58561510af746f3caeb032037762c57a31c8d9ee32db25174984",
+        "BepInEx/core/Mono.Cecil.Rocks.dll": "54ac539fb5ddc8b44c0e9acd0fcb7324f89d1a072edf8ebc1b06dd691e3d3927",
+        "BepInEx/core/Mono.Cecil.dll": "7ae470288fff4a402899c254d0a76cefef55877f5c54f96e83c797cc5bb6e2f6",
+        "BepInEx/core/MonoMod.RuntimeDetour.dll": "40e49bb314391cd7bddc2644f8553eeba92c194b940836b103df16955c464e0c",
+        "BepInEx/core/MonoMod.RuntimeDetour.xml": "54887808960d156550b37d602d08847607aa9e908d039f2765fb0b5e79394aa4",
+        "BepInEx/core/MonoMod.Utils.dll": "9d1495f147ac93c4f81f84538c1a326e8f8a6aefc78d6289d798f3ce1162c5e9",
+        "BepInEx/core/MonoMod.Utils.xml": "0577b362023a3432d6e8d7934c5eddc3e08fdbb19e191af083e341562c5ede38",
+        "BepInEx/plugins/Astra/Astra.Bridge.Core.dll": "58ae3b6a853f4f9a1bdc4b21de7382448aa1445872af18ded03f2d7b4da8f256",
+        "BepInEx/plugins/Astra/Astra.Hdrp.dll": "14f6a579e8955a27b0f4de036eada3d20768ddf6ad0c71148081d9c303453b09",
+        "BepInEx/plugins/Astra/Astra.Unity.dll": "ccea88eb19f5e26f1e695315696dfdb587dd905b36b5b7ec4833d59b8c55ad84",
+        "BepInEx/plugins/Astra/Astra.Urp14.dll": "2142a2f0252475a20acb3db6cb665cb6cfb46f03d8f2727500a3d2f1407ebac2",
+        "BepInEx/plugins/Astra/Astra.Urp17.dll": "d5d3c7fe414cebd689a93452f42e6383a5845fe4dd4214ac698518c80045b74e",
+        "BepInEx/plugins/Astra/astra-item.json": "efbacd47064604fbe291ffefcf8bba55e953513714649a6dac39f015efd68a35",
+        "astra-gi.toml": "d09acd83d0d8c30b64c3775ae14d1e3eafc6a09258cdc601f06c80e00c743be4",
+        "chain/Astra.Chain.Hooks.dll": "796c2eb9265e29e1e3069bb28934294be8165e884f2a003ce852cfb9bd808352",
+        "chain/Astra.Chain.dll": "6cbd34e6999b39b782766d35ef827369d895d1c24c6b890b625a533a39c4151e",
+        "doorstop_config.ini": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b",
+        "licenses/BepInEx-LICENSE.txt": "b27e744148b2b3be23b6e1907182c63d7e7f6edc4f900cef4f3c2aa2f16f36ec",
+        "licenses/astra-foundation-LICENSE.txt": "3dee37bd4bea19eadc16803fcebeb4eb3bc46e0de72fc0c86ce264df71dd328e",
+        "winhttp.dll": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+      },
+      "first_party": true,
+      "manifest_id": "astra.unity",
+      "online": [],
+      "probe": {
+        "name": "gi-probe",
+        "notices": [],
+        "ran": [
+          "check",
+          "compat"
+        ],
+        "source_tree_sha256": "d4c11518de9d35fbf76cb38214f79830d05b68fec3c80d0eec3777d860546312",
+        "version": "0.7.0"
+      },
+      "released_at": 1797238855,
+      "status": "listed"
+    }
   }
 ]

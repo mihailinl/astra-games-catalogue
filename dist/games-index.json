@@ -3,7 +3,7 @@
   "signatures": [
     {
       "key_id": "astra-games-2026a",
-      "sig": "fXQbj4sK5YmHclUl85U9z9BwKZ1G/uroqpyLoA3uL6zgbGBT2WaJddKo9tcww1BNj8LHNlN/7DV4PcughGhsAw=="
+      "sig": "1Nuk6r5H/kBOpu6z5mRSoO1EgeJMlqShEczHCZ+T4vNqiVPXN05VO1K0aK8vh3drlgz6M7tA8FFM2WdBxWxACw=="
     }
   ],
   "signed": {
@@ -1342,6 +1342,74 @@
             {
               "loader": "none",
               "path": "doorstop_config.ini",
+              "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": true,
+        "content": [],
+        "description": {},
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [],
+        "foundation": null,
+        "id": "mihailinl/astra-unity",
+        "kind": "foundation",
+        "licence": "MIT",
+        "link": null,
+        "min_astra": "0.2.8",
+        "notes": {
+          "en": "**0.11.0 — she walks like a person, stands on real ground, rides the ship with you**\n\n**Gait** (#18)\n- She walks like a person in every Unity game, and integrations walk her by the same law.\n\n**Footing, carrier, HDRP light and fog** (#24)\n- Her feet stand on what is under a foot, not under a thin ray. A face above the foot is never her ground, so she no longer falls and lands several times a second at the edge of a crate.\n- Roam picks only spots with ground all the way: no more walking off a drop or into a gap.\n- A ship's deck, a lift or a cart carries her (`Her.Carrier`, `Her.Cut()`). Her speed is measured against what she stands on, so a landing ship no longer shakes her hair and clothes. `avatar.carrier` and `avatar.cut` go only to an engine that names the `carrier` cap; an older engine gets nothing new.\n- HDRP fog comes from the camera's own volume stack, Local Volumetric Fog included, lit as HDRP's volumetric lighting lights it. An HDRP before 12 now loses only the fog boxes, not all of her HDRP light.\n- Lamps: a lamp that casts no shadow is never hidden from her; a lamp's reach is eased so she does not flicker as a ship lands.\n- SDK: `GameIntegration.IgnoreLights`, plus a tester's light log once a second.\n- The look floor goes down to 0.01 (it was clamped at 0.05).\n\n**Following you** (#22)\n- \"Held up\" is her headway over 2 s, not one frame: a bush or a slanted wall no longer makes her stop and teleport.\n\n**Toggle key** (#21)\n- F8 hides her and keeps the link: a games-only Astra no longer exits on F8.\n\n**Checked**\n- Every adapter checked with `check-game-members` against every engine line at hand, 0 missing: URP 17 against Content Warning (6000.0) and PEAK (newer 6000.x), URP 14 against the EXTERMINATION SHIP demo (2022.3), HDRP against Lethal Company.\n- Played on Lethal Company, PEAK and R.E.P.O.\n\nBuilt from `0d3fbd8`. Assets: `astra-gi.zip` (Mono: URP 17, URP 14, HDRP adapters), `astra-gi-il2cpp.zip` (IL2CPP), `Astra.Unity.Sdk.0.11.0.nupkg`, `Astra.Unity.Temp"
+        },
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {},
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "0d3fbd880e0ce8716c738b7408de621a114bf047",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "v0.11.0",
+          "repo": "mihailinl/astra-bepinex",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699,
+          "sha256": "0c2a6c85dab28cfb4425e6a31d5d01436ee0993b3910b360d4f56058799b004c",
+          "size": 880874,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "engine": "unity-mono",
+          "exe": "*"
+        },
+        "version": "0.11.0"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
               "sha256": "dcda3de39e2dadb4a2d3ab71de02c16e501690eac7f2c81c7c7a1b4c2a934230"
             }
           ],
@@ -1395,9 +1463,9 @@
         "version": "0.10.0"
       }
     ],
-    "expires_at": 1797788027,
+    "expires_at": 1797844596,
     "games": [],
-    "issued_at": 1797183227,
+    "issued_at": 1797239796,
     "key_id": "games-current",
     "loaders": [
       {
@@ -1423,6 +1491,6 @@
       }
     },
     "schema": "astra.games.index/1",
-    "serial": 1797183227
+    "serial": 1797239796
   }
 }
