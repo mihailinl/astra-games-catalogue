@@ -1,0 +1,19 @@
+{
+  "applied_at": 1797330075,
+  "at": 1797330032,
+  "by": {
+    "account": "mod-3"
+  },
+  "confirmation": {
+    "kind": "console-2fa",
+    "ref": "6323256984aae66a09a74b036bdb0a28"
+  },
+  "entry_id": "mihailinl/astra-repo",
+  "schema": "astra.games.act/1",
+  "seq": 1,
+  "summary": {
+    "promoted": "mihailinl/astra-repo 0.3.2"
+  },
+  "type": "M_PROMOTE",
+  "version": "0.3.2"
+}

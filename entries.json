@@ -4940,8 +4940,9 @@
         "source_tree_sha256": "d4c11518de9d35fbf76cb38214f79830d05b68fec3c80d0eec3777d860546312",
         "version": "0.7.0"
       },
+      "promoted_at": 1797330032,
       "released_at": 1797318749,
-      "status": "prerelease"
+      "status": "listed"
     }
   }
 ]
