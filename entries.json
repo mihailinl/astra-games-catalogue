@@ -5594,5 +5594,443 @@
       "released_at": 1797452696,
       "status": "listed"
     }
+  },
+  {
+    "entry": {
+      "built_on": null,
+      "capabilities": [
+        "companion.presentation"
+      ],
+      "changes": {
+        "config_writes": true,
+        "game_files": [
+          {
+            "loader": "allowlisted",
+            "path": "winhttp.dll",
+            "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+          },
+          {
+            "loader": "none",
+            "path": "doorstop_config.ini",
+            "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+          }
+        ],
+        "launch": true,
+        "profile_files": true
+      },
+      "code_changed": true,
+      "content": [
+        {
+          "credit": "KnlCE",
+          "kind": "animations",
+          "licence": "MIT",
+          "licence_source": "declared",
+          "path": "packs/astra.peak-actions.astrapack",
+          "sha256": "dfb62a78b91ab62cb99e2867f25bb829feff33284cab10f14bd078ca83d755d7",
+          "title": "PEAK: hand over, pick up, climb over"
+        }
+      ],
+      "content_confirmed": {
+        "market.rights.animations": 1
+      },
+      "description": {
+        "en": "Climbs the rock after you along your own route and pulls herself over the edge at the top. Carries an item or your whole backpack, so its weight no longer drains your stamina. Hands things back as she took them: half-eaten food, a backpack with all that was in it. Fetches an item lying nearby and puts it in her bag. Items only in a solo run: in Games turn on \"AI may act\" and \"She may act in the game\".",
+        "ru": "Лезет по скале вслед за тобой, по твоему же маршруту, и выбирается через край наверх. Понесёт вещь или весь твой рюкзак, и его вес больше не отнимает у тебя выносливость. Отдаёт вещь такой, какой взяла: начатая еда остаётся начатой, рюкзак — со всем внутри. Сходит за предметом, который лежит рядом на земле, и положит его в свою сумку. Вещи — в соло; в «Играх» включи «ИИ может действовать» и «Она может действовать в игре»."
+      },
+      "descriptor": null,
+      "descriptor_sha256": null,
+      "engine_versions": null,
+      "flags": [
+        "F_CONTENT_LICENCE_DECLARED"
+      ],
+      "foundation": null,
+      "id": "mihailinl/astra-peak",
+      "kind": "integration",
+      "licence": "MIT",
+      "link": {
+        "context": true,
+        "digest": "b68a3a151d09f2956461dda53d042d79307281c6014f9d574415c959e12c3ed0",
+        "game_tools": 3,
+        "knowledge_digest": null,
+        "knowledge_licence": null,
+        "low_tools": 5,
+        "shares_other_players": false,
+        "skill_digest": "f978509d14e80c51237cbc9a712c4faae16466ac11cc077e87fdb1935d3e800e",
+        "speaks": true,
+        "talk": false
+      },
+      "min_astra": "0.2.8",
+      "notes": {},
+      "publisher": {
+        "account": "mihailinl",
+        "repo_id": 1409552680,
+        "repo_owner_id": 193032699
+      },
+      "review": "unchecked",
+      "schema": 1,
+      "schema_digests": {
+        "astra/context.json": "7d3b6713db24ace11caf13f8a992f396e4bb1830af6e3dc95c20f88b6dacee1f",
+        "astra/events/goal_reached.json": "70b43eea89352ff1324d0feb28648bcb60cba994bd9db82cf8357f101a51ca50",
+        "astra/events/player_died.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/player_fell.json": "b705c5b77228380561678c41e17473b3e8eda0a28682b12d3685fef4e24df4f3",
+        "astra/events/player_hurt.json": "047cedb389427dbc47f96cc70dbaff82b18841e0ef9b9e0bd556095363e8451b",
+        "astra/events/player_revived.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/session_ended.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/session_started.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/work_ended.json": "f51e34c7b0ea63dd921b335dccec5a8d624464f27e2cc6397d884b1d2dbd5497",
+        "astra/tools/bag_contents.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/bag_contents.result.json": "a99bdd5911a3b98874bdefa4ffcf14b9aef68a565fb3943b417555fa4ffe935d",
+        "astra/tools/get_status.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/get_status.result.json": "5bf886603fbaf0362ea5ad635e9f8b7c6842e79aec63537be92d3b904493f04e",
+        "astra/tools/give.json": "159ca1d4f37bdb191670a06d3d5cfa0cbe2f17d5f03158c7a9637f6f42ebe649",
+        "astra/tools/give.result.json": "fdcdcb0eb2ec49fb2d140a97365b9bd5b9d6334e42ae8cff5241f342ca795564",
+        "astra/tools/move.json": "83b917bd56fc29820c669ab8e90c5f8cf194b3ef0fa7e1b42a3cf4911a406836",
+        "astra/tools/move.result.json": "179169bb93b7c1a2e3eb39b138854196ce7ee55d072a55d6dc84d902c592d33e",
+        "astra/tools/pick_up.json": "f0dc65d2e0be1a44d346399950ce88d9a0f519c54c1f1804b34cd37b5cffd4a1",
+        "astra/tools/pick_up.result.json": "b0d957ca7153ff18bb3e036c75d705f87c038361e60e657589a92a96153369cd",
+        "astra/tools/player_items.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/player_items.result.json": "5f0c1ecdfbf6224a713aad0d1f0f22be08f9fae17e14d760257c43077f12d453",
+        "astra/tools/stop_work.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/stop_work.result.json": "9cad6cbd90129b468ef5f86be713073b66ba00caec45961c32c25136461444c3",
+        "astra/tools/take.json": "0794b98e2608e490504cb54c6664cecd288860a040c2140d5b2d7387c22283cb",
+        "astra/tools/take.result.json": "435b969e9653e5dbedc13bce9fbab9a08a0823f5a4a4f0d276c8a8dd5793f121"
+      },
+      "sdk": null,
+      "shares_other_players": false,
+      "source": {
+        "asset": "astra-gi.zip",
+        "commit": "c2e1c7ab0d7b788ee303e93c991d13cdbf224ec9",
+        "event": "release",
+        "host": "github.com",
+        "release_tag": "v0.4.3",
+        "repo": "mihailinl/astra-peak",
+        "repo_id": 1409552680,
+        "repo_owner_id": 193032699,
+        "sha256": "8db37e58d3176ef77862c5efb443dc419525817e5d858e74d7d383d3837be26f",
+        "size": 1044235,
+        "workflow_path": "first-party.json"
+      },
+      "supersedes": [],
+      "target": {
+        "exe": "PEAK.exe",
+        "id": 3527290,
+        "store": "steam"
+      },
+      "version": "0.4.3"
+    },
+    "meta": {
+      "accepted_at": 1797497808,
+      "compat_floor": "0.2.8",
+      "files": {
+        "BepInEx/core/0Harmony.dll": "1a21cc03424fc82c3dd1346905d16494536b9595ae4162228d99fb7c285c1031",
+        "BepInEx/core/0Harmony.xml": "d1f02fc3ada3a13da307de421225bfe56ebe24064370980979391c4be021672f",
+        "BepInEx/core/0Harmony20.dll": "c755a5ab2712915a32f9a850d580a8c1b70ff1653bc76600f2767aa8ffccc663",
+        "BepInEx/core/BepInEx.Harmony.dll": "00c8f2ac48593e4d45ce4eb26ce4e68b18113c5c489b38b8bf0850f65830d601",
+        "BepInEx/core/BepInEx.Harmony.xml": "a04fedf08f7c81f5d01aba6f2840a7ffce50b79bbd24587d8dbe69ab73971d29",
+        "BepInEx/core/BepInEx.Preloader.dll": "55d3895351a9d16b63b6f35f1c01b44ac650979e853d0bd3a442b92a082af64f",
+        "BepInEx/core/BepInEx.Preloader.xml": "33275b2783b7b99495a02c098ee86d6a9a2783e884a5c9369021f20c94cf99e7",
+        "BepInEx/core/BepInEx.dll": "8255b28902886085c578b9e427d3073c97002db85176d2090cdeda90ef14ce70",
+        "BepInEx/core/BepInEx.xml": "7ba2266061b9f8a9f146218a312bfdd0d7f2b53a99a7e66c957215c6b66ca0d7",
+        "BepInEx/core/HarmonyXInterop.dll": "7ce1342d3afa0334b59a3e38c0aed15e162b9abe9d46f95f34be44af47f3b493",
+        "BepInEx/core/Mono.Cecil.Mdb.dll": "5896d1898f616701fff18f3b2c71e6b844d2390ef9f41e1c5fccce8cb27c698e",
+        "BepInEx/core/Mono.Cecil.Pdb.dll": "174db44a067f58561510af746f3caeb032037762c57a31c8d9ee32db25174984",
+        "BepInEx/core/Mono.Cecil.Rocks.dll": "54ac539fb5ddc8b44c0e9acd0fcb7324f89d1a072edf8ebc1b06dd691e3d3927",
+        "BepInEx/core/Mono.Cecil.dll": "7ae470288fff4a402899c254d0a76cefef55877f5c54f96e83c797cc5bb6e2f6",
+        "BepInEx/core/MonoMod.RuntimeDetour.dll": "40e49bb314391cd7bddc2644f8553eeba92c194b940836b103df16955c464e0c",
+        "BepInEx/core/MonoMod.RuntimeDetour.xml": "54887808960d156550b37d602d08847607aa9e908d039f2765fb0b5e79394aa4",
+        "BepInEx/core/MonoMod.Utils.dll": "9d1495f147ac93c4f81f84538c1a326e8f8a6aefc78d6289d798f3ce1162c5e9",
+        "BepInEx/core/MonoMod.Utils.xml": "0577b362023a3432d6e8d7934c5eddc3e08fdbb19e191af083e341562c5ede38",
+        "BepInEx/plugins/Astra/Astra.Bridge.Core.dll": "58ae3b6a853f4f9a1bdc4b21de7382448aa1445872af18ded03f2d7b4da8f256",
+        "BepInEx/plugins/Astra/Astra.Hdrp.dll": "14f6a579e8955a27b0f4de036eada3d20768ddf6ad0c71148081d9c303453b09",
+        "BepInEx/plugins/Astra/Astra.Unity.dll": "ccea88eb19f5e26f1e695315696dfdb587dd905b36b5b7ec4833d59b8c55ad84",
+        "BepInEx/plugins/Astra/Astra.Urp14.dll": "2142a2f0252475a20acb3db6cb665cb6cfb46f03d8f2727500a3d2f1407ebac2",
+        "BepInEx/plugins/Astra/Astra.Urp17.dll": "d5d3c7fe414cebd689a93452f42e6383a5845fe4dd4214ac698518c80045b74e",
+        "BepInEx/plugins/Astra/astra-item.json": "efbacd47064604fbe291ffefcf8bba55e953513714649a6dac39f015efd68a35",
+        "BepInEx/plugins/AstraPeak/AstraPeak.dll": "6eb1b03d7f7cdf44ed530390dd021f2ecd1c355b5e2c1a213f7cd911301ae6ba",
+        "BepInEx/plugins/AstraPeak/astra-item.json": "3531aa59f75ae4a9216f1f99b08d3f5b9c1a72a22623e0a5faf9ea55d1033eba",
+        "astra-gi.toml": "c3910e5225dbf8ba6d7105fbcb7439a64a2d5517b358a7b86463583bcc214059",
+        "astra/SKILL.md": "f978509d14e80c51237cbc9a712c4faae16466ac11cc077e87fdb1935d3e800e",
+        "astra/context.json": "7d3b6713db24ace11caf13f8a992f396e4bb1830af6e3dc95c20f88b6dacee1f",
+        "astra/events/goal_reached.json": "70b43eea89352ff1324d0feb28648bcb60cba994bd9db82cf8357f101a51ca50",
+        "astra/events/player_died.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/player_fell.json": "b705c5b77228380561678c41e17473b3e8eda0a28682b12d3685fef4e24df4f3",
+        "astra/events/player_hurt.json": "047cedb389427dbc47f96cc70dbaff82b18841e0ef9b9e0bd556095363e8451b",
+        "astra/events/player_revived.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/session_ended.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/session_started.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/work_ended.json": "f51e34c7b0ea63dd921b335dccec5a8d624464f27e2cc6397d884b1d2dbd5497",
+        "astra/tools/bag_contents.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/bag_contents.result.json": "a99bdd5911a3b98874bdefa4ffcf14b9aef68a565fb3943b417555fa4ffe935d",
+        "astra/tools/get_status.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/get_status.result.json": "5bf886603fbaf0362ea5ad635e9f8b7c6842e79aec63537be92d3b904493f04e",
+        "astra/tools/give.json": "159ca1d4f37bdb191670a06d3d5cfa0cbe2f17d5f03158c7a9637f6f42ebe649",
+        "astra/tools/give.result.json": "fdcdcb0eb2ec49fb2d140a97365b9bd5b9d6334e42ae8cff5241f342ca795564",
+        "astra/tools/move.json": "83b917bd56fc29820c669ab8e90c5f8cf194b3ef0fa7e1b42a3cf4911a406836",
+        "astra/tools/move.result.json": "179169bb93b7c1a2e3eb39b138854196ce7ee55d072a55d6dc84d902c592d33e",
+        "astra/tools/pick_up.json": "f0dc65d2e0be1a44d346399950ce88d9a0f519c54c1f1804b34cd37b5cffd4a1",
+        "astra/tools/pick_up.result.json": "b0d957ca7153ff18bb3e036c75d705f87c038361e60e657589a92a96153369cd",
+        "astra/tools/player_items.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/player_items.result.json": "5f0c1ecdfbf6224a713aad0d1f0f22be08f9fae17e14d760257c43077f12d453",
+        "astra/tools/stop_work.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/stop_work.result.json": "9cad6cbd90129b468ef5f86be713073b66ba00caec45961c32c25136461444c3",
+        "astra/tools/take.json": "0794b98e2608e490504cb54c6664cecd288860a040c2140d5b2d7387c22283cb",
+        "astra/tools/take.result.json": "435b969e9653e5dbedc13bce9fbab9a08a0823f5a4a4f0d276c8a8dd5793f121",
+        "chain/Astra.Chain.Hooks.dll": "796c2eb9265e29e1e3069bb28934294be8165e884f2a003ce852cfb9bd808352",
+        "chain/Astra.Chain.dll": "6cbd34e6999b39b782766d35ef827369d895d1c24c6b890b625a533a39c4151e",
+        "doorstop_config.ini": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b",
+        "licenses/BepInEx-LICENSE.txt": "b27e744148b2b3be23b6e1907182c63d7e7f6edc4f900cef4f3c2aa2f16f36ec",
+        "licenses/astra-foundation-LICENSE.txt": "293d901cd0600e7de392961e180cd675303dd27b375655739b3eafb8f2ec5cb3",
+        "licenses/astra-peak-LICENSE.txt": "3dee37bd4bea19eadc16803fcebeb4eb3bc46e0de72fc0c86ce264df71dd328e",
+        "packs/astra.peak-actions.astrapack": "dfb62a78b91ab62cb99e2867f25bb829feff33284cab10f14bd078ca83d755d7",
+        "winhttp.dll": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+      },
+      "first_party": true,
+      "github_prerelease": true,
+      "manifest_id": "astra.peak",
+      "online": [],
+      "probe": {
+        "name": "gi-probe",
+        "notices": [
+          "check:link-schemas-unvalidated"
+        ],
+        "ran": [
+          "check",
+          "compat"
+        ],
+        "source_tree_sha256": "d4c11518de9d35fbf76cb38214f79830d05b68fec3c80d0eec3777d860546312",
+        "version": "0.7.0"
+      },
+      "released_at": 1797261746,
+      "status": "listed"
+    }
+  },
+  {
+    "entry": {
+      "built_on": null,
+      "capabilities": [
+        "companion.presentation"
+      ],
+      "changes": {
+        "config_writes": true,
+        "game_files": [
+          {
+            "loader": "allowlisted",
+            "path": "winhttp.dll",
+            "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+          },
+          {
+            "loader": "none",
+            "path": "doorstop_config.ini",
+            "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+          }
+        ],
+        "launch": true,
+        "profile_files": true
+      },
+      "code_changed": true,
+      "content": [
+        {
+          "credit": "mihailinl",
+          "kind": "animations",
+          "licence": "MIT",
+          "licence_source": "declared",
+          "path": "packs/astra.lethal-company-actions.astrapack",
+          "sha256": "fe0d6b2234ff49459558ac2de2d0b4b25bd5374ac951c3d4c63601120c485e68",
+          "title": "Lethal Company: carrying scrap"
+        }
+      ],
+      "content_confirmed": {
+        "market.rights.animations": 1
+      },
+      "description": {
+        "en": "Follows you, and on request carries scrap to the ship, from your hands or the floor nearby, so it counts to quota. At the Company she puts scrap on the counter: just enough for the quota, or all of it. She brings gear from the ship, works the door and teleporter, turns off turrets and mines, and tells you the hours until the ship leaves, where scrap and monsters are and what to sell. In Games turn on \"AI may act\"; carrying, selling and the buttons also need \"She may act in the game\", only when you play alone.",
+        "ru": "Ходит за тобой, а по просьбе уносит лут в корабль — из рук или с пола рядом, — и он идёт в квоту. На Компании выкладывает лут на стойку: ровно под квоту или весь. Приносит снаряжение из корабля, жмёт шлюз и телепорт, отключает турели и мины, скажет, сколько часов до отлёта, где лут и монстры и что продать под квоту. Включи в «Играх» «ИИ может действовать»; перенос, продажа и кнопки — ещё «Она может действовать в игре», только в одиночной игре."
+      },
+      "descriptor": null,
+      "descriptor_sha256": null,
+      "engine_versions": null,
+      "flags": [
+        "F_CONTENT_LICENCE_DECLARED"
+      ],
+      "foundation": null,
+      "id": "mihailinl/astra-lethal-company",
+      "kind": "integration",
+      "licence": "MIT",
+      "link": {
+        "context": true,
+        "digest": "47a8ceeb4dc328c8f44b4b234aaa8342fd706c71ab0a9e9b6cbeaae752986414",
+        "game_tools": 7,
+        "knowledge_digest": null,
+        "knowledge_licence": null,
+        "low_tools": 7,
+        "shares_other_players": false,
+        "skill_digest": "61f410146600c2c6a8af579703be7652abb96b29ee80cfe0aefa08aa42620999",
+        "speaks": true,
+        "talk": false
+      },
+      "min_astra": "0.2.8",
+      "notes": {},
+      "publisher": {
+        "account": "mihailinl",
+        "repo_id": 1409552539,
+        "repo_owner_id": 193032699
+      },
+      "review": "unchecked",
+      "schema": 1,
+      "schema_digests": {
+        "astra/context.json": "1536ff0f83a0044e300e430e8d227a73bb8abc00239529b3cada3deda09b21d1",
+        "astra/events/goal_reached.json": "752e709b4543335c50f4593d9b26784721740ea2e2f6f2367cd4fc041dd49121",
+        "astra/events/player_died.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/player_hurt.json": "10a5f04023270811dff0b907b931081916444e899c0934e2267283b022ac5b27",
+        "astra/events/player_revived.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/session_ended.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/session_started.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/work_ended.json": "5f105a6757e0e2afdd7c35fc03cbd385d3f3f6b55d3a4d9187205689668bf3ae",
+        "astra/tools/bring.json": "2af119efcec8275f2bf0c1b665e930c89d58aa8e9c6b15ea9e1bed29066ea7cd",
+        "astra/tools/bring.result.json": "c7780fb61c64a83681581fe473b9760b04f633ddfc239344fea96747b0ee4c1a",
+        "astra/tools/buy.json": "9ca025ab46eb82f56b2a1345cc9227f2cb8a7ef0c6d053c75a4ae81e8dda3166",
+        "astra/tools/buy.result.json": "eab7d3965279ddd62860d0fdb3c4b13ab9cb4c400ce197245d09c13d5e1067f7",
+        "astra/tools/carry_to_ship.json": "897d4e2b4fa7514b777a0ac687d1a60f14e4708d133fe4de14a40d0dc0dc326f",
+        "astra/tools/carry_to_ship.result.json": "c70d6a9cd7acadbed5c6e09334f8e5c28b5a9c8f75eead3ec3e5c53f91bc6cad",
+        "astra/tools/facility.json": "440464ea9655df932a1e09a369bf6f066de6701999fe8a512b71cb53deeef886",
+        "astra/tools/facility.result.json": "c911b2fd7b6cde5fbdfa04d7c3ebfa396f4359de4d440a6b940837df21ebe507",
+        "astra/tools/get_status.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/get_status.result.json": "cb71e52d967200349a194d54e2ded31c03e6d0ede7fd91ed9bae8be9716c9407",
+        "astra/tools/guide.json": "f2cb93954229fbafc3107338a6b5f9d392de288c313997653559f2ed894aba94",
+        "astra/tools/guide.result.json": "dfeb771690fe1996c61a3e73cf21c84cc90f29655063394004409f6af949edd2",
+        "astra/tools/move.json": "3a559012da1c022ff15d6ed51a6f1c29d635e947da22f31962ed79a7fd279408",
+        "astra/tools/move.result.json": "03f14a8ebf8a471cd513b25e75f957588ac9ec2fa65a8508258b1616c843ea56",
+        "astra/tools/quota_plan.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/quota_plan.result.json": "96c63bf6ea6d28efde51420b89d30f52d788fb078c67ed4099788759f31fbe74",
+        "astra/tools/scrap_report.json": "e4d473adc87f58bb13be9a60880f21ccba293e7d3b8557402877e9931c665ed7",
+        "astra/tools/scrap_report.result.json": "a1e0af1e8da851a19947b15ca12634fe1c7107fb79b18df65380960ea2c88a76",
+        "astra/tools/sell.json": "10149464aa7089ca7f7574669fa890817f444df4e8d9f358031b6fdf3ed1b1b6",
+        "astra/tools/sell.result.json": "38461dde1ad60fbd39428bb7e89ee5f9092c993f425a1e8d21352b07cbeec4b4",
+        "astra/tools/ship_door.json": "835395afddc07be3f9a4957309b82be0b2e7394ede299332ba00b634026c2749",
+        "astra/tools/ship_door.result.json": "0eb4bcebeb5f7b1a245dcc41a97864889ef4b8b514fa55ff1897e9b926009a98",
+        "astra/tools/stop_work.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/stop_work.result.json": "535359af45b09e8e04989a3aecbf70a89f4aee0da33a6fd8ed092f18a4ca3ed7",
+        "astra/tools/teleport_me.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/teleport_me.result.json": "25efa8d60bbb5fd656ab912bf083ff3cf2840dcee9effc08266199fb49074f6d",
+        "astra/tools/threats_nearby.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/threats_nearby.result.json": "463cf6fedb37cc1a98a4cf8097fc02c7b9c60bd21ef64e73ab13481b2547ca14"
+      },
+      "sdk": null,
+      "shares_other_players": false,
+      "source": {
+        "asset": "astra-gi.zip",
+        "commit": "bac83394099d9991267253b043bf19f2b78e6c4c",
+        "event": "release",
+        "host": "github.com",
+        "release_tag": "v0.3.0",
+        "repo": "mihailinl/astra-lethal",
+        "repo_id": 1409552539,
+        "repo_owner_id": 193032699,
+        "sha256": "9f4bb9a3c9883c969466fafb014297c94544c095ad8573979e04b20861cfd27f",
+        "size": 980065,
+        "workflow_path": "first-party.json"
+      },
+      "supersedes": [],
+      "target": {
+        "exe": "Lethal Company.exe",
+        "id": 1966720,
+        "store": "steam"
+      },
+      "version": "0.3.0"
+    },
+    "meta": {
+      "accepted_at": 1797497808,
+      "compat_floor": "0.2.8",
+      "files": {
+        "BepInEx/core/0Harmony.dll": "1a21cc03424fc82c3dd1346905d16494536b9595ae4162228d99fb7c285c1031",
+        "BepInEx/core/0Harmony.xml": "d1f02fc3ada3a13da307de421225bfe56ebe24064370980979391c4be021672f",
+        "BepInEx/core/0Harmony20.dll": "c755a5ab2712915a32f9a850d580a8c1b70ff1653bc76600f2767aa8ffccc663",
+        "BepInEx/core/BepInEx.Harmony.dll": "00c8f2ac48593e4d45ce4eb26ce4e68b18113c5c489b38b8bf0850f65830d601",
+        "BepInEx/core/BepInEx.Harmony.xml": "a04fedf08f7c81f5d01aba6f2840a7ffce50b79bbd24587d8dbe69ab73971d29",
+        "BepInEx/core/BepInEx.Preloader.dll": "55d3895351a9d16b63b6f35f1c01b44ac650979e853d0bd3a442b92a082af64f",
+        "BepInEx/core/BepInEx.Preloader.xml": "33275b2783b7b99495a02c098ee86d6a9a2783e884a5c9369021f20c94cf99e7",
+        "BepInEx/core/BepInEx.dll": "8255b28902886085c578b9e427d3073c97002db85176d2090cdeda90ef14ce70",
+        "BepInEx/core/BepInEx.xml": "7ba2266061b9f8a9f146218a312bfdd0d7f2b53a99a7e66c957215c6b66ca0d7",
+        "BepInEx/core/HarmonyXInterop.dll": "7ce1342d3afa0334b59a3e38c0aed15e162b9abe9d46f95f34be44af47f3b493",
+        "BepInEx/core/Mono.Cecil.Mdb.dll": "5896d1898f616701fff18f3b2c71e6b844d2390ef9f41e1c5fccce8cb27c698e",
+        "BepInEx/core/Mono.Cecil.Pdb.dll": "174db44a067f58561510af746f3caeb032037762c57a31c8d9ee32db25174984",
+        "BepInEx/core/Mono.Cecil.Rocks.dll": "54ac539fb5ddc8b44c0e9acd0fcb7324f89d1a072edf8ebc1b06dd691e3d3927",
+        "BepInEx/core/Mono.Cecil.dll": "7ae470288fff4a402899c254d0a76cefef55877f5c54f96e83c797cc5bb6e2f6",
+        "BepInEx/core/MonoMod.RuntimeDetour.dll": "40e49bb314391cd7bddc2644f8553eeba92c194b940836b103df16955c464e0c",
+        "BepInEx/core/MonoMod.RuntimeDetour.xml": "54887808960d156550b37d602d08847607aa9e908d039f2765fb0b5e79394aa4",
+        "BepInEx/core/MonoMod.Utils.dll": "9d1495f147ac93c4f81f84538c1a326e8f8a6aefc78d6289d798f3ce1162c5e9",
+        "BepInEx/core/MonoMod.Utils.xml": "0577b362023a3432d6e8d7934c5eddc3e08fdbb19e191af083e341562c5ede38",
+        "BepInEx/plugins/Astra/Astra.Bridge.Core.dll": "c8cd407ffd281d61f974ea322e242c041bdbbf47521882da798012477e02511b",
+        "BepInEx/plugins/Astra/Astra.Hdrp.dll": "960850f2017c474b5a08051bfabd1b49ae5c9c04cb46c4ad5350285167cda7a5",
+        "BepInEx/plugins/Astra/Astra.Unity.dll": "0806903b96520a396742ed7ebf96cd6275f687d2b38149ab7d18a0c2463531f9",
+        "BepInEx/plugins/Astra/Astra.Urp14.dll": "35134b8e7ccd847991fe9de89dc82fa277b966b93bb21525dac0d534c1c5f701",
+        "BepInEx/plugins/Astra/Astra.Urp17.dll": "9cee542a53f1ab6fd023bbf2f9fb4c64619315fb73809501ce60cd8b12fb0fee",
+        "BepInEx/plugins/Astra/astra-item.json": "ca54c918b68888caf301ff8d5f6c5e8c906fee10d41f3e7cd2c3e42e7220cb1a",
+        "BepInEx/plugins/AstraLethal/AstraLethal.dll": "64be4f3ef6256c29e0c6800d2f6271a68fb27344b40492eaede6c7f30d417376",
+        "BepInEx/plugins/AstraLethal/astra-item.json": "9624360e9594e8a100113bc9ea814a9b2643fe5916d389ad5230aa839e9c8a13",
+        "astra-gi.toml": "8bdfdf197aa1b6aec41a3d3b2b847f3d63e8481944a7e7329fbcc4b8b979dac1",
+        "astra/SKILL.md": "61f410146600c2c6a8af579703be7652abb96b29ee80cfe0aefa08aa42620999",
+        "astra/context.json": "1536ff0f83a0044e300e430e8d227a73bb8abc00239529b3cada3deda09b21d1",
+        "astra/events/goal_reached.json": "752e709b4543335c50f4593d9b26784721740ea2e2f6f2367cd4fc041dd49121",
+        "astra/events/player_died.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/player_hurt.json": "10a5f04023270811dff0b907b931081916444e899c0934e2267283b022ac5b27",
+        "astra/events/player_revived.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/session_ended.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/session_started.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/work_ended.json": "5f105a6757e0e2afdd7c35fc03cbd385d3f3f6b55d3a4d9187205689668bf3ae",
+        "astra/tools/bring.json": "2af119efcec8275f2bf0c1b665e930c89d58aa8e9c6b15ea9e1bed29066ea7cd",
+        "astra/tools/bring.result.json": "c7780fb61c64a83681581fe473b9760b04f633ddfc239344fea96747b0ee4c1a",
+        "astra/tools/buy.json": "9ca025ab46eb82f56b2a1345cc9227f2cb8a7ef0c6d053c75a4ae81e8dda3166",
+        "astra/tools/buy.result.json": "eab7d3965279ddd62860d0fdb3c4b13ab9cb4c400ce197245d09c13d5e1067f7",
+        "astra/tools/carry_to_ship.json": "897d4e2b4fa7514b777a0ac687d1a60f14e4708d133fe4de14a40d0dc0dc326f",
+        "astra/tools/carry_to_ship.result.json": "c70d6a9cd7acadbed5c6e09334f8e5c28b5a9c8f75eead3ec3e5c53f91bc6cad",
+        "astra/tools/facility.json": "440464ea9655df932a1e09a369bf6f066de6701999fe8a512b71cb53deeef886",
+        "astra/tools/facility.result.json": "c911b2fd7b6cde5fbdfa04d7c3ebfa396f4359de4d440a6b940837df21ebe507",
+        "astra/tools/get_status.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/get_status.result.json": "cb71e52d967200349a194d54e2ded31c03e6d0ede7fd91ed9bae8be9716c9407",
+        "astra/tools/guide.json": "f2cb93954229fbafc3107338a6b5f9d392de288c313997653559f2ed894aba94",
+        "astra/tools/guide.result.json": "dfeb771690fe1996c61a3e73cf21c84cc90f29655063394004409f6af949edd2",
+        "astra/tools/move.json": "3a559012da1c022ff15d6ed51a6f1c29d635e947da22f31962ed79a7fd279408",
+        "astra/tools/move.result.json": "03f14a8ebf8a471cd513b25e75f957588ac9ec2fa65a8508258b1616c843ea56",
+        "astra/tools/quota_plan.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/quota_plan.result.json": "96c63bf6ea6d28efde51420b89d30f52d788fb078c67ed4099788759f31fbe74",
+        "astra/tools/scrap_report.json": "e4d473adc87f58bb13be9a60880f21ccba293e7d3b8557402877e9931c665ed7",
+        "astra/tools/scrap_report.result.json": "a1e0af1e8da851a19947b15ca12634fe1c7107fb79b18df65380960ea2c88a76",
+        "astra/tools/sell.json": "10149464aa7089ca7f7574669fa890817f444df4e8d9f358031b6fdf3ed1b1b6",
+        "astra/tools/sell.result.json": "38461dde1ad60fbd39428bb7e89ee5f9092c993f425a1e8d21352b07cbeec4b4",
+        "astra/tools/ship_door.json": "835395afddc07be3f9a4957309b82be0b2e7394ede299332ba00b634026c2749",
+        "astra/tools/ship_door.result.json": "0eb4bcebeb5f7b1a245dcc41a97864889ef4b8b514fa55ff1897e9b926009a98",
+        "astra/tools/stop_work.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/stop_work.result.json": "535359af45b09e8e04989a3aecbf70a89f4aee0da33a6fd8ed092f18a4ca3ed7",
+        "astra/tools/teleport_me.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/teleport_me.result.json": "25efa8d60bbb5fd656ab912bf083ff3cf2840dcee9effc08266199fb49074f6d",
+        "astra/tools/threats_nearby.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/threats_nearby.result.json": "463cf6fedb37cc1a98a4cf8097fc02c7b9c60bd21ef64e73ab13481b2547ca14",
+        "doorstop_config.ini": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b",
+        "licenses/BepInEx-LICENSE.txt": "b27e744148b2b3be23b6e1907182c63d7e7f6edc4f900cef4f3c2aa2f16f36ec",
+        "licenses/astra-foundation-LICENSE.txt": "293d901cd0600e7de392961e180cd675303dd27b375655739b3eafb8f2ec5cb3",
+        "licenses/astra-lethal-LICENSE.txt": "3dee37bd4bea19eadc16803fcebeb4eb3bc46e0de72fc0c86ce264df71dd328e",
+        "packs/astra.lethal-company-actions.astrapack": "fe0d6b2234ff49459558ac2de2d0b4b25bd5374ac951c3d4c63601120c485e68",
+        "winhttp.dll": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+      },
+      "first_party": true,
+      "github_prerelease": true,
+      "manifest_id": "astra.lethal-company",
+      "online": [],
+      "probe": {
+        "name": "gi-probe",
+        "notices": [
+          "check:link-schemas-unvalidated"
+        ],
+        "ran": [
+          "check",
+          "compat"
+        ],
+        "source_tree_sha256": "d4c11518de9d35fbf76cb38214f79830d05b68fec3c80d0eec3777d860546312",
+        "version": "0.7.0"
+      },
+      "released_at": 1797319182,
+      "status": "listed"
+    }
   }
 ]
