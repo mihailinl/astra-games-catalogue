@@ -3,7 +3,7 @@
   "signatures": [
     {
       "key_id": "astra-games-2026a",
-      "sig": "qo81ZVmGlE3ZodBZIVBtFFj+DYmOMsNs2t2FQJsMrHMbrRU232wgtZiqD7/iZdvrYW/w7Flox6vIswPd4eC4BQ=="
+      "sig": "fLT9YZQiSVP6loLmSMJShxeERbCpR3Z1QMRoo9N3lCgQw7Lv49ruz3sK1wGER7jFUlBmbI4fqSusC445bBfUCg=="
     }
   ],
   "signed": {
@@ -1301,6 +1301,139 @@
           "launch": true,
           "profile_files": true
         },
+        "code_changed": true,
+        "content": [
+          {
+            "credit": "mihailinl",
+            "kind": "animations",
+            "licence": "MIT",
+            "licence_source": "declared",
+            "path": "packs/astra.lethal-company-actions.astrapack",
+            "sha256": "fe0d6b2234ff49459558ac2de2d0b4b25bd5374ac951c3d4c63601120c485e68",
+            "title": "Lethal Company: carrying scrap"
+          }
+        ],
+        "content_confirmed": {
+          "market.rights.animations": 1
+        },
+        "description": {
+          "en": "Follows you, and on request carries scrap to the ship, from your hands or the floor nearby, so it counts to quota. At the Company she puts scrap on the counter: just enough for the quota, or all of it. She brings gear from the ship, works the door and teleporter, turns off turrets and mines, and tells you the hours until the ship leaves, where scrap and monsters are and what to sell. In Games turn on \"AI may act\"; carrying, selling and the buttons also need \"She may act in the game\", only when you play alone.",
+          "ru": "Ходит за тобой, а по просьбе уносит лут в корабль — из рук или с пола рядом, — и он идёт в квоту. На Компании выкладывает лут на стойку: ровно под квоту или весь. Приносит снаряжение из корабля, жмёт шлюз и телепорт, отключает турели и мины, скажет, сколько часов до отлёта, где лут и монстры и что продать под квоту. Включи в «Играх» «ИИ может действовать»; перенос, продажа и кнопки — ещё «Она может действовать в игре», только в одиночной игре."
+        },
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [
+          "F_CONTENT_LICENCE_DECLARED"
+        ],
+        "foundation": null,
+        "id": "mihailinl/astra-lethal-company",
+        "kind": "integration",
+        "licence": "MIT",
+        "link": {
+          "context": true,
+          "digest": "47a8ceeb4dc328c8f44b4b234aaa8342fd706c71ab0a9e9b6cbeaae752986414",
+          "game_tools": 7,
+          "knowledge_digest": null,
+          "knowledge_licence": null,
+          "low_tools": 7,
+          "shares_other_players": false,
+          "skill_digest": "61f410146600c2c6a8af579703be7652abb96b29ee80cfe0aefa08aa42620999",
+          "speaks": true,
+          "talk": false
+        },
+        "min_astra": "0.2.8",
+        "notes": {},
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1409552539,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {
+          "astra/context.json": "1536ff0f83a0044e300e430e8d227a73bb8abc00239529b3cada3deda09b21d1",
+          "astra/events/goal_reached.json": "752e709b4543335c50f4593d9b26784721740ea2e2f6f2367cd4fc041dd49121",
+          "astra/events/player_died.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/player_hurt.json": "10a5f04023270811dff0b907b931081916444e899c0934e2267283b022ac5b27",
+          "astra/events/player_revived.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/session_ended.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/session_started.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/work_ended.json": "5f105a6757e0e2afdd7c35fc03cbd385d3f3f6b55d3a4d9187205689668bf3ae",
+          "astra/tools/bring.json": "2af119efcec8275f2bf0c1b665e930c89d58aa8e9c6b15ea9e1bed29066ea7cd",
+          "astra/tools/bring.result.json": "c7780fb61c64a83681581fe473b9760b04f633ddfc239344fea96747b0ee4c1a",
+          "astra/tools/buy.json": "9ca025ab46eb82f56b2a1345cc9227f2cb8a7ef0c6d053c75a4ae81e8dda3166",
+          "astra/tools/buy.result.json": "eab7d3965279ddd62860d0fdb3c4b13ab9cb4c400ce197245d09c13d5e1067f7",
+          "astra/tools/carry_to_ship.json": "897d4e2b4fa7514b777a0ac687d1a60f14e4708d133fe4de14a40d0dc0dc326f",
+          "astra/tools/carry_to_ship.result.json": "c70d6a9cd7acadbed5c6e09334f8e5c28b5a9c8f75eead3ec3e5c53f91bc6cad",
+          "astra/tools/facility.json": "440464ea9655df932a1e09a369bf6f066de6701999fe8a512b71cb53deeef886",
+          "astra/tools/facility.result.json": "c911b2fd7b6cde5fbdfa04d7c3ebfa396f4359de4d440a6b940837df21ebe507",
+          "astra/tools/get_status.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/get_status.result.json": "cb71e52d967200349a194d54e2ded31c03e6d0ede7fd91ed9bae8be9716c9407",
+          "astra/tools/guide.json": "f2cb93954229fbafc3107338a6b5f9d392de288c313997653559f2ed894aba94",
+          "astra/tools/guide.result.json": "dfeb771690fe1996c61a3e73cf21c84cc90f29655063394004409f6af949edd2",
+          "astra/tools/move.json": "3a559012da1c022ff15d6ed51a6f1c29d635e947da22f31962ed79a7fd279408",
+          "astra/tools/move.result.json": "03f14a8ebf8a471cd513b25e75f957588ac9ec2fa65a8508258b1616c843ea56",
+          "astra/tools/quota_plan.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/quota_plan.result.json": "96c63bf6ea6d28efde51420b89d30f52d788fb078c67ed4099788759f31fbe74",
+          "astra/tools/scrap_report.json": "e4d473adc87f58bb13be9a60880f21ccba293e7d3b8557402877e9931c665ed7",
+          "astra/tools/scrap_report.result.json": "a1e0af1e8da851a19947b15ca12634fe1c7107fb79b18df65380960ea2c88a76",
+          "astra/tools/sell.json": "10149464aa7089ca7f7574669fa890817f444df4e8d9f358031b6fdf3ed1b1b6",
+          "astra/tools/sell.result.json": "38461dde1ad60fbd39428bb7e89ee5f9092c993f425a1e8d21352b07cbeec4b4",
+          "astra/tools/ship_door.json": "835395afddc07be3f9a4957309b82be0b2e7394ede299332ba00b634026c2749",
+          "astra/tools/ship_door.result.json": "0eb4bcebeb5f7b1a245dcc41a97864889ef4b8b514fa55ff1897e9b926009a98",
+          "astra/tools/stop_work.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/stop_work.result.json": "535359af45b09e8e04989a3aecbf70a89f4aee0da33a6fd8ed092f18a4ca3ed7",
+          "astra/tools/teleport_me.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/teleport_me.result.json": "25efa8d60bbb5fd656ab912bf083ff3cf2840dcee9effc08266199fb49074f6d",
+          "astra/tools/threats_nearby.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/threats_nearby.result.json": "463cf6fedb37cc1a98a4cf8097fc02c7b9c60bd21ef64e73ab13481b2547ca14"
+        },
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "753ced0560d40b150da98dfbab3e4071d1597df8",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "v0.3.1",
+          "repo": "mihailinl/astra-lethal",
+          "repo_id": 1409552539,
+          "repo_owner_id": 193032699,
+          "sha256": "11222d2c3495875f3d147af7fa85c1ae6a2de1e4b7e76aed64683f06c8e8fd4a",
+          "size": 984610,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "exe": "Lethal Company.exe",
+          "id": 1966720,
+          "store": "steam"
+        },
+        "version": "0.3.1"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
+              "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
         "code_changed": false,
         "content": [],
         "description": {},
@@ -1534,6 +1667,128 @@
           "store": "steam"
         },
         "version": "0.4.3"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
+              "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": true,
+        "content": [
+          {
+            "credit": "KnlCE",
+            "kind": "animations",
+            "licence": "MIT",
+            "licence_source": "declared",
+            "path": "packs/astra.peak-actions.astrapack",
+            "sha256": "dfb62a78b91ab62cb99e2867f25bb829feff33284cab10f14bd078ca83d755d7",
+            "title": "PEAK: hand over, pick up, climb over"
+          }
+        ],
+        "content_confirmed": {
+          "market.rights.animations": 1
+        },
+        "description": {
+          "en": "Climbs the rock after you along your own route and pulls herself over the edge at the top. Carries an item or your whole backpack, so its weight no longer drains your stamina. Hands things back as she took them: half-eaten food, a backpack with all that was in it. Fetches an item lying nearby and puts it in her bag. Items only in a solo run: in Games turn on \"AI may act\" and \"She may act in the game\".",
+          "ru": "Лезет по скале вслед за тобой, по твоему же маршруту, и выбирается через край наверх. Понесёт вещь или весь твой рюкзак, и его вес больше не отнимает у тебя выносливость. Отдаёт вещь такой, какой взяла: начатая еда остаётся начатой, рюкзак — со всем внутри. Сходит за предметом, который лежит рядом на земле, и положит его в свою сумку. Вещи — в соло; в «Играх» включи «ИИ может действовать» и «Она может действовать в игре»."
+        },
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [
+          "F_CONTENT_LICENCE_DECLARED"
+        ],
+        "foundation": null,
+        "id": "mihailinl/astra-peak",
+        "kind": "integration",
+        "licence": "MIT",
+        "link": {
+          "context": true,
+          "digest": "b68a3a151d09f2956461dda53d042d79307281c6014f9d574415c959e12c3ed0",
+          "game_tools": 3,
+          "knowledge_digest": null,
+          "knowledge_licence": null,
+          "low_tools": 5,
+          "shares_other_players": false,
+          "skill_digest": "f978509d14e80c51237cbc9a712c4faae16466ac11cc077e87fdb1935d3e800e",
+          "speaks": true,
+          "talk": false
+        },
+        "min_astra": "0.2.8",
+        "notes": {},
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1409552680,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {
+          "astra/context.json": "7d3b6713db24ace11caf13f8a992f396e4bb1830af6e3dc95c20f88b6dacee1f",
+          "astra/events/goal_reached.json": "70b43eea89352ff1324d0feb28648bcb60cba994bd9db82cf8357f101a51ca50",
+          "astra/events/player_died.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/player_fell.json": "b705c5b77228380561678c41e17473b3e8eda0a28682b12d3685fef4e24df4f3",
+          "astra/events/player_hurt.json": "047cedb389427dbc47f96cc70dbaff82b18841e0ef9b9e0bd556095363e8451b",
+          "astra/events/player_revived.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/session_ended.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/session_started.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/work_ended.json": "f51e34c7b0ea63dd921b335dccec5a8d624464f27e2cc6397d884b1d2dbd5497",
+          "astra/tools/bag_contents.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/bag_contents.result.json": "a99bdd5911a3b98874bdefa4ffcf14b9aef68a565fb3943b417555fa4ffe935d",
+          "astra/tools/get_status.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/get_status.result.json": "5bf886603fbaf0362ea5ad635e9f8b7c6842e79aec63537be92d3b904493f04e",
+          "astra/tools/give.json": "159ca1d4f37bdb191670a06d3d5cfa0cbe2f17d5f03158c7a9637f6f42ebe649",
+          "astra/tools/give.result.json": "fdcdcb0eb2ec49fb2d140a97365b9bd5b9d6334e42ae8cff5241f342ca795564",
+          "astra/tools/move.json": "83b917bd56fc29820c669ab8e90c5f8cf194b3ef0fa7e1b42a3cf4911a406836",
+          "astra/tools/move.result.json": "179169bb93b7c1a2e3eb39b138854196ce7ee55d072a55d6dc84d902c592d33e",
+          "astra/tools/pick_up.json": "f0dc65d2e0be1a44d346399950ce88d9a0f519c54c1f1804b34cd37b5cffd4a1",
+          "astra/tools/pick_up.result.json": "b0d957ca7153ff18bb3e036c75d705f87c038361e60e657589a92a96153369cd",
+          "astra/tools/player_items.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/player_items.result.json": "5f0c1ecdfbf6224a713aad0d1f0f22be08f9fae17e14d760257c43077f12d453",
+          "astra/tools/stop_work.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/stop_work.result.json": "9cad6cbd90129b468ef5f86be713073b66ba00caec45961c32c25136461444c3",
+          "astra/tools/take.json": "0794b98e2608e490504cb54c6664cecd288860a040c2140d5b2d7387c22283cb",
+          "astra/tools/take.result.json": "435b969e9653e5dbedc13bce9fbab9a08a0823f5a4a4f0d276c8a8dd5793f121"
+        },
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "8b07c573c1fb6171fe79d557acd5b1327b03bcb4",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "v0.4.4",
+          "repo": "mihailinl/astra-peak",
+          "repo_id": 1409552680,
+          "repo_owner_id": 193032699,
+          "sha256": "838ff6dcc1149f80c34b68f93c55e92607dfb7ec4c72438327098a7c18361eb3",
+          "size": 1065043,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "exe": "PEAK.exe",
+          "id": 3527290,
+          "store": "steam"
+        },
+        "version": "0.4.4"
       },
       {
         "built_on": null,
@@ -2473,6 +2728,74 @@
             {
               "loader": "none",
               "path": "doorstop_config.ini",
+              "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": true,
+        "content": [],
+        "description": {},
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [],
+        "foundation": null,
+        "id": "mihailinl/astra-unity",
+        "kind": "foundation",
+        "licence": "MIT",
+        "link": null,
+        "min_astra": "0.2.8",
+        "notes": {
+          "en": "**0.11.4: her light can follow a game's darkness in a straight line**\n\n**Light** (#38)\n- `UseLook(floor, ceiling, slope)`: a new overload. With a slope, her light level is `floor + slope · Y`, capped at the ceiling. Y is the game's light where she stands. Without a slope she keeps the engine's curve, which holds her bright in a dark world. A game whose night is its own darkness can now make her as dark as its world: in Valheim at floor 0.05 and slope 0.42 her night is 11 times darker than her day, against 6 with the curve.\n- The slope is sent only to an engine that announces `look.slope` in its `caps`, and is bounded to 0.05–2.0. An older engine gets the floor and ceiling as before and keeps its curve, so nothing changes in a game until the engine with `look.slope` ships (astra-companion #146, not merged yet).\n- A slope that is not a number refuses the message. The `[Diagnostics] Light` line shows the slope when one is set.\n\n**Compatibility**\n- SDK changes are additions only. `UseLook(floor, ceiling)` sends exactly what it sent, and integrations built on 0.11.3 keep working.\n\n**Checked**\n- `check-game-members`: 0 missing for URP 17 against PEAK and Content Warning, for URP 14 against the EXTERMINATION SHIP demo, and for HDRP against Lethal Company.\n- The IL2CPP foundation was built as a release against Schedule I's interop.\n- Not tested live with an engine that has `look.slope`.\n\nBuilt from `eda3e39`. Assets:\n- `astra-gi.zip` (Mono: URP 17, URP 14 and HDRP adapters): 68a83097b09735c2afc76b33a72e4d5eef8aa8bf574e4771b8a3f3057ab4e487\n- `astra-gi-il2cpp.zip` (IL2CPP): 09300db9cc1ef0ff10829740d7bc6feaf09d2d63bef3d4614f84139544683a52\n- `Astra.Unity.Sdk.0.11.4.nupkg`: fc214fc9a75ee6bde35969b6a6ccd3caca6dd57494171133e4dd16cba5969214\n- `Astra.Unity.Templates.0.11.4.nupkg`: 5c04f6076b139da83d89d31b1e39925abd6bbf9fe3a89f25d51877fcad828f83"
+        },
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {},
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "eda3e399b7465eb8743b6062136e677a6b0b4f5d",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "v0.11.4",
+          "repo": "mihailinl/astra-bepinex",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699,
+          "sha256": "68a83097b09735c2afc76b33a72e4d5eef8aa8bf574e4771b8a3f3057ab4e487",
+          "size": 901603,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "engine": "unity-mono",
+          "exe": "*"
+        },
+        "version": "0.11.4"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
               "sha256": "dcda3de39e2dadb4a2d3ab71de02c16e501690eac7f2c81c7c7a1b4c2a934230"
             }
           ],
@@ -2796,11 +3119,79 @@
           "exe": "*"
         },
         "version": "0.11.3"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
+              "sha256": "dcda3de39e2dadb4a2d3ab71de02c16e501690eac7f2c81c7c7a1b4c2a934230"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": true,
+        "content": [],
+        "description": {},
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [],
+        "foundation": null,
+        "id": "mihailinl/astra-unity-il2cpp",
+        "kind": "foundation",
+        "licence": "MIT",
+        "link": null,
+        "min_astra": "0.2.8",
+        "notes": {
+          "en": "The Unity IL2CPP runner 0.11.4 as its own release, so the Workshop game catalogue lists it. Byte-identical to v0.11.4's astra-gi-il2cpp.zip (sha256 09300db9cc1ef0ff10829740d7bc6feaf09d2d63bef3d4614f84139544683a52). The release notes are on v0.11.4."
+        },
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {},
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "eda3e399b7465eb8743b6062136e677a6b0b4f5d",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "il2cpp-v0.11.4",
+          "repo": "mihailinl/astra-bepinex",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699,
+          "sha256": "09300db9cc1ef0ff10829740d7bc6feaf09d2d63bef3d4614f84139544683a52",
+          "size": 34668934,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "engine": "unity-il2cpp",
+          "exe": "*"
+        },
+        "version": "0.11.4"
       }
     ],
-    "expires_at": 1798105996,
+    "expires_at": 1798106302,
     "games": [],
-    "issued_at": 1797501196,
+    "issued_at": 1797501502,
     "key_id": "games-current",
     "loaders": [
       {
@@ -2826,6 +3217,6 @@
       }
     },
     "schema": "astra.games.index/1",
-    "serial": 1797501196
+    "serial": 1797501502
   }
 }
