@@ -168,18 +168,18 @@ export function fakeSteam() {
   };
 }
 
-/** fixtures/gi-probe/fake-gi-probe.mjs: a fake gi-probe 0.7.0 binary (no real gi-probe ever runs in a test). */
+/** fixtures/gi-probe/fake-gi-probe.mjs: a fake gi-probe 0.9.1 binary (no real gi-probe ever runs in a test). */
 export const FAKE_GI_PROBE = path.join(ROOT, "fixtures", "gi-probe", "fake-gi-probe.mjs");
 
-/** The pin the tests hold the fake to: gi-probe 0.7.0, by version and source tree. */
-export const PIN_070 = Object.freeze({ version: "0.7.0", source_tree_sha256: "d4c11518de9d35fbf76cb38214f79830d05b68fec3c80d0eec3777d860546312" });
+/** The pin the tests hold the fake to: gi-probe 0.9.1, by version and source tree. */
+export const PIN_091 = Object.freeze({ version: "0.9.1", source_tree_sha256: "5914647f2ed6144abc3b9cd153760105332d4ffcdca731ae7d718a21712717e5" });
 
 /**
  * lib/probe.mjs's production binaryProbe, running the fake binary. It agrees
  * with the release it is shown unless `scenario` says otherwise (the fake's
  * header lists the members); `calls` is every command line it was given.
  */
-export function fakeProbe(scenario = {}, { pin = PIN_070 } = {}) {
+export function fakeProbe(scenario = {}, { pin = PIN_091 } = {}) {
   const dir = tmpdir("agc-probe-");
   const file = path.join(dir, "scenario.json");
   const log = path.join(dir, "argv.jsonl");

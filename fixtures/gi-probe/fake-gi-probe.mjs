@@ -2,16 +2,24 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Minice — https://minice.ai
 //
-// A FAKE gi-probe 0.7.0, for the tests: what lib/probe.mjs runs in place of
+// A FAKE gi-probe 0.9.1, for the tests: what lib/probe.mjs runs in place of
 // the real binary, which no test and no part of this work ever executes.
 //
-// It reads its command line as main.rs does (test/gi-probe-v070.mjs
+// It reads its command line as main.rs does (test/gi-probe-v091.mjs
 // parseLikeMain, from main.rs l.400-543) and answers a wrong one as main.rs
 // does — exit 2, `{schema, tool, subcommand, error{code: "usage", detail}}`
 // on stdout (main.rs l.562-579). A right one gets a report of exactly the
-// keys 0.7.0 writes (the same as 0.5.1's), in its order (main.rs l.278-343). The command line is
-// byte identical to 0.5.1's (test/gi-probe-v070.mjs's module doc); what grew
-// since 0.5.1 is what check judges: `[integration.link].knowledge` (link-invalid
+// keys 0.9.1 writes (the same as 0.7.0's and 0.5.1's), in its order (main.rs
+// l.278-343). The command line is byte identical to 0.7.0's
+// (test/gi-probe-v091.mjs's module doc); what grew since 0.7.0 is what a
+// manifest may say: `${game_root}` as a [[game_files]] destination, whose
+// files check's step 7 now lists in `loaders.files` beside the `${game}` ones
+// (`dest` = `${game_root}/<path>`; this fake classes every [[game_files]]
+// entry, whichever folder it names, in the manifest's order, as 0.9.1 does),
+// and `${astra_accessories}` as a [[files]] destination (this fake reads no
+// accessory pack). compat's needs-newer-astra for either (min_astra 0.2.9,
+// 0.2.10) is a finding a test injects through the scenario's `findings`.
+// Since 0.7.0: `[integration.link].knowledge` (link-invalid
 // {field=integration.link.knowledge, reason}, a test injects it through the
 // scenario's `findings`; this fake does not read the zip's folder, but step 3
 // is not skipped for a manifest that names only a knowledge folder). Since
@@ -22,7 +30,7 @@
 // it cannot itself manufacture a toml-1.0 report the way the real launcher's
 // more permissive parser can.
 //
-//   check (check.rs l.592-629; keys as the launcher's author read them off
+//   check (check.rs l.721-758 at 0.9.1; keys as the launcher's author read them off
 //   the released musl build): schema, tool{version, source_tree_sha256},
 //   subcommand, verdict, input{file, kind, sha256, provenance, foundation,
 //   previous, loaders}, spec{repo, sha, section}, integration{id, name,
@@ -34,8 +42,9 @@
 //   validate-descriptor (descriptor.rs l.576-592): schema, tool, subcommand,
 //   verdict, input{file, kind, first_party}, spec, descriptor, negative_folders,
 //   notices, findings;
-//   compat (compat.rs l.307-334, unchanged from 0.5.0: compat.rs has no diff
-//   at all between the two tags): schema, tool, subcommand, verdict,
+//   compat (compat.rs l.319-346 at 0.9.1, the same keys as 0.5.0's: since
+//   then compat.rs changed only NEWER_PLACEHOLDERS and that finding's
+//   words): schema, tool, subcommand, verdict,
 //   input{zip, zip_sha256, digest_checked, tag, asset, prerelease, previous,
 //   notes}, source{id, repo, repo_id, tag_prefix, asset, target},
 //   against{astra, launcher}, integration{id, version, repo}, steps, notices,
@@ -43,7 +52,7 @@
 //
 // By default it agrees with the release: it reads the zip itself (Python's
 // zipfile and tomllib, not the catalogue's code) and classifies each
-// [[game_files]] entry as check.rs l.508-544 does, and digests
+// [[game_files]] entry as check.rs l.609-683 (step 7) does, and digests
 // [integration.link] as manifest.md §2.6.1 and lib/model.mjs's linkOf do. A
 // test makes it disagree, refuse or misbehave through a scenario file
 // ($FAKE_GI_PROBE_SCENARIO):
@@ -67,7 +76,7 @@ import { fileURLToPath } from "node:url";
 import { jcs } from "../../lib/vendor/astra-registry/tools/lib/canonical.mjs";
 import {
   CHECK_STEPS, COMPAT_027, COMPAT_STEPS, HIJACK_NAMES, KEY_ORDER, NEGATIVE_FOLDERS, REPORT_SCHEMA, SPEC_SHA, TOOL, parseLikeMain,
-} from "../../test/gi-probe-v070.mjs";
+} from "../../test/gi-probe-v091.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
@@ -206,7 +215,7 @@ function check(p, sc) {
   const l = m?.integration?.link ?? null;
   const linkFiles = l ? [l.skill, ...(l.tools ?? []).map((t) => t.params), ...(l.triggers ?? []).map((t) => t.data), ...(l.events ?? []).map((e) => e.data)].filter((x) => typeof x === "string") : [];
   if (linkFiles.length) notices.push({ code: "link-schemas-unvalidated", step: 3, detail: "the params/data schemas are not yet held to link-v1.md §6's restricted profile: that waits for link-v1 to freeze" });
-  // check.rs l.482-554
+  // check.rs l.609-683: one row per game file, below `${game}` or (0.9.1, l.616-625) `${game_root}`
   const proxies = (m?.integration?.loader?.proxies ?? []).map((x) => String(x).toLowerCase());
   const rows = Object.hasOwn(sc, "loaders_files") ? sc.loaders_files : (m?.game_files ?? []).map((g) => {
     const dest = String(g.to);

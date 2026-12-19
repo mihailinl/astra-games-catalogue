@@ -22,7 +22,7 @@ import { folderPartDigest, loadReserved, readTomlFile } from "../lib/schemas.mjs
 import { MAX_PARTS, projectCandidate } from "../lib/service.mjs";
 import { emptyModeration, loadPolicy } from "../lib/state.mjs";
 import { makeCatalogue, T0 } from "./catalogue.mjs";
-import { PIN_070, ROOT, fakeGh, fakeGithub, fakeProbe, fakeSteam, fixture, fixtureText, makeGlb, makeZip, makeZipBytes, seedLoaders, sha256, tmpdir } from "./helpers.mjs";
+import { PIN_091, ROOT, fakeGh, fakeGithub, fakeProbe, fakeSteam, fixture, fixtureText, makeGlb, makeZip, makeZipBytes, seedLoaders, sha256, tmpdir } from "./helpers.mjs";
 
 const reserved = loadReserved();
 const firstParty = JSON.parse(fs.readFileSync(path.join(ROOT, "first-party.json"), "utf8"));
@@ -185,7 +185,7 @@ test("an attestation for other bytes is refused", async () => {
 });
 
 test("gi-probe absent: production fails closed with W_PROBE_UNAVAILABLE", async () => {
-  for (const probe of [binaryProbe({ env: { PATH: "", GI_PROBE: "" }, pin: PIN_070 }), binaryProbe({ env: { PATH: "", GI_PROBE: "" }, pin: { version: null } })]) {
+  for (const probe of [binaryProbe({ env: { PATH: "", GI_PROBE: "" }, pin: PIN_091 }), binaryProbe({ env: { PATH: "", GI_PROBE: "" }, pin: { version: null } })]) {
     const c = await run({ probe });
     assert.equal(c.verdict, "wait");
     assert.ok(codes(c).includes("W_PROBE_UNAVAILABLE"));
@@ -193,7 +193,7 @@ test("gi-probe absent: production fails closed with W_PROBE_UNAVAILABLE", async 
   }
 });
 
-// The fake answers in gi-probe 0.7.0's own spelling: a finding is {code,
+// The fake answers in gi-probe 0.9.1's own spelling: a finding is {code,
 // step, field?, detail, params?} (main.rs l.116-126; codes as check.rs and
 // tests/gi_probe.rs l.3546-3553 raise them), and a refusal is verdict fail,
 // exit 1.
@@ -233,7 +233,7 @@ test("gi-probe reading another id, version or descriptor than the catalogue refu
   assert.ok(codes(c).includes("E_PROBE_DISAGREES"), "a descriptor the catalogue does not see");
 });
 
-test("a report the catalogue cannot read as gi-probe 0.7.0's is W_PROBE_UNAVAILABLE, never accept and never a refusal", async () => {
+test("a report the catalogue cannot read as gi-probe 0.9.1's is W_PROBE_UNAVAILABLE, never accept and never a refusal", async () => {
   const cases = {
     "stdout that is not JSON": { check: { stdout: "Segmentation fault\n", exit: 0 } },
     "another schema": { check: { patch: { schema: "astra.gi-probe/2" } } },
@@ -282,10 +282,52 @@ test("the entry's game files, Link summary and schema digests come from the cata
   assert.ok(codes(other).includes("E_PROBE_DISAGREES"), JSON.stringify(other.findings));
 });
 
+test("${game_root} game files (launcher 0.9.0; gi-probe 0.9.1 rows them in loaders.files) are listed as ${game_root}/<rel>, beside a ${game} one listed as before", async () => {
+  const proxy = "MZ a loader beside the program";
+  const plugin = "MZ a plugin below the install folder";
+  const text = fixtureText("astra-gi.toml") + [
+    "",
+    "[integration.loader]",
+    'proxies = ["winhttp.dll"]',
+    "",
+    "[[game_files]]",
+    'from = "game/winhttp.dll"',
+    'to = "${game}/winhttp.dll"',
+    "",
+    "[[game_files]]",
+    'from = "game/notes.txt"',
+    'to = "${game_root}/notes.txt"',
+    "",
+    "[[game_files]]",
+    'from = "game/plugin.dll"',
+    'to = "${game_root}/astra-staging-author.staging-csharp-gi/Plugin.dll"',
+    "",
+  ].join("\n");
+  const zip = makeZip({ "astra-gi.toml": text, "BepInEx/plugins/Staging.dll": "not really a dll", "game/winhttp.dll": proxy, "game/notes.txt": "beside the install folder", "game/plugin.dll": plugin });
+  const c = await run({ zip });
+  assert.equal(c.verdict, "accept", JSON.stringify(c.findings));
+  assert.deepEqual(c.entry.changes.game_files, [
+    { path: "winhttp.dll", sha256: sha256(Buffer.from(proxy)), loader: "other" },
+    { path: "${game_root}/notes.txt", sha256: sha256(Buffer.from("beside the install folder")), loader: "none" },
+    { path: "${game_root}/astra-staging-author.staging-csharp-gi/Plugin.dll", sha256: sha256(Buffer.from(plugin)), loader: "none" },
+  ]);
+  assert.ok(codes(c).includes("F_LOADER_OTHER"));
+  assert.ok(!codes(c).includes("E_PROBE_DISAGREES"), JSON.stringify(c.findings));
+});
+
+test("a [[game_files]] destination below neither ${game} nor ${game_root} is still refused E_PROBE_DISAGREES, even when gi-probe rows it", async () => {
+  const text = fixtureText("astra-gi.toml") + ["", "[[game_files]]", 'from = "game/notes.txt"', 'to = "${profile}/notes.txt"', ""].join("\n");
+  const zip = makeZip({ "astra-gi.toml": text, "BepInEx/plugins/Staging.dll": "not really a dll", "game/notes.txt": "in the profile" });
+  const c = await run({ zip });
+  assert.equal(c.verdict, "refuse", JSON.stringify(c.findings));
+  assert.ok(c.findings.some((f) => f.code === "E_PROBE_DISAGREES" && f.message.includes("${profile}/notes.txt")), JSON.stringify(c.findings));
+  assert.equal(c.entry, undefined);
+});
+
 test("[integration.link] gets a digest (manifest.md §2.6.1), and gi-probe check's own link.digest (0.5.1+) must agree with it", async () => {
   const text = fixtureText("astra-gi.toml") + ["", "[integration.link]", "shares_other_players = false", "talk = true", ""].join("\n");
   const zip = stagingZip(text);
-  // the default fake gi-probe 0.7.0 (as 0.5.1 did) computes link.digest itself
+  // the default fake gi-probe 0.9.1 (as 0.5.1 and 0.7.0 did) computes link.digest itself
   // (fixtures/gi-probe/fake-gi-probe.mjs), the same way lib/model.mjs's linkOf
   // does: this run already proves the two agree (verdict is accept, not a
   // refusal), with no scenario patch needed.
@@ -1191,7 +1233,7 @@ test("Check now: a lease with no tag ingests the latest stable release, and a re
   assert.equal(none.request.tag, null);
 });
 
-// ── gi-probe 0.7.0's subcommands, by release (lib/probe.mjs's table) ─────
+// ── gi-probe 0.9.1's subcommands, by release (lib/probe.mjs's table) ─────
 
 function fooFoundation(probe) {
   const zip = makeZip({ "astra-gi.toml": fixtureText("foo-engine.toml"), "foo/runtime.dll": "x" });
@@ -1208,7 +1250,7 @@ test("a community integration runs check alone, --provenance community, with loa
   const list = JSON.parse(fs.readFileSync(argv[argv.indexOf("--loaders") + 1], "utf8"));
   assert.ok(Array.isArray(list) && list.length > 0);
   for (const l of list) assert.deepEqual(Object.keys(l).sort(), ["default_enabled", "name", "sha256"]);
-  assert.deepEqual(c.meta.probe, { name: "gi-probe", version: "0.7.0", source_tree_sha256: PIN_070.source_tree_sha256, ran: ["check"], notices: [] });
+  assert.deepEqual(c.meta.probe, { name: "gi-probe", version: "0.9.1", source_tree_sha256: PIN_091.source_tree_sha256, ran: ["check"], notices: [] });
 });
 
 test("a foundation that owns a code runs validate-descriptor on its astra-gi.toml as shipped; a digest it disagrees on refuses", async () => {

@@ -1,55 +1,74 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Minice — https://minice.ai
 //
-// gi-probe 0.7.0's interface, FROZEN from astra-game-launcher tag v0.7.0
-// (417e57d) by reading its source — `git show v0.7.0:<path>` — on 2026-11-28.
+// gi-probe 0.9.1's interface, FROZEN from astra-game-launcher tag v0.9.1
+// (5d1734b) by reading its source — `git show v0.9.1:<path>` — on 2026-12-19.
 // No gi-probe binary was run to write this, and none is run by the tests:
 // fixtures/gi-probe/fake-gi-probe.mjs answers in its place, and
 // test/probe.test.mjs holds lib/probe.mjs's command lines to what this file
 // says main.rs accepts.
 //
-// What changed from 0.5.1 (diffed source, not run): under src/bin/gi-probe/
-// only check.rs differs (+131/-4); main.rs, compat.rs, descriptor.rs and
-// compat-0.2.7.json have no diff, and src/plan.rs's names list (HIJACK_NAMES)
-// is the same at the same lines. So the CLI surface below (every subcommand,
-// option, flag, positional count and `need`) and the report's top-level keys
-// and their order are BYTE IDENTICAL to 0.5.1's, and so is the `link`
-// section's shape ({digest, files, schemas_validated, why}). What changed is
-// what `check` JUDGES (link-v1 stage 2, link-v1.md §5 "Knowledge"):
-//   - step 3 now also judges `[integration.link].knowledge` (check.rs
-//     `knowledge_findings`, l.179-289): the folder must be in the zip (else
-//     link-invalid{reason=not-in-zip}; a FILE of that name is `not-a-folder`),
-//     hold only `.md` files of UTF-8 text (`not-markdown`, `not-utf8`), none a
-//     link (`link`), each at most 256 KiB and together at most 4 MiB
-//     (`too-large{limit, bytes}`), at most 256 files (`too-many{limit,
-//     count}`) and at most 4 folders deep (`too-deep{limit}`). Each is
-//     `link-invalid{field=integration.link.knowledge, reason, path?, ...}`
-//     with step 3; a manifest with only `knowledge` and no schema files no
-//     longer skips step 3;
-//   - step 3's text in the report's `steps` now ends "; the knowledge base
-//     within its limits" (CHECK_STEPS[2]);
-//   - 0.5.1 refused every manifest with `integration.link.knowledge*` keys as
-//     unknown keys (manifest-invalid); the library (src/**, 69 files changed)
-//     now parses them, which is why astra-valheim v0.2.9 went from 37
-//     findings to none.
-// 0.5.1's own changes (TOML 1.0, mods-invalid, content round 3, link.digest)
-// stay as they were; see git history of this file (gi-probe-v070.mjs).
+// What changed from 0.7.0 (diffed source, not run): under src/bin/gi-probe/
+// only check.rs (+3/-1) and compat.rs (+15/-3) differ; main.rs, descriptor.rs,
+// compat-0.2.7.json, build.rs and tests/goldens/astraplugins/PIN have no diff,
+// and src/plan.rs's names list (HIJACK_NAMES) is the same list, moved to
+// l.298-327. So the CLI surface below (every subcommand, option, flag,
+// positional count and `need`) and the report's top-level keys and their
+// order are BYTE IDENTICAL to 0.7.0's. What changed is what a manifest may
+// say (the library, launchers 0.8.0 and 0.9.0), and what check and compat
+// report of it:
+//   - `${game_root}` (0.9.0, src/game_dirs.rs): the game's install folder,
+//     which holds `${game}`, the program's folder, is a `[[game_files]]`
+//     destination (manifest.rs l.880-885: a game file goes below `${game}` or
+//     `${game_root}`). 0.7.0 did not know the placeholder, so step 1 refused
+//     any release using it as `unknown-placeholder{name=game_root}`. Anywhere
+//     else it is still refused: as a variable of a launch or a config,
+//     `unknown-placeholder{reason=a-game-files-destination-only}` (manifest.rs
+//     l.693-698), as a `[[files]]` destination, `path-escapes{reason=files-go-
+//     into-the-profile}` (l.853-858);
+//   - step 7's `loaders.files[]` (check.rs l.616-625) now has a row for every
+//     `${game_root}/…` game file too, beside the `${game}/…` ones, in the
+//     manifest's order, its `dest` spelled `${game_root}/<path below the
+//     install folder>` (package.rs `placed_files`, l.476-507); its class is
+//     read off its file name as before (check.rs l.643-655). 0.7.0 kept only
+//     the `${game}/…` rows;
+//   - step 2's community limits (plan.rs `community_limits`, l.431-513) hold a
+//     `${game_root}` game file to the same folders as a `${game}` one, from
+//     that folder (`${game_root}/<name>`, `${game_root}/<id>/…`), the
+//     finding's `file` spelled `${game_root}/…`; a Proton override counts only
+//     a DLL directly beside the program (l.487-495). First-party releases are
+//     not asked;
+//   - `${astra_accessories}` (0.8.0, src/accessories.rs): the integration's
+//     accessory packs for the desktop companion, a `[[files]]` destination
+//     only (manifest.rs l.46-49, l.851-852; as a variable,
+//     `unknown-placeholder{reason=a-files-destination-only}`, l.686-692); a
+//     pack is read whole when the zip opens (`accessory-pack-invalid{pack,
+//     file, reason}`). 0.7.0 refused it as an unknown placeholder;
+//   - compat's NEWER_PLACEHOLDERS (compat.rs l.90-104): beside
+//     `astra_pack_inbox` (0.2.8), `astra_accessories` is
+//     `needs-newer-astra{min_astra=0.2.9}` and `game_root` is
+//     `needs-newer-astra{min_astra=0.2.10}`; the finding's detail now reads
+//     "must not reach the users of an Astra before {min}" (l.136). compat runs
+//     only on a release of one of Astra 0.2.7's sources.
+// 0.7.0's own change (step 3 judges the knowledge folder) and 0.5.1's (TOML
+// 1.0, mods-invalid, content round 3, link.digest) stay as they were; see git
+// history of this file (gi-probe-v070.mjs, gi-probe-v051.mjs).
 //
 // A re-pin (gi-probe.json) re-reads the new tag and edits this file in the
 // same pull request; with ASTRA_GAME_LAUNCHER_REPO set, probe.test.mjs
 // re-parses main.rs at the pinned tag and fails on any difference.
 
-export const TAG = "v0.7.0";
+export const TAG = "v0.9.1";
 
 /** `tool` of every report (main.rs l.270-276): Cargo.toml's version, build.rs's tree hash. */
 export const TOOL = Object.freeze({
-  version: "0.7.0",
-  // build.rs l.11-17's algorithm over `git archive v0.7.0` (release.sh
-  // verified it three ways)
-  source_tree_sha256: "d4c11518de9d35fbf76cb38214f79830d05b68fec3c80d0eec3777d860546312",
+  version: "0.9.1",
+  // build.rs l.11-17's algorithm over `git archive v0.9.1` (559 files; the
+  // release's SOURCE_TREE_SHA256.txt and its tag message say the same)
+  source_tree_sha256: "5914647f2ed6144abc3b9cd153760105332d4ffcdca731ae7d718a21712717e5",
 });
 
-/** `spec.sha` (descriptor.rs l.60-63: tests/goldens/astraplugins/PIN at v0.7.0, unchanged from 0.5.1). */
+/** `spec.sha` (descriptor.rs l.60-63: tests/goldens/astraplugins/PIN at v0.9.1, unchanged from 0.7.0). */
 export const SPEC_SHA = "c7ae74ab89c200f52318a08dcf4095cd436b181f";
 
 /** main.rs l.49. */
@@ -59,7 +78,7 @@ export const REPORT_SCHEMA = "astra.gi-probe/1";
  * Every subcommand main.rs's `run` dispatches (l.449-543), with the options
  * that take a value and the flags its `Args::parse` call names, how many
  * positional arguments it takes, and the options it `need`s. Byte identical
- * to 0.5.1's ACCEPTS (see the module doc): main.rs has no diff.
+ * to 0.7.0's ACCEPTS (see the module doc): main.rs has no diff.
  */
 export const ACCEPTS = Object.freeze({
   // main.rs l.454-474: Args::parse(rest, &["zip", "source", "tag", "asset", "sha256", "previous", "notes"], &["prerelease"]); no_positional; need zip, source, tag
@@ -126,11 +145,12 @@ export function parseLikeMain(argv) {
 }
 
 /**
- * src/bin/gi-probe/compat-0.2.7.json at v0.7.0 (sha256 81edbf0b…159c, byte
- * identical to 0.5.1's copy): the sources `compat --source` accepts
- * (compat.rs l.142-150 refuses any other id, exit 2; compat.rs itself has no
- * diff at all between 0.5.1 and 0.7.0), with what compat reports of each
- * (`source`, compat.rs l.152-165) and `against` (l.167-169).
+ * src/bin/gi-probe/compat-0.2.7.json at v0.9.1 (sha256 81edbf0b…159c, byte
+ * identical to 0.7.0's copy): the sources `compat --source` accepts
+ * (compat.rs l.154-162 refuses any other id, exit 2; between 0.7.0 and 0.9.1
+ * compat.rs changed only NEWER_PLACEHOLDERS and that finding's words, which
+ * moved these lines by 12), with what compat reports of each (`source`,
+ * compat.rs l.164-177) and `against` (l.179-181).
  */
 export const COMPAT_027 = Object.freeze({
   against: {
@@ -154,7 +174,7 @@ export const COMPAT_027 = Object.freeze({
   ],
 });
 
-/** src/plan.rs l.269-298 at v0.7.0 (the list is unchanged from 0.5.1; plan.rs gained only the anti-cheat gate and Wine platform around it): the names mod loaders hijack-load by (check's `loaders.hijack_names`). */
+/** src/plan.rs l.298-327 at v0.9.1 (the list is unchanged from 0.7.0; plan.rs grew above it: `${game_root}`, `${astra_accessories}` and the known loaders, the player's RED4ext shared as a Doorstop is): the names mod loaders hijack-load by (check's `loaders.hijack_names`). */
 export const HIJACK_NAMES = Object.freeze([
   "winhttp.dll", "version.dll", "dwmapi.dll", "dxgi.dll", "d3d11.dll", "dinput8.dll",
   "xinput1_1.dll", "xinput1_2.dll", "xinput1_3.dll", "xinput1_4.dll", "xinput9_1_0.dll", "xinputuap.dll",
@@ -163,7 +183,7 @@ export const HIJACK_NAMES = Object.freeze([
   "opengl32.dll",
 ]);
 
-/** check.rs l.94-103: check's steps (step 3 grew: the knowledge base). */
+/** check.rs l.94-103: check's steps (unchanged from 0.7.0, whose step 3 grew the knowledge base). */
 export const CHECK_STEPS = Object.freeze([
   "the launcher opens the zip and parses its manifest",
   "identity, capabilities, what a community release may place and launch, Astra Link's limits, the foundation claim and the engine descriptor",
@@ -175,7 +195,7 @@ export const CHECK_STEPS = Object.freeze([
   "every animation, model, picture and sound is one declared part, whole, with a licence the VRM gate allows",
 ]);
 
-/** compat.rs l.76-83: compat's steps (compat.rs has no diff at all from 0.5.1). */
+/** compat.rs l.77-84: compat's steps (the same text as 0.7.0's; one line of the module doc above moved them). */
 export const COMPAT_STEPS = Object.freeze([
   "launcher 0.3.1 opens the zip and parses its manifest",
   "Astra 0.2.7's check_manifest, and pick's tag and asset rule, for the source",
@@ -185,7 +205,7 @@ export const COMPAT_STEPS = Object.freeze([
   "the consent sheet's inputs are the previous release's",
 ]);
 
-/** descriptor.rs l.65-93: the spec's negative folders (`negative_folders[].folder`); unchanged from 0.5.1. */
+/** descriptor.rs l.65-93: the spec's negative folders (`negative_folders[].folder`); unchanged from 0.7.0 (descriptor.rs has no diff). */
 export const NEGATIVE_FOLDERS = Object.freeze(["empty", "exe-only", "system-dlls", "steam-api-beside-exe"]);
 
 /** main.rs l.295-317: the report's top-level keys in reading order; others follow sorted, `findings` last. */
