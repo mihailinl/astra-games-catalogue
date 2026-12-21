@@ -1,11 +1,11 @@
 {
-  "index": 1797873983,
+  "index": 1797877686,
   "kind": "games",
   "spent": {
     "astra.games.index/1": [],
     "astra.games.withdrawn/1": []
   },
-  "withdrawn": 1797873983,
+  "withdrawn": 1797877686,
   "withdrawn_signers": [
     {
       "key_id": "astra-games-2026a",
