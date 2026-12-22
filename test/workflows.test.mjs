@@ -259,10 +259,10 @@ test("no workflow takes repository_dispatch: the service holds no credential to 
   }
 });
 
-test("the signer and the re-signer share one concurrency group; nothing cancels a signing run", () => {
+test("the signer and the re-signer share one concurrency group; nothing cancels a signing run, waiting ones included", () => {
   for (const f of ["sign.yml", "resign.yml"]) {
     const t = read(f);
-    assert.match(t, /concurrency:\n\s+group: publish-games\n\s+cancel-in-progress: false/);
+    assert.match(t, /\nconcurrency:\n {2}group: publish-games\n {2}cancel-in-progress: false\n(?: {2}#.*\n)* {2}queue: max\n/, `${f}: a waiting run must not be displaced by a later one`);
   }
 });
 
