@@ -44,6 +44,11 @@ permissions: {}
 concurrency:
   group: publish-games
   cancel-in-progress: false
+  # Every waiting run keeps its place (up to 100). By default GitHub keeps ONE
+  # and cancels the one before it: a displaced Sign run loses the candidates it
+  # was to put on hold (the service re-queues only accepted ones), and a
+  # displaced Resign leaves a merged pin unsigned. Both files say it.
+  queue: max
 
 jobs:
   work:
