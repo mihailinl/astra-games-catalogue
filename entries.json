@@ -7627,5 +7627,214 @@
       "released_by": "first-party-pin",
       "status": "listed"
     }
+  },
+  {
+    "entry": {
+      "built_on": null,
+      "capabilities": [
+        "companion.presentation"
+      ],
+      "changes": {
+        "config_writes": true,
+        "game_files": [
+          {
+            "loader": "allowlisted",
+            "path": "winhttp.dll",
+            "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+          },
+          {
+            "loader": "none",
+            "path": "doorstop_config.ini",
+            "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+          }
+        ],
+        "launch": true,
+        "profile_files": true
+      },
+      "code_changed": true,
+      "content": [
+        {
+          "credit": "KnlCE",
+          "kind": "animations",
+          "licence": "MIT",
+          "licence_source": "declared",
+          "path": "packs/astra.peak-actions.astrapack",
+          "sha256": "dfb62a78b91ab62cb99e2867f25bb829feff33284cab10f14bd078ca83d755d7",
+          "title": "PEAK: hand over, pick up, climb over"
+        }
+      ],
+      "content_confirmed": {
+        "market.rights.animations": 1
+      },
+      "description": {
+        "en": "Climbs the rock after you along your own route and pulls herself over the edge at the top. Carries an item or your whole backpack, so its weight no longer drains your stamina. Hands things back as she took them: half-eaten food, a backpack with all that was in it. Fetches an item lying nearby and puts it in her bag. Items only in a solo run: in Games turn on \"AI may act\" and \"She may act in the game\".",
+        "ru": "Лезет по скале вслед за тобой, по твоему же маршруту, и выбирается через край наверх. Понесёт вещь или весь твой рюкзак, и его вес больше не отнимает у тебя выносливость. Отдаёт вещь такой, какой взяла: начатая еда остаётся начатой, рюкзак — со всем внутри. Сходит за предметом, который лежит рядом на земле, и положит его в свою сумку. Вещи — в соло; в «Играх» включи «ИИ может действовать» и «Она может действовать в игре»."
+      },
+      "descriptor": null,
+      "descriptor_sha256": null,
+      "engine_versions": null,
+      "flags": [
+        "F_CONTENT_LICENCE_DECLARED"
+      ],
+      "foundation": null,
+      "id": "mihailinl/astra-peak",
+      "kind": "integration",
+      "licence": "MIT",
+      "link": {
+        "context": true,
+        "digest": "5ea2e997b19e1304b1d6c1f63b8a9b25334540a642a82634e6bbffd62a928cf0",
+        "game_tools": 3,
+        "knowledge_digest": null,
+        "knowledge_licence": null,
+        "low_tools": 5,
+        "shares_other_players": false,
+        "skill_digest": "05a2b9de53b8d5da1cea9d72850394c59aa34385eb91591ecbde83ab3a5da019",
+        "speaks": true,
+        "talk": false
+      },
+      "min_astra": "0.2.8",
+      "notes": {},
+      "publisher": {
+        "account": "mihailinl",
+        "repo_id": 1409552680,
+        "repo_owner_id": 193032699
+      },
+      "review": "unchecked",
+      "schema": 1,
+      "schema_digests": {
+        "astra/context.json": "7d3b6713db24ace11caf13f8a992f396e4bb1830af6e3dc95c20f88b6dacee1f",
+        "astra/events/goal_reached.json": "70b43eea89352ff1324d0feb28648bcb60cba994bd9db82cf8357f101a51ca50",
+        "astra/events/player_died.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/player_fell.json": "b705c5b77228380561678c41e17473b3e8eda0a28682b12d3685fef4e24df4f3",
+        "astra/events/player_hurt.json": "047cedb389427dbc47f96cc70dbaff82b18841e0ef9b9e0bd556095363e8451b",
+        "astra/events/player_revived.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/session_ended.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/session_started.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/work_ended.json": "f51e34c7b0ea63dd921b335dccec5a8d624464f27e2cc6397d884b1d2dbd5497",
+        "astra/tools/bag_contents.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/bag_contents.result.json": "a99bdd5911a3b98874bdefa4ffcf14b9aef68a565fb3943b417555fa4ffe935d",
+        "astra/tools/get_status.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/get_status.result.json": "3e533cc82e702386076e8740a175c9a44e1ecb881ca9b2ba2f123b01094aceac",
+        "astra/tools/give.json": "159ca1d4f37bdb191670a06d3d5cfa0cbe2f17d5f03158c7a9637f6f42ebe649",
+        "astra/tools/give.result.json": "fdcdcb0eb2ec49fb2d140a97365b9bd5b9d6334e42ae8cff5241f342ca795564",
+        "astra/tools/move.json": "83b917bd56fc29820c669ab8e90c5f8cf194b3ef0fa7e1b42a3cf4911a406836",
+        "astra/tools/move.result.json": "179169bb93b7c1a2e3eb39b138854196ce7ee55d072a55d6dc84d902c592d33e",
+        "astra/tools/pick_up.json": "f0dc65d2e0be1a44d346399950ce88d9a0f519c54c1f1804b34cd37b5cffd4a1",
+        "astra/tools/pick_up.result.json": "b0d957ca7153ff18bb3e036c75d705f87c038361e60e657589a92a96153369cd",
+        "astra/tools/player_items.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/player_items.result.json": "5f0c1ecdfbf6224a713aad0d1f0f22be08f9fae17e14d760257c43077f12d453",
+        "astra/tools/stop_work.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/stop_work.result.json": "9cad6cbd90129b468ef5f86be713073b66ba00caec45961c32c25136461444c3",
+        "astra/tools/take.json": "0794b98e2608e490504cb54c6664cecd288860a040c2140d5b2d7387c22283cb",
+        "astra/tools/take.result.json": "435b969e9653e5dbedc13bce9fbab9a08a0823f5a4a4f0d276c8a8dd5793f121"
+      },
+      "sdk": null,
+      "shares_other_players": false,
+      "source": {
+        "asset": "astra-gi.zip",
+        "commit": "e53132f2685137b10b9dfd0bdfbc64a0338613cc",
+        "event": "release",
+        "host": "github.com",
+        "release_tag": "v0.4.5",
+        "repo": "mihailinl/astra-peak",
+        "repo_id": 1409552680,
+        "repo_owner_id": 193032699,
+        "sha256": "652dd537e531b88619c6e55ae64882da28e22e5c6a827cf4f1965ff28c18ab47",
+        "size": 1070011,
+        "workflow_path": "first-party.json"
+      },
+      "supersedes": [],
+      "target": {
+        "exe": "PEAK.exe",
+        "id": 3527290,
+        "store": "steam"
+      },
+      "version": "0.4.5"
+    },
+    "meta": {
+      "accepted_at": 1797926317,
+      "compat_floor": "0.2.8",
+      "files": {
+        "BepInEx/core/0Harmony.dll": "1a21cc03424fc82c3dd1346905d16494536b9595ae4162228d99fb7c285c1031",
+        "BepInEx/core/0Harmony.xml": "d1f02fc3ada3a13da307de421225bfe56ebe24064370980979391c4be021672f",
+        "BepInEx/core/0Harmony20.dll": "c755a5ab2712915a32f9a850d580a8c1b70ff1653bc76600f2767aa8ffccc663",
+        "BepInEx/core/BepInEx.Harmony.dll": "00c8f2ac48593e4d45ce4eb26ce4e68b18113c5c489b38b8bf0850f65830d601",
+        "BepInEx/core/BepInEx.Harmony.xml": "a04fedf08f7c81f5d01aba6f2840a7ffce50b79bbd24587d8dbe69ab73971d29",
+        "BepInEx/core/BepInEx.Preloader.dll": "55d3895351a9d16b63b6f35f1c01b44ac650979e853d0bd3a442b92a082af64f",
+        "BepInEx/core/BepInEx.Preloader.xml": "33275b2783b7b99495a02c098ee86d6a9a2783e884a5c9369021f20c94cf99e7",
+        "BepInEx/core/BepInEx.dll": "8255b28902886085c578b9e427d3073c97002db85176d2090cdeda90ef14ce70",
+        "BepInEx/core/BepInEx.xml": "7ba2266061b9f8a9f146218a312bfdd0d7f2b53a99a7e66c957215c6b66ca0d7",
+        "BepInEx/core/HarmonyXInterop.dll": "7ce1342d3afa0334b59a3e38c0aed15e162b9abe9d46f95f34be44af47f3b493",
+        "BepInEx/core/Mono.Cecil.Mdb.dll": "5896d1898f616701fff18f3b2c71e6b844d2390ef9f41e1c5fccce8cb27c698e",
+        "BepInEx/core/Mono.Cecil.Pdb.dll": "174db44a067f58561510af746f3caeb032037762c57a31c8d9ee32db25174984",
+        "BepInEx/core/Mono.Cecil.Rocks.dll": "54ac539fb5ddc8b44c0e9acd0fcb7324f89d1a072edf8ebc1b06dd691e3d3927",
+        "BepInEx/core/Mono.Cecil.dll": "7ae470288fff4a402899c254d0a76cefef55877f5c54f96e83c797cc5bb6e2f6",
+        "BepInEx/core/MonoMod.RuntimeDetour.dll": "40e49bb314391cd7bddc2644f8553eeba92c194b940836b103df16955c464e0c",
+        "BepInEx/core/MonoMod.RuntimeDetour.xml": "54887808960d156550b37d602d08847607aa9e908d039f2765fb0b5e79394aa4",
+        "BepInEx/core/MonoMod.Utils.dll": "9d1495f147ac93c4f81f84538c1a326e8f8a6aefc78d6289d798f3ce1162c5e9",
+        "BepInEx/core/MonoMod.Utils.xml": "0577b362023a3432d6e8d7934c5eddc3e08fdbb19e191af083e341562c5ede38",
+        "BepInEx/plugins/Astra/Astra.Bridge.Core.dll": "dcfe08054074f36777c9628070c607cbd4f144701c79c70b6cead7fbfff46b98",
+        "BepInEx/plugins/Astra/Astra.Hdrp.dll": "eb7944b54e478e6ab38cdc0b21b4bf0b1d268b3de3abffdf91c4a21f6b5d3681",
+        "BepInEx/plugins/Astra/Astra.Unity.dll": "cb508baafd4e7efc7ce27b1f9c77ff1de8033ade4fd78ab8159c748af83077eb",
+        "BepInEx/plugins/Astra/Astra.Urp14.dll": "63a1fa838b897ac32ea7cd85f5c638c7b6e77307021a1e50f458fa77f29d105a",
+        "BepInEx/plugins/Astra/Astra.Urp17.dll": "6a8c09376af931be8bb753c97541cd96aa0e13a95deaa8d3296b228b9e18b1dc",
+        "BepInEx/plugins/Astra/astra-item.json": "ae528cb2456538a6553c6abb96b95f4848d11e5d3dddc0d22ad1873998a95733",
+        "BepInEx/plugins/AstraPeak/AstraPeak.dll": "2bfb33893f167c8b125482ef7f2bf18ae8dd7b06ecd3ab7129c01a4dcb94ba34",
+        "BepInEx/plugins/AstraPeak/astra-item.json": "df81bb537f50b2760281fad3fc45a9a6c61aa0b3afb3b48be6af32921596d57a",
+        "astra-gi.toml": "ef121ea056b910802e7ff2cbabeaa991df8b14b3c1f18b401c68d9b079767f31",
+        "astra/SKILL.md": "05a2b9de53b8d5da1cea9d72850394c59aa34385eb91591ecbde83ab3a5da019",
+        "astra/context.json": "7d3b6713db24ace11caf13f8a992f396e4bb1830af6e3dc95c20f88b6dacee1f",
+        "astra/events/goal_reached.json": "70b43eea89352ff1324d0feb28648bcb60cba994bd9db82cf8357f101a51ca50",
+        "astra/events/player_died.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/player_fell.json": "b705c5b77228380561678c41e17473b3e8eda0a28682b12d3685fef4e24df4f3",
+        "astra/events/player_hurt.json": "047cedb389427dbc47f96cc70dbaff82b18841e0ef9b9e0bd556095363e8451b",
+        "astra/events/player_revived.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/session_ended.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/session_started.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/work_ended.json": "f51e34c7b0ea63dd921b335dccec5a8d624464f27e2cc6397d884b1d2dbd5497",
+        "astra/tools/bag_contents.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/bag_contents.result.json": "a99bdd5911a3b98874bdefa4ffcf14b9aef68a565fb3943b417555fa4ffe935d",
+        "astra/tools/get_status.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/get_status.result.json": "3e533cc82e702386076e8740a175c9a44e1ecb881ca9b2ba2f123b01094aceac",
+        "astra/tools/give.json": "159ca1d4f37bdb191670a06d3d5cfa0cbe2f17d5f03158c7a9637f6f42ebe649",
+        "astra/tools/give.result.json": "fdcdcb0eb2ec49fb2d140a97365b9bd5b9d6334e42ae8cff5241f342ca795564",
+        "astra/tools/move.json": "83b917bd56fc29820c669ab8e90c5f8cf194b3ef0fa7e1b42a3cf4911a406836",
+        "astra/tools/move.result.json": "179169bb93b7c1a2e3eb39b138854196ce7ee55d072a55d6dc84d902c592d33e",
+        "astra/tools/pick_up.json": "f0dc65d2e0be1a44d346399950ce88d9a0f519c54c1f1804b34cd37b5cffd4a1",
+        "astra/tools/pick_up.result.json": "b0d957ca7153ff18bb3e036c75d705f87c038361e60e657589a92a96153369cd",
+        "astra/tools/player_items.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/player_items.result.json": "5f0c1ecdfbf6224a713aad0d1f0f22be08f9fae17e14d760257c43077f12d453",
+        "astra/tools/stop_work.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/tools/stop_work.result.json": "9cad6cbd90129b468ef5f86be713073b66ba00caec45961c32c25136461444c3",
+        "astra/tools/take.json": "0794b98e2608e490504cb54c6664cecd288860a040c2140d5b2d7387c22283cb",
+        "astra/tools/take.result.json": "435b969e9653e5dbedc13bce9fbab9a08a0823f5a4a4f0d276c8a8dd5793f121",
+        "chain/Astra.Chain.Hooks.dll": "93629eb92cf476df804ac80c3ff5aa30644d12244ca8c8cc75ac22c8e8dd8a99",
+        "chain/Astra.Chain.dll": "4f1905043291a60ff2f4217ed14ab498ec676087cd5c5af8fd6eeff78788cc46",
+        "doorstop_config.ini": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b",
+        "licenses/BepInEx-LICENSE.txt": "b27e744148b2b3be23b6e1907182c63d7e7f6edc4f900cef4f3c2aa2f16f36ec",
+        "licenses/astra-foundation-LICENSE.txt": "293d901cd0600e7de392961e180cd675303dd27b375655739b3eafb8f2ec5cb3",
+        "licenses/astra-peak-LICENSE.txt": "3dee37bd4bea19eadc16803fcebeb4eb3bc46e0de72fc0c86ce264df71dd328e",
+        "packs/astra.peak-actions.astrapack": "dfb62a78b91ab62cb99e2867f25bb829feff33284cab10f14bd078ca83d755d7",
+        "winhttp.dll": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+      },
+      "first_party": true,
+      "github_prerelease": true,
+      "manifest_id": "astra.peak",
+      "online": [],
+      "probe": {
+        "name": "gi-probe",
+        "notices": [
+          "check:link-schemas-unvalidated"
+        ],
+        "ran": [
+          "check",
+          "compat"
+        ],
+        "source_tree_sha256": "5914647f2ed6144abc3b9cd153760105332d4ffcdca731ae7d718a21712717e5",
+        "version": "0.9.1"
+      },
+      "released_at": 1797770611,
+      "status": "listed"
+    }
   }
 ]
