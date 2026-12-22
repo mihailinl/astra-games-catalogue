@@ -3,7 +3,7 @@
   "signatures": [
     {
       "key_id": "astra-games-2026a",
-      "sig": "SU5KPqGmVOVfRJl5wqB/9dBNdhUpbYdXznT9PavmRKyWxqisU8uf/n91CNVETBHflAw9TIAxoRZsGh1nbSkXAA=="
+      "sig": "5zJUisWFPQtd+Ku/T3WtppNPeVk+5tRh9w4WTG8zUuTFdidQRkrKgrO30d4BvcjJwtzZkGx+9EcjHXQuVLtFBQ=="
     }
   ],
   "signed": {
@@ -2796,6 +2796,74 @@
             {
               "loader": "none",
               "path": "doorstop_config.ini",
+              "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": true,
+        "content": [],
+        "description": {},
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [],
+        "foundation": null,
+        "id": "mihailinl/astra-unity",
+        "kind": "foundation",
+        "licence": "MIT",
+        "link": null,
+        "min_astra": "0.2.8",
+        "notes": {
+          "en": "# Astra Unity foundation 0.11.5\n\nBuilt from astra-bepinex main 0ef3672c4. Pins: BepInEx 6.0.0-be.788+5b766a3 (IL2CPP) and 5.4.23.5 (Mono).\n\n## New\n- **A game can supply its own ambient light** (#41). `GameIntegration.UseAmbient(Func<AmbientLight?>)` takes the game's ambient as a Trilight: `Sky`, `Equator`, `Ground`, in linear colour.\n  - Use it in games that darken their night with their own sky colours while the scene's ambient stays as bright as day. PEAK is one. Without it she glowed at night there.\n  - If the callback returns `null`, she uses the scene's current ambient.\n  - The SDK change is additive: a game that never calls `UseAmbient` behaves exactly as in 0.11.4.\n  - If the callback throws or returns a non-finite colour, the integration switches off, as with any other callback. A negative channel is read as 0.\n\n## Checked\n- The game member check found 0 missing references in all four test games:\n  - Astra.Urp17 against PEAK and Content Warning;\n  - Astra.Urp14 against the Extermination Ship demo;\n  - Astra.Hdrp against Lethal Company.\n- The mono `astra-gi.zip` holds 31 files in 6 folders, the same paths as 0.11.4.\n- Not live-tested in a game for this build.\n\n## Templates\n`Astra.Unity.Templates.0.11.5.nupkg` still points its new projects at foundation 0.11.4. They move to 0.11.5 with `tools/pin-template.sh 0.11.5` after the release is published."
+        },
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {},
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "0ef3672c461ea2c291b3d4e3d6f8c556549a2404",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "v0.11.5",
+          "repo": "mihailinl/astra-bepinex",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699,
+          "sha256": "1f25fbdcac29d51610b0ff2de789d7a6485ecd25d646cc397e8b76b3021d8f39",
+          "size": 902448,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "engine": "unity-mono",
+          "exe": "*"
+        },
+        "version": "0.11.5"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
               "sha256": "dcda3de39e2dadb4a2d3ab71de02c16e501690eac7f2c81c7c7a1b4c2a934230"
             }
           ],
@@ -3187,11 +3255,79 @@
           "exe": "*"
         },
         "version": "0.11.4"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
+              "sha256": "dcda3de39e2dadb4a2d3ab71de02c16e501690eac7f2c81c7c7a1b4c2a934230"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": true,
+        "content": [],
+        "description": {},
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [],
+        "foundation": null,
+        "id": "mihailinl/astra-unity-il2cpp",
+        "kind": "foundation",
+        "licence": "MIT",
+        "link": null,
+        "min_astra": "0.2.8",
+        "notes": {
+          "en": "IL2CPP build of astra-gi 0.11.5 (same bytes as astra-gi-il2cpp.zip in v0.11.5)."
+        },
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {},
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "0ef3672c461ea2c291b3d4e3d6f8c556549a2404",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "il2cpp-v0.11.5",
+          "repo": "mihailinl/astra-bepinex",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699,
+          "sha256": "26ef093c2a0f6dde77699242f2b9545dc20535d075792cb54659b2127040bad4",
+          "size": 34669950,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "engine": "unity-il2cpp",
+          "exe": "*"
+        },
+        "version": "0.11.5"
       }
     ],
-    "expires_at": 1798501606,
+    "expires_at": 1798502952,
     "games": [],
-    "issued_at": 1797896806,
+    "issued_at": 1797898152,
     "key_id": "games-current",
     "loaders": [
       {
@@ -3217,6 +3353,6 @@
       }
     },
     "schema": "astra.games.index/1",
-    "serial": 1797896806
+    "serial": 1797898152
   }
 }
