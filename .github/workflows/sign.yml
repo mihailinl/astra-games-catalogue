@@ -10,7 +10,7 @@
 #           (GET bot/games/work) into acts.json/health.json, and counts the
 #           Ingest run's candidates. Environment `games-service` (no
 #           secrets), OIDC only. When there is nothing to sign, the run ends
-#           here: resign.yml keeps the daily re-sign.
+#           here: resign.yml keeps the scheduled re-sign.
 #   sign    accepts the candidates, applies the acts (each confirmation ref
 #           once), and re-signs BOTH astra.games.index/1 and
 #           astra.games.withdrawn/1, self-verifies them, and pushes the state

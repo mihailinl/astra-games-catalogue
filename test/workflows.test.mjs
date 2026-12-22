@@ -223,7 +223,16 @@ test("sign.yml pulls its work: no event payload, a skip when there is nothing to
   assert.match(sign, /pattern: games-candidate-\*/);
   assert.match(sign, /--acts "\$RUNNER_TEMP\/work\/acts\.json" --health "\$RUNNER_TEMP\/work\/health\.json"/);
   assert.match(js.report.join("\n"), /node bin\/service\.mjs sign-report --report/);
-  assert.match(read("resign.yml"), /\n {2}schedule:\n/, "resign.yml keeps the daily re-sign");
+  assert.match(read("resign.yml"), /\n {2}schedule:\n/, "resign.yml keeps the scheduled re-sign");
+});
+
+test("resign.yml is due often enough that a run GitHub starts 18 hours late still beats the clients' 26 hours", () => {
+  const crons = [...read("resign.yml").matchAll(/^ {4}- cron: "([^"]+)"$/gm)].map((m) => m[1]);
+  assert.equal(crons.length, 1);
+  const every = /^([1-9]|[1-5]\d) \*\/(\d+) \* \* \*$/.exec(crons[0]);
+  assert.ok(every, `${crons[0]} is not "<minute> */<hours> * * *", off the full hour, which GitHub delays most`);
+  const LATE_H = 18; // measured: the 03:17 run of 2026-12-01 ended at 20:58
+  assert.ok(Number(every[2]) + LATE_H < 26 - 2, `every ${every[2]} h leaves under two hours when a run is ${LATE_H} h late`);
 });
 
 test("a merged policy file is signed at once: resign.yml runs on main when one changes, and on no other push", () => {

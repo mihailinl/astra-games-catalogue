@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Minice — https://minice.ai
 //
-// The scheduled re-sign (resign.yml, daily). A copy expires 7 days after it
-// was issued and clients stop new installs and updates on an expired copy,
-// so both documents are re-signed every day whether or not anything changed
-// — and held takedowns whose window has freed are admitted on the way.
+// The scheduled re-sign (resign.yml, every three hours). Clients stop new
+// installs and updates once the withdrawn list is more than 26 hours past its
+// issue, so both documents are re-signed whether or not anything changed — and
+// held takedowns whose window has freed are admitted on the way.
 //
 //   node bin/resign.mjs --data <data-branch checkout> --trust <trust.json> [--publishers <dir>]
 //
