@@ -228,7 +228,7 @@ abandoned code moves only by a moderator act that cites its evidence.
    to the `data` branch under `dist/`; `report` posts the outcome
    (`POST bot/games/sign-results`) and wakes the service
    (`POST games/signed-wake`, no credential). A run with nothing to sign
-   stops after `work`; `resign.yml` re-signs every three hours regardless, and at once when
+   stops after `work`, unless the withdrawn list is over 12 hours old; `resign.yml` re-signs every three hours regardless, and at once when
    a merge changes `first-party.json`, `loaders.json` or `excluded.json`.
 6. **Promote** (`promote.yml`) makes first-party GitHub releases match what
    was signed: a listed release becomes stable on GitHub, except one that

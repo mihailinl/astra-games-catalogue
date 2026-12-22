@@ -18,7 +18,7 @@
 //       candidate in <dir> (lib/candidates.mjs: either layout download-artifact
 //       writes), matched by its request.lease_id; fails the job
 //       (after posting the rest) on a refused post or MALFORMED > 0
-//   node bin/service.mjs sign-work --out <dir>
+//   node bin/service.mjs sign-work --out <dir> [--floors <data checkout>/floors.json]
 //       GET bot/games/work into <dir>/acts.json and <dir>/health.json, and
 //       counts the triggering Ingest run's candidates ($INGEST_RUN_ID); writes
 //       `acts`, `health`, `candidates` and `todo` (true when there is anything
@@ -172,7 +172,17 @@ export function signableFile(leases, nowMs) {
   return { read_at: new Date(nowMs).toISOString(), leases };
 }
 
-export async function signWork({ out, env = process.env, client = serviceClient({ env }), github = githubApi(), log = console, now = () => Date.now() }) {
+/** Sign with no work at all once the withdrawn list is this old: clients stop installing at 26 h, and resign.yml's schedule is GitHub's to delay or drop. */
+export const RESIGN_IDLE_AFTER_MS = 12 * 60 * 60 * 1000;
+
+/** How old the newest signed withdrawn list is, from the state's floors.json (`withdrawn` is its issued_at in seconds); null when that cannot be read. */
+export function withdrawnAgeMs(floorsFile, nowMs) {
+  let issued;
+  try { issued = JSON.parse(fs.readFileSync(floorsFile, "utf8")).withdrawn; } catch { return null; }
+  return Number.isSafeInteger(issued) && issued > 0 ? nowMs - issued * 1000 : null;
+}
+
+export async function signWork({ out, floors = null, env = process.env, client = serviceClient({ env }), github = githubApi(), log = console, now = () => Date.now() }) {
   // Stamped BEFORE the service is asked: the list's age is never understated by the door's latency.
   const readAt = now();
   let work;
@@ -203,7 +213,11 @@ export async function signWork({ out, env = process.env, client = serviceClient(
   writeJson(path.join(out, "acts.json"), acts);
   writeJson(path.join(out, "health.json"), health);
   writeJson(path.join(out, "signable.json"), signableFile(signable, readAt));
-  const todo = acts.length > 0 || health !== null || candidates > 0;
+  const age = floors === null ? null : withdrawnAgeMs(floors, readAt);
+  if (floors !== null && age === null) log.log("::warning::floors.json names no withdrawn list; its age decides nothing this run");
+  const stale = age !== null && age > RESIGN_IDLE_AFTER_MS;
+  if (stale) log.log(`the withdrawn list is ${(age / 3_600_000).toFixed(1)} h old; both documents are signed again`);
+  const todo = acts.length > 0 || health !== null || candidates > 0 || stale;
   output(env, { acts: acts.length, health: health === null ? "0" : "1", candidates, todo: String(todo) });
   log.log(`work: ${acts.length} act(s), ${health === null ? "no" : "new"} health, ${candidates} candidate(s); ${todo ? "signing" : "nothing to sign (resign.yml keeps the scheduled re-sign)"}`);
   return { acts: acts.length, health: health !== null, candidates, todo };
@@ -257,8 +271,8 @@ async function main(argv) {
     return r.failed.length ? 1 : 0;
   }
   if (cmd === "sign-work") {
-    if (!opt("--out")) throw new Error("usage: bin/service.mjs sign-work --out <dir>");
-    await signWork({ out: opt("--out") });
+    if (!opt("--out")) throw new Error("usage: bin/service.mjs sign-work --out <dir> [--floors <file>]");
+    await signWork({ out: opt("--out"), floors: opt("--floors") });
     return 0;
   }
   if (cmd === "sign-report") {

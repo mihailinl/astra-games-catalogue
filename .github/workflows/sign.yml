@@ -90,9 +90,18 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Pull acts and health; count the candidates
+      - name: Check out the state's floors (data), for the age of the withdrawn list
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: data
+          path: catalogue-data
+          sparse-checkout: /floors.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Pull acts and health; count the candidates; is the withdrawn list old
         id: work
-        run: node bin/service.mjs sign-work --out "$RUNNER_TEMP/work"
+        run: node bin/service.mjs sign-work --out "$RUNNER_TEMP/work" --floors catalogue-data/floors.json
 
       - name: Keep the work for the signer
         if: steps.work.outputs.todo == 'true'
