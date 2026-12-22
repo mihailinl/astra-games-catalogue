@@ -186,7 +186,7 @@ export async function signWork({ out, env = process.env, client = serviceClient(
     writeJson(path.join(out, "health.json"), null);
     writeJson(path.join(out, "signable.json"), signableFile(null, readAt));
     output(env, { acts: 0, health: "0", candidates: 0, todo: "false" });
-    log.log("work: unavailable; nothing to sign (resign.yml keeps the daily re-sign)");
+    log.log("work: unavailable; nothing to sign (resign.yml keeps the scheduled re-sign)");
     return { acts: 0, health: false, candidates: 0, todo: false };
   }
   const { acts, health, signable, signableProblem } = work;
@@ -205,7 +205,7 @@ export async function signWork({ out, env = process.env, client = serviceClient(
   writeJson(path.join(out, "signable.json"), signableFile(signable, readAt));
   const todo = acts.length > 0 || health !== null || candidates > 0;
   output(env, { acts: acts.length, health: health === null ? "0" : "1", candidates, todo: String(todo) });
-  log.log(`work: ${acts.length} act(s), ${health === null ? "no" : "new"} health, ${candidates} candidate(s); ${todo ? "signing" : "nothing to sign (resign.yml keeps the daily re-sign)"}`);
+  log.log(`work: ${acts.length} act(s), ${health === null ? "no" : "new"} health, ${candidates} candidate(s); ${todo ? "signing" : "nothing to sign (resign.yml keeps the scheduled re-sign)"}`);
   return { acts: acts.length, health: health !== null, candidates, todo };
 }
 

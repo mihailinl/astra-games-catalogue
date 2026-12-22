@@ -1,10 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Minice — https://minice.ai
 #
-# The daily re-sign (A§5.3: "re-signed daily and on every change"). A copy
-# expires 7 days after issue and clients stop new installs and updates on an
-# expired copy, so both documents are re-signed every day, well before
-# expiry, whether or not anything changed; takedowns the 24-hour bound held
+# The scheduled re-sign (A§5.3: "re-signed daily and on every change"). Clients
+# refuse a new install or an update of a games item once the withdrawn list is
+# more than 26 hours past its `issued_at` (AstraPlugins spec/content/
+# trust-kind-keys-v1.md §7.1), and a copy expires 7 days after issue. So both
+# documents are re-signed every three hours, whether or not anything changed.
+# It was once a day until 2026-12-22, and GitHub starts a scheduled run when it
+# likes: on 2026-12-01 the 03:17 run ended at 20:58, and four times that month
+# the list passed 26 hours and nobody could install. Takedowns the 24-hour bound held
 # are admitted on the way. It also runs when a merge to main changes a policy
 # file the signed documents are built from: a first-party release waits, held,
 # for its pin in first-party.json; the service never leases a held release
@@ -16,7 +20,7 @@ name: Resign
 
 on:
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "41 */3 * * *"
   push:
     branches: [main]
     paths: [first-party.json, loaders.json, excluded.json]
@@ -37,7 +41,7 @@ jobs:
   resign:
     name: Re-sign both documents
     # Nothing is signed before the games service is live and the kind keys
-    # exist; the daily schedule SKIPS until GAMES_LIVE is "true" (see
+    # exist; the schedule SKIPS until GAMES_LIVE is "true" (see
     # ingest.yml), and so does a merge. A manual dispatch always runs.
     if: github.event_name == 'workflow_dispatch' || vars.GAMES_LIVE == 'true'
     runs-on: ubuntu-24.04
