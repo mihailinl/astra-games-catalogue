@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 
-import { ingestReport, ingestWork, MAX_RUN_LEASES, signReport, signWork } from "../bin/service.mjs";
+import { ingestReport, ingestWork, MAX_RUN_LEASES, RESIGN_IDLE_AFTER_MS, signReport, signWork } from "../bin/service.mjs";
 import { readCandidates, readWorkFiles } from "../bin/sign.mjs";
 import {
   clipBytes, DEFAULT_AUDIENCE, DEFAULT_BASE, ingestResultBody, MAX_ACCEPTED, MAX_PARTS, MAX_PROBLEM_BYTES, MAX_PROBLEMS, MAX_RESULT_ACTS, MAX_WORK_ACTS,
@@ -488,6 +488,34 @@ test("sign-work: pulls acts and health into files, counts the Ingest run's candi
   assert.equal(cands.out.todo, "true");
   assert.equal((await run({ acts: [], health: null }, null)).out.todo, "true", "an unanswered listing never skips a run that may have candidates");
   assert.equal((await run({ acts: [], health: null }, ["x"], { INGEST_RUN_ID: "" })).out.todo, "false", "a dispatched run has no Ingest run");
+});
+
+test("sign-work: a withdrawn list over 12 hours old is work by itself, and an unreadable age is none", async () => {
+  const nowS = 1_798_000_000;
+  const run = async (floors, work = { acts: [], health: null }) => {
+    const dir = tmpdir();
+    const file = path.join(dir, "floors.json");
+    if (floors !== null) fs.writeFileSync(file, floors);
+    const said = [];
+    const log = { log: (m) => said.push(m), warn() {}, error() {} };
+    const r = await signWork({ out: path.join(dir, "w"), floors: file, env: ENV(dir), client: fakeService({ work }), github: null, log, now: () => nowS * 1000 });
+    return { todo: r.todo, out: outputs(dir).todo, said: said.join("\n") };
+  };
+  const issued = (agoS) => JSON.stringify({ withdrawn: nowS - agoS });
+  const limit = RESIGN_IDLE_AFTER_MS / 1000;
+  assert.ok(limit * 2 < 26 * 3600, "two missed starts still fit in the clients' 26 hours");
+  assert.equal((await run(issued(limit))).todo, false, "at the limit");
+  const old = await run(issued(limit + 1));
+  assert.equal(old.todo, true);
+  assert.equal(old.out, "true", "the signing job reads the output");
+  assert.match(old.said, /the withdrawn list is 12\.0 h old; both documents are signed again/);
+  for (const bad of [null, "", "{}", '{"withdrawn":0}', '{"withdrawn":"1"}']) {
+    const r = await run(bad);
+    assert.equal(r.todo, false, String(bad));
+    assert.match(r.said, /::warning::floors\.json names no withdrawn list/, String(bad));
+  }
+  assert.equal((await run(issued(limit * 3), new ServiceRefused("bot/games/work", 503, "unavailable"))).todo, false,
+    "with the service away the candidates of the Ingest run are not known, so nothing is signed over them");
 });
 
 test("sign-work: `unavailable` (any status) is a retry, not a failure; signs nothing, as if there were nothing to sign", async () => {

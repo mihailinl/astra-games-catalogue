@@ -214,7 +214,8 @@ test("sign.yml pulls its work: no event payload, a skip when there is nothing to
   const js = jobs(t);
   assert.doesNotMatch(t, /github\.event\.(inputs|client_payload)|--from-event|GITHUB_EVENT_PATH/, "nothing reads an event payload");
   const work = js.work.join("\n");
-  assert.match(work, /node bin\/service\.mjs sign-work --out "\$RUNNER_TEMP\/work"/);
+  assert.match(work, /node bin\/service\.mjs sign-work --out "\$RUNNER_TEMP\/work" --floors catalogue-data\/floors\.json$/m);
+  assert.match(work, /ref: data\n {10}path: catalogue-data\n {10}sparse-checkout: \/floors\.json\n/, "the work job reads the state's floors, and nothing else of `data`");
   for (const cond of ["head_branch == 'main'", "path == '.github/workflows/ingest.yml'", "head_repository.full_name == github.repository"]) {
     assert.ok(work.includes(`github.event.workflow_run.${cond}`), `the work job checks workflow_run.${cond}`);
   }
