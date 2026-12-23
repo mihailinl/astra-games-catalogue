@@ -3,7 +3,7 @@
   "signatures": [
     {
       "key_id": "astra-games-2026a",
-      "sig": "f1+7RTgQwdzq4owcEe9/MuVXBM5cjeLTYzA19f9wnd3/O5LMivBjXZ5yGuMAwTdXmju3m9fQ4QsdbJTBLWEZDQ=="
+      "sig": "yDoI1xeazomBzaE7VxnpzLgFrhul7ftfQzdBwaNKDBdnMmL0TqZAo0kU7X3S76izINYG1wGI3eomrFVIaDbNBw=="
     }
   ],
   "signed": {
@@ -3445,11 +3445,80 @@
           "exe": "*"
         },
         "version": "0.11.5"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "other",
+              "path": "dwmapi.dll",
+              "sha256": "15b3c195e244300a7e2e62eca981dd8a0da6c0e82bda36f2e6ef8ad415ec3687"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": false,
+        "content": [],
+        "description": {
+          "en": "Astra joins you in an Unreal Engine game: she walks and runs beside you, catches up in a puff when she falls far behind, takes a size that suits your character, and casts her own shadow. She keeps you company: she does not act in the game and does not know your items or quests. Support is experimental, so in some games she may not appear. Run the game in DirectX mode: Vulkan is not supported. Start the game from Astra: started any other way, it runs as it always did.",
+          "ru": "Astra появляется рядом с тобой в игре на Unreal Engine: ходит и бегает за тобой, а если сильно отстала, догоняет одним прыжком в облачке. Подбирает рост под твоего персонажа и отбрасывает тень. Она составляет компанию: сама в игре не действует и не знает про твои вещи и задания. Поддержка экспериментальная, в некоторых играх Astra может не появиться. Запускай игру в режиме DirectX: Vulkan не поддерживается. Запускай её из Astra: при обычном запуске игра идёт как раньше."
+        },
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [
+          "F_LOADER_OTHER"
+        ],
+        "foundation": null,
+        "id": "mihailinl/astra-unreal",
+        "kind": "foundation",
+        "licence": "MIT AND BSD-3-Clause AND CC0-1.0",
+        "link": null,
+        "min_astra": "0.2.8",
+        "notes": {
+          "en": "- Astra is now drawn in Unreal games that run on DirectX 11 (tried in Astroneer). Before, she was not in the picture.\n- Satisfactory no longer hangs when a world loads with Astra.\n- She steps when she turns instead of spinning on the spot, stands on slopes, and gets back beside you sooner.\n- Beside a very big or very small character she takes a matching size.\n- A softer, steadier shadow and more even light on her. In Astroneer and Satisfactory, bright things behind her no longer glow through her. In the dark she can still look too bright.\n- Security: when the game starts, the mod checks more strictly which files it loads.",
+          "ru": "- Astra теперь видна в играх на Unreal Engine с DirectX 11 (проверено в Astroneer). Раньше игра шла, а её не было видно.\n- Satisfactory больше не зависает, когда мир загружается вместе с Astra.\n- Поворачиваясь, она переступает, а не крутится на месте, стоит на склонах и быстрее возвращается к тебе.\n- Рядом с очень большим или очень маленьким персонажем она подбирает подходящий рост.\n- Тень мягче и спокойнее, свет на ней ровнее. В Astroneer и Satisfactory яркие предметы за ней больше не просвечивают сквозь неё. В темноте она пока может выглядеть слишком светлой.\n- Безопасность: при запуске игры мод строже проверяет, какие файлы загружает."
+        },
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1412685270,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {},
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "b3e5307cd1b7f29082b80cf699d687e18c29c5d1",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "v0.3.3",
+          "repo": "mihailinl/astra-reshade",
+          "repo_id": 1412685270,
+          "repo_owner_id": 193032699,
+          "sha256": "62ab335b206295a06cc53b8b2e8ed5069fccc988b3e7c362b1a1a0b4ece0fba2",
+          "size": 15099869,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "engine": "unreal",
+          "exe": "*"
+        },
+        "version": "0.3.3"
       }
     ],
-    "expires_at": 1798613978,
+    "expires_at": 1798615259,
     "games": [],
-    "issued_at": 1798009178,
+    "issued_at": 1798010459,
     "key_id": "games-current",
     "loaders": [
       {
@@ -3475,6 +3544,6 @@
       }
     },
     "schema": "astra.games.index/1",
-    "serial": 1798009178
+    "serial": 1798010459
   }
 }
