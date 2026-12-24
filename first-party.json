@@ -64,6 +64,7 @@
     { "repository_id": 1409552539, "tag": "v0.3.0", "asset": "astra-gi.zip", "sha256": "9f4bb9a3c9883c969466fafb014297c94544c095ad8573979e04b20861cfd27f", "content_confirmed": {"market.rights.animations": 1}},
     { "repository_id": 1409552749, "tag": "v0.3.3", "asset": "astra-gi.zip", "sha256": "9b4ec4dcf1850c1c1ab76a211d1046f5b244b11d0509d0b38029e7f157873801" },
     { "repository_id": 1409552539, "tag": "v0.3.1", "asset": "astra-gi.zip", "sha256": "11222d2c3495875f3d147af7fa85c1ae6a2de1e4b7e76aed64683f06c8e8fd4a", "content_confirmed": {"market.rights.animations": 1}},
-    { "repository_id": 1412685270, "tag": "v0.3.3", "asset": "astra-gi.zip", "sha256": "62ab335b206295a06cc53b8b2e8ed5069fccc988b3e7c362b1a1a0b4ece0fba2" }
+    { "repository_id": 1412685270, "tag": "v0.3.3", "asset": "astra-gi.zip", "sha256": "62ab335b206295a06cc53b8b2e8ed5069fccc988b3e7c362b1a1a0b4ece0fba2" },
+    { "repository_id": 1412685270, "tag": "v0.3.4", "asset": "astra-gi.zip", "sha256": "FILL-IN-ON-26-DECEMBER" }
   ]
 }
