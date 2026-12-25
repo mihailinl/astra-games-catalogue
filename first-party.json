@@ -48,6 +48,8 @@
     { "repository_id": 1408152993, "tag": "il2cpp-v0.11.4", "asset": "astra-gi.zip", "sha256": "09300db9cc1ef0ff10829740d7bc6feaf09d2d63bef3d4614f84139544683a52" },
     { "repository_id": 1408152993, "tag": "v0.11.5", "asset": "astra-gi.zip", "sha256": "1f25fbdcac29d51610b0ff2de789d7a6485ecd25d646cc397e8b76b3021d8f39" },
     { "repository_id": 1408152993, "tag": "il2cpp-v0.11.5", "asset": "astra-gi.zip", "sha256": "26ef093c2a0f6dde77699242f2b9545dc20535d075792cb54659b2127040bad4" },
+    { "repository_id": 1408152993, "tag": "v0.11.6", "asset": "astra-gi.zip", "sha256": "700ed0db45e99420b208c33e046979e1f79b8d49fd926fd184c13f7e47b33fbe" },
+    { "repository_id": 1408152993, "tag": "il2cpp-v0.11.6", "asset": "astra-gi.zip", "sha256": "9e9324ca9d15643571636989e22dcadb815e0c242924c20448bbdfb88901ce4e" },
     { "repository_id": 1409552680, "tag": "v0.3.3", "asset": "astra-gi.zip", "sha256": "496cfda8e2bfd4c493f8735e38c804be0c4ddbc8a67c4c6bb974961587975604" },
     { "repository_id": 1409552609, "tag": "v0.2.2", "asset": "astra-gi.zip", "sha256": "f75e6ed6bdc8ac068cbe7e19ba381ab1852840781c6cead59ec4a3d88ecc9f15" },
     { "repository_id": 1409552539, "tag": "v0.2.4", "asset": "astra-gi.zip", "sha256": "6754bf858c2e028f1c8264e5d2fa087d7209e922f148af1d2fbfd5a5612e940c" },
