@@ -3,7 +3,7 @@
   "signatures": [
     {
       "key_id": "astra-games-2026a",
-      "sig": "S7IBi+a64IGC8qYaXNICYJe+qGkLj7lg1QRR3tfB16fganISkazvEEWTtR8kPaXQahIAH5efmhaThbUmtF89Dw=="
+      "sig": "qa3wsxsmfg9/dZwmeeWgBf2SWNqljs70Hz6ZHeC1J3/QmFrfQfN4GyE0OaQFRY3awLW6sTp5Uo4FN5DKNjOFDg=="
     }
   ],
   "signed": {
@@ -2986,6 +2986,74 @@
             {
               "loader": "none",
               "path": "doorstop_config.ini",
+              "sha256": "1da2c0676b1b73b9c40853d5661bbc8c6cb0247ebd9150ae45a372c9d33f8c1b"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": true,
+        "content": [],
+        "description": {},
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [],
+        "foundation": null,
+        "id": "mihailinl/astra-unity",
+        "kind": "foundation",
+        "licence": "MIT",
+        "link": null,
+        "min_astra": "0.2.8",
+        "notes": {
+          "en": "# Что нового в моде Astra для Unity-игр 0.11.6\n\n- **2D-игры.** Astra теперь может быть рядом и в них: она стоит в мире игры как один из персонажей, идёт твоим путём и прыгает за тобой. Проверили в Hollow Knight.\n- **Обходит стены.** Если прямо к тебе не пройти, она идёт там, где прошёл ты.\n- **Не скучает, пока ты отошёл.** Если долго не трогать игру, она изредка садится, ложится или подходит к камере. Нужна Astra 0.2.9.\n- **Спокойнее рядом с тобой.** Astra дольше стоит между прогулками и подходит к тебе спокойнее.\n- **Гуляет и отдыхает на виду.** В играх с видом из-за спины она выбирает места, где её видит камера.\n- **Смотрит на тебя.** В таких играх она смотрит на твоего персонажа, а не в камеру.\n- **Не появляется в тебе.** Если рядом тесно, как в лифте в начале PEAK, Astra подождёт, пока появится место.\n- **Размер Astra.** В настройках игры её можно сделать меньше или больше, от 50 до 200 %. Чем она больше, тем дальше держится. Нужна Astra 0.2.9.\n- **Свет ближе к игре.** В части игр, например в MiSide, она больше не выглядит тёмной и серой в светлой комнате.\n- **Перезапуск Astra во время игры.** В играх, где Astra умеет действовать сама, она продолжит после перезапуска, игру закрывать не нужно. Нужна Astra 0.2.9.\n- **Быстрее возвращается.** Если связь с игрой оборвалась, Astra обычно появляется снова через пару секунд, иногда через десять.\n\n**Что пока не так:** в некоторых играх, например в Shadows of Doubt, Astra видна сквозь стены и предметы, а ночью она слишком светлая. Если увеличить Astra, когда она стоит вплотную, она на несколько секунд закроет экран. На узком уступе увеличенная Astra может сорваться: тогда она вернётся к тебе сама. Исправим в следующих версиях.\n\n**Если ставишь мод вручную:** обновляй обе библиотеки вместе, `Astra.Unity.dll` и `Astra.Bridge.Core.dll`. При установке через Astra это происходит само.\n\n---\n\n# What's new in the Astra mod for Unity games 0.11.6\n\n- **2D games.** Astra can now be with you there too: she stands in the game's world a"
+        },
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {},
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "fe5bf66a5517a8da998c3fa516a8c38bac0d95b7",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "v0.11.6",
+          "repo": "mihailinl/astra-bepinex",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699,
+          "sha256": "700ed0db45e99420b208c33e046979e1f79b8d49fd926fd184c13f7e47b33fbe",
+          "size": 971938,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "engine": "unity-mono",
+          "exe": "*"
+        },
+        "version": "0.11.6"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
               "sha256": "dcda3de39e2dadb4a2d3ab71de02c16e501690eac7f2c81c7c7a1b4c2a934230"
             }
           ],
@@ -3455,6 +3523,74 @@
           "config_writes": true,
           "game_files": [
             {
+              "loader": "allowlisted",
+              "path": "winhttp.dll",
+              "sha256": "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+            },
+            {
+              "loader": "none",
+              "path": "doorstop_config.ini",
+              "sha256": "dcda3de39e2dadb4a2d3ab71de02c16e501690eac7f2c81c7c7a1b4c2a934230"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": true,
+        "content": [],
+        "description": {},
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [],
+        "foundation": null,
+        "id": "mihailinl/astra-unity-il2cpp",
+        "kind": "foundation",
+        "licence": "MIT",
+        "link": null,
+        "min_astra": "0.2.8",
+        "notes": {
+          "en": "IL2CPP build of astra-gi 0.11.6 (same bytes as astra-gi-il2cpp.zip in v0.11.6)."
+        },
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {},
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "fe5bf66a5517a8da998c3fa516a8c38bac0d95b7",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "il2cpp-v0.11.6",
+          "repo": "mihailinl/astra-bepinex",
+          "repo_id": 1408152993,
+          "repo_owner_id": 193032699,
+          "sha256": "9e9324ca9d15643571636989e22dcadb815e0c242924c20448bbdfb88901ce4e",
+          "size": 35738515,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "engine": "unity-il2cpp",
+          "exe": "*"
+        },
+        "version": "0.11.6"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
               "loader": "other",
               "path": "dwmapi.dll",
               "sha256": "15b3c195e244300a7e2e62eca981dd8a0da6c0e82bda36f2e6ef8ad415ec3687"
@@ -3585,9 +3721,9 @@
         "version": "0.3.4"
       }
     ],
-    "expires_at": 1798827321,
+    "expires_at": 1798829224,
     "games": [],
-    "issued_at": 1798222521,
+    "issued_at": 1798224424,
     "key_id": "games-current",
     "loaders": [
       {
@@ -3613,6 +3749,6 @@
       }
     },
     "schema": "astra.games.index/1",
-    "serial": 1798222521
+    "serial": 1798224424
   }
 }
