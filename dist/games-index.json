@@ -3,7 +3,7 @@
   "signatures": [
     {
       "key_id": "astra-games-2026a",
-      "sig": "9plxlB6X7jwIDC6qS1+tTNSKwAFwxUAk/EnzvfigzPQZyXfIYvvb/5WzN8f8LKd+x35KCB36pppwtqXRU8gDAg=="
+      "sig": "TQxMXL0fag3D1Xly/0mQhv2F3+YqYctntWDRohnuXgOW3nos46GTC6DXiEhMzfuWkc4x8pfnUwxVObPY1pDXBg=="
     }
   ],
   "signed": {
@@ -3719,11 +3719,80 @@
           "exe": "*"
         },
         "version": "0.3.4"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "other",
+              "path": "dwmapi.dll",
+              "sha256": "ed79eccecc035418e1d6d5a21497549e039b3265f43435741e67d83f9099435a"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": true,
+        "content": [],
+        "description": {
+          "en": "Astra joins you in an Unreal Engine game: she walks and runs beside you, catches up in a puff when she falls far behind, takes a size that suits your character, and casts her own shadow. She keeps you company: she does not act in the game and does not know your items or quests. Support is experimental, so in some games she may not appear. Run the game in DirectX mode: Vulkan is not supported. Start the game from Astra: started any other way, it runs as it always did.",
+          "ru": "Astra появляется рядом с тобой в игре на Unreal Engine: ходит и бегает за тобой, а если сильно отстала, догоняет одним прыжком в облачке. Подбирает рост под твоего персонажа и отбрасывает тень. Она составляет компанию: сама в игре не действует и не знает про твои вещи и задания. Поддержка экспериментальная, в некоторых играх Astra может не появиться. Запускай игру в режиме DirectX: Vulkan не поддерживается. Запускай её из Astra: при обычном запуске игра идёт как раньше."
+        },
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [
+          "F_LOADER_OTHER"
+        ],
+        "foundation": null,
+        "id": "mihailinl/astra-unreal",
+        "kind": "foundation",
+        "licence": "MIT AND BSD-3-Clause AND CC0-1.0",
+        "link": null,
+        "min_astra": "0.2.8",
+        "notes": {
+          "en": "- Fixed: a game that runs on DirectX 12 could freeze for good while Astra was with you.\n- She strolls at a calmer pace while you stand still, and stands beside you longer in between.\n- When you stop she comes up to you at a walk, faster from further away.",
+          "ru": "- Исправлено: игра с DirectX 12 могла зависнуть насовсем, пока Astra рядом.\n- Пока ты стоишь, Astra спокойнее гуляет и дольше стоит рядом.\n- Когда ты останавливаешься, она подходит шагом, а издалека быстрее."
+        },
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1412685270,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {},
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "58a5741910259651ec0ab827219209da3c83bcdf",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "v0.3.5",
+          "repo": "mihailinl/astra-reshade",
+          "repo_id": 1412685270,
+          "repo_owner_id": 193032699,
+          "sha256": "5d6de0ad7cac4ad50e3900a0c74dd71df669e300dfeb3b96f03d273edb939982",
+          "size": 16155834,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "engine": "unreal",
+          "exe": "*"
+        },
+        "version": "0.3.5"
       }
     ],
-    "expires_at": 1798871345,
+    "expires_at": 1798873392,
     "games": [],
-    "issued_at": 1798266545,
+    "issued_at": 1798268592,
     "key_id": "games-current",
     "loaders": [
       {
@@ -3749,6 +3818,6 @@
       }
     },
     "schema": "astra.games.index/1",
-    "serial": 1798266545
+    "serial": 1798268592
   }
 }
