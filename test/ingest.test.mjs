@@ -1387,6 +1387,32 @@ test("needs-newer-astra: no min_astra in the manifest is refused as before (the 
   assert.equal(c.entry, undefined);
 });
 
+test("declared min_astra: a prerelease compat has nothing against still keeps the author's floor, so it is never made stable for 0.2.7", async () => {
+  const c = await peakLike({ minAstra: "0.2.9", findings: [] });
+  assert.equal(c.verdict, "accept", JSON.stringify(c.findings));
+  assert.equal(c.entry.min_astra, "0.2.9");
+  assert.equal(c.meta.status, "listed");
+  assert.equal(c.meta.compat_floor, "0.2.9");
+});
+
+test("declared min_astra: a STABLE release that needs a newer Astra than 0.2.7 is refused, whatever compat says", async () => {
+  const c = await peakLike({ minAstra: "0.2.9", findings: [], prerelease: false });
+  assert.equal(c.verdict, "refuse");
+  const said = c.findings.filter((x) => x.code === "E_STABLE_NEEDS_NEWER_ASTRA");
+  assert.equal(said.length, 1, JSON.stringify(c.findings));
+  assert.match(said[0].message, /declares integration\.min_astra = "0\.2\.9".*Publish it as a prerelease/);
+  const both = await peakLike({ minAstra: "0.2.9", prerelease: false });
+  assert.equal(both.findings.filter((x) => x.code === "E_STABLE_NEEDS_NEWER_ASTRA").length, 1, "said once");
+});
+
+test("declared min_astra: none, or one 0.2.7 meets, leaves a release as it was", async () => {
+  for (const minAstra of [null, "0.2.7"]) {
+    const c = await peakLike({ minAstra, findings: [], prerelease: false });
+    assert.equal(c.verdict, "accept", `${minAstra}: ${JSON.stringify(c.findings)}`);
+    assert.equal(c.meta.compat_floor, undefined);
+  }
+});
+
 test("needs-newer-astra: a declared min_astra below compat's floor is refused", async () => {
   const c = await peakLike({ minAstra: "0.2.7" });
   assert.equal(c.verdict, "refuse");
