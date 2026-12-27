@@ -74,6 +74,7 @@
     { "repository_id": 1412685270, "tag": "v0.3.6", "asset": "astra-gi.zip", "sha256": "36bf619bb70fd3aa3557188620715c2c7af4bbad08e9539f51a6ab0819984523" },
     { "repository_id": 1412685270, "tag": "cyberpunk-v0.3.0", "asset": "astra-gi.zip", "sha256": "a5edb9da00634d17c8ed6d407f4ca572b82fb2d4e4bb2ae08316ef84e4e6530e", "content_confirmed": {"market.rights.animations": 1}},
     { "repository_id": 1412685270, "tag": "witcher3-v0.1.1", "asset": "astra-gi.zip", "sha256": "59ea0ac0cdc00a1703752b6505acf446545f94ca6ef1e7377b1aa7acf860cd04" },
+    { "repository_id": 1412685270, "tag": "witcher3-v0.1.2", "asset": "astra-gi.zip", "sha256": "0b5bbc653c2c9f6601e5ef68dd21913166910fac5b3b00d70dfdcf30decadea3" },
     { "repository_id": 1409552680, "tag": "v0.4.7", "asset": "astra-gi.zip", "sha256": "111e2ce091c74518919d3527842332bfae6e7951df861e69157c807691c3e1c9", "content_confirmed": {"market.rights.animations": 1}},
     { "repository_id": 1409552749, "tag": "v0.3.5", "asset": "astra-gi.zip", "sha256": "a6e51cb1dae7a0c49962af52808c2a44f9c9fd9efdb16d7fdb237260064d0e18" },
     { "repository_id": 1409552539, "tag": "v0.3.3", "asset": "astra-gi.zip", "sha256": "2875ae354d8b3f2d2c4b014825813b4c819a9269d740eb7fe6aa0c9d2ad80563", "content_confirmed": {"market.rights.animations": 1}}
