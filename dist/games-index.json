@@ -3,7 +3,7 @@
   "signatures": [
     {
       "key_id": "astra-games-2026a",
-      "sig": "nv2GuXXhRJCdF4R+4YxbJFuSd2hGx9G4gsAwM+g/BjrYLwClUExh54oT0y6466/ci9izRnno5wbefiZvh77XDA=="
+      "sig": "mW1XTlf/GKWb5KxIsls078pwcpRXt63cG1LfXfJ1IM4brwPTv5ee0y1EMIrZ5x+8xDrT/xfWtoM7qqAyED1tDw=="
     }
   ],
   "signed": {
@@ -1271,6 +1271,130 @@
           "store": "steam"
         },
         "version": "0.3.0"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "other",
+              "path": "winmm.dll",
+              "sha256": "9be842f98fc707e4fe3645bcb7f77f6fd17ab6266190cf9dc6d8b85b02548b47"
+            },
+            {
+              "loader": "none",
+              "path": "${game_root}/red4ext/RED4ext.dll",
+              "sha256": "d73eacc37a432fcd5fa0fa941728b33d3c736a9f019cb4f5004154d17c6e5d5c"
+            },
+            {
+              "loader": "none",
+              "path": "${game_root}/red4ext/plugins/AstraRED4/AstraRED4.dll",
+              "sha256": "90cad96a3c474977b94913f00f67d38f926dd24ccbe6678bddcba65eddf9e074"
+            },
+            {
+              "loader": "none",
+              "path": "${game_root}/archive/pc/mod/astra_pet.archive",
+              "sha256": "7965db2f479370823aa50122e4b77674a0b0e9715e457c6f04cbe9e3a903ec91"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": false,
+        "content": [
+          {
+            "credit": "KNICE, mihailinl; clips from Quaternius' Universal Animation Library",
+            "kind": "animations",
+            "licence": "MIT",
+            "licence_source": "declared",
+            "path": "packs/glitch.astrapack",
+            "sha256": "b1f5c38da6600e7a7b987d1463a2101967901868401f35c090d345663054c415",
+            "title": "Cyberpunk 2077: glitches"
+          }
+        ],
+        "content_confirmed": {
+          "market.rights.animations": 1
+        },
+        "description": {
+          "en": "Walks beside V, steps around cars and walls, rides in his car's passenger seat. V can pat her head: walk up to her and press F (needs Codeware). Knows V's district, the hour, a fight and whether the police want him. Can tell how many eddies V has and how far the tracked objective is. Calls V's car and switches its radio when you ask. Works on any graphics settings, looks best with DLSS. In Games turn on “AI may act”; the car and the radio also need “She may act in the game”.",
+          "ru": "Ходит рядом с Ви, обходит машины и стены, садится к нему в машину. Ви может погладить её по голове: подойди к ней и нажми F (нужен Codeware). Знает, в каком районе Ви, который час, идёт ли бой и ищет ли его полиция. Скажет, сколько у Ви эдди и далеко ли до цели задания. По просьбе вызывает машину Ви и переключает в ней радио. Работает на любых настройках графики, красивее всего с DLSS. В «Играх»: «ИИ может действовать»; машине и радио — ещё «Она может действовать в игре»."
+        },
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [
+          "F_CONTENT_LICENCE_DECLARED",
+          "F_LOADER_OTHER"
+        ],
+        "foundation": null,
+        "id": "mihailinl/astra-cyberpunk2077",
+        "kind": "integration",
+        "licence": "MIT AND BSD-3-Clause AND CC0-1.0",
+        "link": {
+          "context": true,
+          "digest": "2f1d2f2ada37c7ce6610303a7a88d103d2bfba60365d7c06f9d4198def6c4b7c",
+          "game_tools": 2,
+          "knowledge_digest": null,
+          "knowledge_licence": null,
+          "low_tools": 4,
+          "shares_other_players": false,
+          "skill_digest": "5299c7eeb256e22da0279664f28863f7dc9a4c7a9a1f222fcf14b279f4db0d8d",
+          "speaks": false,
+          "talk": false
+        },
+        "min_astra": "0.2.9",
+        "notes": {
+          "en": "**Needs Astra 0.2.9.** An older Astra does not offer this version: update Astra first.\n\n**Works on any graphics settings, looks best with DLSS.**\nWithout DLSS (AMD FSR 2.1, Intel XeSS, or no upscaler) she does everything the same, but is drawn over the game's interface, and grass or thin leaves in front of her can shimmer.\n\n**What's new**\n- With DLSS and high graphics settings she could turn plain white and glow in low sun. Her light is now held to her own colours.\n- The mod's card no longer says that DLSS is required: it never was.\n\n**Known limits of this fix**\n- Tried at one place in the game, in low morning sun. If she still glows somewhere, please open an issue with your graphics settings.\n\nEverything else is as in 0.3.0: what it can do and its known limits are in that version's notes.\n\n**Tried in** Cyberpunk 2077 2.51 on Windows 11 with an NVIDIA GeForce RTX 4070 SUPER and DLSS. Drawing her without DLSS is as in 0.3.0; it was seen with AMD FSR 2.1 in a build shortly before that version.\n\nAn unofficial mod, not made or endorsed by CD PROJEKT RED.\n\n`astra-gi.zip`, sha256 `805290481de23c2616be361dc62d4aa61066f343d50ecd7805c3333aea2ba4f0`"
+        },
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1412685270,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {
+          "astra/context.json": "a091e9dad3df52113cc86eaa9faed12a32c253fea6c01c694f45a3f014e8c3e3",
+          "astra/events/goal_reached.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/player_died.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/player_hurt.json": "2d5dc04bde25615ee276823713cb89a940016b1aa76efc4b5ab013a98180c9f6",
+          "astra/events/player_revived.json": "2d5dc04bde25615ee276823713cb89a940016b1aa76efc4b5ab013a98180c9f6",
+          "astra/events/session_started.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/call_car.result.json": "9da204fb77e3b80444da35ed3f08aec7ba8ddbe0b4e788d6ad90a70bb7112fc0",
+          "astra/tools/money.result.json": "dbd1dc86794b2afe0e3eaf256249d9eb956e5e952a160b2ad246997341563e7e",
+          "astra/tools/no_params.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/objective.result.json": "8778fa067e3dc511d9220ccfa330ca8dba9f44334c4851aa5964c27b82c1a470",
+          "astra/tools/radio.json": "94dee0b31ca82f47a4deaa5372232c0d0b96a2103b8a84b759f422e8303a513b",
+          "astra/tools/radio.result.json": "0bd8889f6892ad8d64775ea476ca4f2388135a3aae747b8f443963e395e03da0",
+          "astra/tools/stop.result.json": "689c10d8c04931a78342e9530059d053e0792e25ff64ae81a2241277812bbd24",
+          "astra/tools/time.result.json": "9d29dec7e3d5b42badc2c98653406737fc8573402041a3d0f3fad440c7df28a7"
+        },
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "4b7dc1ea32ae2c9ff429c0787db544760a0a6b3d",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "cyberpunk-v0.3.1",
+          "repo": "mihailinl/astra-reshade",
+          "repo_id": 1412685270,
+          "repo_owner_id": 193032699,
+          "sha256": "805290481de23c2616be361dc62d4aa61066f343d50ecd7805c3333aea2ba4f0",
+          "size": 4398704,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "exe": "bin/x64/Cyberpunk2077.exe",
+          "id": 1091500,
+          "store": "steam"
+        },
+        "version": "0.3.1"
       },
       {
         "built_on": null,
@@ -4568,6 +4692,75 @@
           "game_files": [
             {
               "loader": "other",
+              "path": "dwmapi.dll",
+              "sha256": "ed79eccecc035418e1d6d5a21497549e039b3265f43435741e67d83f9099435a"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": true,
+        "content": [],
+        "description": {
+          "en": "Astra joins you in an Unreal Engine game: she walks and runs beside you, catches up in a puff when she falls far behind, takes a size that suits your character, and casts her own shadow. She keeps you company: she does not act in the game and does not know your items or quests. Support is experimental, so in some games she may not appear. Run the game in DirectX mode: Vulkan is not supported. Start the game from Astra: started any other way, it runs as it always did.",
+          "ru": "Astra появляется рядом с тобой в игре на Unreal Engine: ходит и бегает за тобой, а если сильно отстала, догоняет одним прыжком в облачке. Подбирает рост под твоего персонажа и отбрасывает тень. Она составляет компанию: сама в игре не действует и не знает про твои вещи и задания. Поддержка экспериментальная, в некоторых играх Astra может не появиться. Запускай игру в режиме DirectX: Vulkan не поддерживается. Запускай её из Astra: при обычном запуске игра идёт как раньше."
+        },
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [
+          "F_LOADER_OTHER"
+        ],
+        "foundation": null,
+        "id": "mihailinl/astra-unreal",
+        "kind": "foundation",
+        "licence": "MIT AND BSD-3-Clause AND CC0-1.0",
+        "link": null,
+        "min_astra": "0.2.8",
+        "notes": {
+          "en": "- While you stand still, Astra strolls and rests where you can see her. Turn away, and she walks back into your view.\n- Run a short way off and stop: she comes to you on foot instead of flying as a star.\n- When you stay away long enough, she comes up close and knocks on the screen.\n- The size you set for her in Astra now fits her pace and her distances too, from 50 to 200 %.",
+          "ru": "- Пока ты стоишь, Astra гуляет и отдыхает там, где ты её видишь. Отвернёшься — она сама придёт в кадр.\n- Если ты отбежал недалеко и остановился, она подходит пешком, а не летит звездой.\n- Когда тебя долго нет, она подходит вплотную и стучит в экран.\n- Размер от 50 до 200 % теперь меняет не только рост: шаг и расстояние до тебя подходят под него."
+        },
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1412685270,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {},
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "44e0efc72efcba107759f1e2cfc21ff9c1275e4e",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "v0.3.6",
+          "repo": "mihailinl/astra-reshade",
+          "repo_id": 1412685270,
+          "repo_owner_id": 193032699,
+          "sha256": "36bf619bb70fd3aa3557188620715c2c7af4bbad08e9539f51a6ab0819984523",
+          "size": 16660620,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "engine": "unreal",
+          "exe": "*"
+        },
+        "version": "0.3.6"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "other",
               "path": "dsound.dll",
               "sha256": "a326cf374736e80043058caa35e575daa7a156c2c01a2449d36ef10ef27a5b70"
             },
@@ -4650,9 +4843,9 @@
         "version": "0.1.2"
       }
     ],
-    "expires_at": 1799098973,
+    "expires_at": 1799101603,
     "games": [],
-    "issued_at": 1798494173,
+    "issued_at": 1798496803,
     "key_id": "games-current",
     "loaders": [
       {
@@ -4678,6 +4871,6 @@
       }
     },
     "schema": "astra.games.index/1",
-    "serial": 1798494173
+    "serial": 1798496803
   }
 }
