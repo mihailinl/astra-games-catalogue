@@ -3,7 +3,7 @@
   "signatures": [
     {
       "key_id": "astra-games-2026a",
-      "sig": "14agWQ3h5sEXWCn+HQglzUhRjsT3tWgXdAQG5HGvkq7TcSTpczRN/2AApGGrjuXAQAisgu6tP2wOufS/gzdwDQ=="
+      "sig": "fAlPOwegFSlATa91whw4YNZc80PwgUHjSCZH/CY97crbu9zwLmRqACpCwOJdzH6fI6mXlQShwgxSM0tILDO0Cw=="
     }
   ],
   "signed": {
@@ -1011,6 +1011,130 @@
           "store": "steam"
         },
         "version": "0.2.3"
+      },
+      {
+        "built_on": null,
+        "capabilities": [
+          "companion.presentation"
+        ],
+        "changes": {
+          "config_writes": true,
+          "game_files": [
+            {
+              "loader": "other",
+              "path": "winmm.dll",
+              "sha256": "9be842f98fc707e4fe3645bcb7f77f6fd17ab6266190cf9dc6d8b85b02548b47"
+            },
+            {
+              "loader": "none",
+              "path": "${game_root}/red4ext/RED4ext.dll",
+              "sha256": "d73eacc37a432fcd5fa0fa941728b33d3c736a9f019cb4f5004154d17c6e5d5c"
+            },
+            {
+              "loader": "none",
+              "path": "${game_root}/red4ext/plugins/AstraRED4/AstraRED4.dll",
+              "sha256": "90cad96a3c474977b94913f00f67d38f926dd24ccbe6678bddcba65eddf9e074"
+            },
+            {
+              "loader": "none",
+              "path": "${game_root}/archive/pc/mod/astra_pet.archive",
+              "sha256": "7965db2f479370823aa50122e4b77674a0b0e9715e457c6f04cbe9e3a903ec91"
+            }
+          ],
+          "launch": true,
+          "profile_files": true
+        },
+        "code_changed": false,
+        "content": [
+          {
+            "credit": "KNICE, mihailinl; clips from Quaternius' Universal Animation Library",
+            "kind": "animations",
+            "licence": "MIT",
+            "licence_source": "declared",
+            "path": "packs/glitch.astrapack",
+            "sha256": "b1f5c38da6600e7a7b987d1463a2101967901868401f35c090d345663054c415",
+            "title": "Cyberpunk 2077: glitches"
+          }
+        ],
+        "content_confirmed": {
+          "market.rights.animations": 1
+        },
+        "description": {
+          "en": "Only with DLSS: choose it in the game's graphics settings. Walks beside V, steps around cars and walls, rides in his car's passenger seat. V can pat her head: walk up to her and press F (needs Codeware). Knows V's district, the hour, a fight and whether the police want him. Can tell how many eddies V has and how far the tracked objective is. Calls V's car and switches its radio when you ask. In Games turn on “AI may act”; the car and the radio also need “She may act in the game”.",
+          "ru": "Только с DLSS: выбери его в настройках графики игры. Ходит рядом с Ви, обходит машины и стены, садится к нему в машину. Ви может погладить её по голове: подойди к ней и нажми F (нужен Codeware). Знает, в каком районе Ви, который час, идёт ли бой и ищет ли его полиция. Скажет, сколько у Ви эдди и далеко ли до цели задания. По просьбе вызывает машину Ви и переключает в ней радио. В «Играх»: «ИИ может действовать»; машине и радио — ещё «Она может действовать в игре»."
+        },
+        "descriptor": null,
+        "descriptor_sha256": null,
+        "engine_versions": null,
+        "flags": [
+          "F_CONTENT_LICENCE_DECLARED",
+          "F_LOADER_OTHER"
+        ],
+        "foundation": null,
+        "id": "mihailinl/astra-cyberpunk2077",
+        "kind": "integration",
+        "licence": "MIT AND BSD-3-Clause AND CC0-1.0",
+        "link": {
+          "context": true,
+          "digest": "2f1d2f2ada37c7ce6610303a7a88d103d2bfba60365d7c06f9d4198def6c4b7c",
+          "game_tools": 2,
+          "knowledge_digest": null,
+          "knowledge_licence": null,
+          "low_tools": 4,
+          "shares_other_players": false,
+          "skill_digest": "5299c7eeb256e22da0279664f28863f7dc9a4c7a9a1f222fcf14b279f4db0d8d",
+          "speaks": false,
+          "talk": false
+        },
+        "min_astra": "0.2.9",
+        "notes": {
+          "en": "**Needs Astra 0.2.9.** An older Astra does not offer this version: update Astra first.\n\n**For DLSS only: choose DLSS in the game's graphics settings.**\nOnly with DLSS is she drawn before the upscaler, so that she is smoothed together with the rest of the picture. With AMD FSR 2.1, Intel XeSS, or no upscaler she is drawn over the finished picture: over the game's interface too, and grass or thin leaves in front of her can shimmer.\n\n**What's new**\n- Works with game patch 2.51 (RED4ext 1.32.3 is in the package). It does not run on 2.5 or older.\n- Her size follows Astra's settings, 50 to 200 %.\n- Her colour holds while the camera turns, and her outline is clean when V steps sideways.\n- While you are away (45 seconds without a step or a turn of the view) she sits or lies down, sits by a wall or leans on it, warms up, or comes up and knocks on the screen. A step brings her back. Move the view while she knocks, and she waves to you first.\n- When you turn and stop, her next stroll leads to where you look.\n- She walks at a calmer pace, keeps up when V sets off, and crouches when V does.\n- When the camera turns quickly, she is far less often cut off in a straight line at the edge of the screen.\n\n**Known limits**\n- FSR 2.1 is built into the game and XeSS is called in a way the mod does not catch yet, so the better drawing works only with DLSS.\n- Petting needs Codeware (psiberx, MIT): Astra offers to install it from its author's page.\n- Petting is offered while her size is between 80 and 130 %.\n- Below about 95 % of her size, and at the largest sizes, she does not come up to the screen to knock.\n- In a car she is never bigger than 100 %.\n- Close to a wall there may be no free ground before the camera: she can stay out of the picture there.\n- Not tried together with Cyber Engine Tweaks.\n- On a slow processor her effect can take over a minute to prepare at the very first start. If DLSS is chosen and she is still drawn over the game's interface, restart the game once.\n- Not tried "
+        },
+        "publisher": {
+          "account": "mihailinl",
+          "repo_id": 1412685270,
+          "repo_owner_id": 193032699
+        },
+        "review": "unchecked",
+        "schema": 1,
+        "schema_digests": {
+          "astra/context.json": "a091e9dad3df52113cc86eaa9faed12a32c253fea6c01c694f45a3f014e8c3e3",
+          "astra/events/goal_reached.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/player_died.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/events/player_hurt.json": "2d5dc04bde25615ee276823713cb89a940016b1aa76efc4b5ab013a98180c9f6",
+          "astra/events/player_revived.json": "2d5dc04bde25615ee276823713cb89a940016b1aa76efc4b5ab013a98180c9f6",
+          "astra/events/session_started.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/call_car.result.json": "9da204fb77e3b80444da35ed3f08aec7ba8ddbe0b4e788d6ad90a70bb7112fc0",
+          "astra/tools/money.result.json": "dbd1dc86794b2afe0e3eaf256249d9eb956e5e952a160b2ad246997341563e7e",
+          "astra/tools/no_params.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+          "astra/tools/objective.result.json": "8778fa067e3dc511d9220ccfa330ca8dba9f44334c4851aa5964c27b82c1a470",
+          "astra/tools/radio.json": "94dee0b31ca82f47a4deaa5372232c0d0b96a2103b8a84b759f422e8303a513b",
+          "astra/tools/radio.result.json": "0bd8889f6892ad8d64775ea476ca4f2388135a3aae747b8f443963e395e03da0",
+          "astra/tools/stop.result.json": "689c10d8c04931a78342e9530059d053e0792e25ff64ae81a2241277812bbd24",
+          "astra/tools/time.result.json": "9d29dec7e3d5b42badc2c98653406737fc8573402041a3d0f3fad440c7df28a7"
+        },
+        "sdk": null,
+        "shares_other_players": false,
+        "source": {
+          "asset": "astra-gi.zip",
+          "commit": "fee8283268c82d33d4ae231e7061f70a1e688444",
+          "event": "release",
+          "host": "github.com",
+          "release_tag": "cyberpunk-v0.3.0",
+          "repo": "mihailinl/astra-reshade",
+          "repo_id": 1412685270,
+          "repo_owner_id": 193032699,
+          "sha256": "a5edb9da00634d17c8ed6d407f4ca572b82fb2d4e4bb2ae08316ef84e4e6530e",
+          "size": 4397247,
+          "workflow_path": "first-party.json"
+        },
+        "supersedes": [],
+        "target": {
+          "exe": "bin/x64/Cyberpunk2077.exe",
+          "id": 1091500,
+          "store": "steam"
+        },
+        "version": "0.3.0"
       },
       {
         "built_on": null,
@@ -4017,9 +4141,9 @@
         "version": "0.1.2"
       }
     ],
-    "expires_at": 1799053698,
+    "expires_at": 1799054014,
     "games": [],
-    "issued_at": 1798448898,
+    "issued_at": 1798449214,
     "key_id": "games-current",
     "loaders": [
       {
@@ -4045,6 +4169,6 @@
       }
     },
     "schema": "astra.games.index/1",
-    "serial": 1798448898
+    "serial": 1798449214
   }
 }
