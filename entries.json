@@ -10425,5 +10425,142 @@
       "released_by": "first-party-pin",
       "status": "listed"
     }
+  },
+  {
+    "entry": {
+      "built_on": null,
+      "capabilities": [
+        "companion.presentation"
+      ],
+      "changes": {
+        "config_writes": true,
+        "game_files": [
+          {
+            "loader": "other",
+            "path": "dsound.dll",
+            "sha256": "a326cf374736e80043058caa35e575daa7a156c2c01a2449d36ef10ef27a5b70"
+          },
+          {
+            "loader": "none",
+            "path": "${game_root}/mods/modAstra/content/scripts/local/astra.ws",
+            "sha256": "68721698c6f82fe017094502f88ef91e794c51e71054a1a5cedf684b1d9638de"
+          }
+        ],
+        "launch": true,
+        "profile_files": true
+      },
+      "code_changed": false,
+      "content": [],
+      "description": {
+        "en": "Walks beside Geralt, steps around fences and walls, casts a shadow in the sun. Hides while Geralt rides, sails, swims or talks, then is back beside him. Knows Geralt's region, the hour, foul weather and whether he is fighting. Notices when Geralt is hurt or dies and when a tracked objective is done.",
+        "ru": "Ходит рядом с Геральтом, обходит заборы и стены, отбрасывает тень на солнце. Прячется, пока Геральт верхом, в лодке, плывёт или говорит, и потом снова рядом. Знает, в каком краю Геральт, который час, есть ли непогода и идёт ли бой. Замечает, когда Геральт ранен или погиб и когда выполнена цель задания."
+      },
+      "descriptor": null,
+      "descriptor_sha256": null,
+      "engine_versions": null,
+      "flags": [
+        "F_LOADER_OTHER"
+      ],
+      "foundation": null,
+      "id": "mihailinl/astra-witcher3",
+      "kind": "integration",
+      "licence": "MIT AND BSD-3-Clause AND CC0-1.0",
+      "link": {
+        "context": true,
+        "digest": "032f93f9e229bd86d201f8a3c3d463b6bce7da51c23478738d9611d8e4888a06",
+        "game_tools": 0,
+        "knowledge_digest": null,
+        "knowledge_licence": null,
+        "low_tools": 0,
+        "shares_other_players": false,
+        "skill_digest": "b4cd27c63d8d075cba91da3e03f499d1835d727acbf5de2b0f9069a9db450454",
+        "speaks": false,
+        "talk": false
+      },
+      "min_astra": "0.2.9",
+      "notes": {
+        "en": "**Needs Astra 0.2.9.** An older Astra does not offer this version: update Astra first.\n\n**What's new**\n- Her size follows Astra's settings, 50 to 200 %.\n- With DLSS or XeSS she is drawn before it, and is smoothed together with the rest of the picture.\n- She stands where she stands while the camera turns, whatever the antialiasing: she used to be drawn one frame behind the picture.\n- When Geralt runs off, she flies after him as a star without jerking back, with frame generation too.\n- While you are away (45 seconds without a step or a turn of the view) she now and then sits down, warms up, or comes up to the camera and knocks on it. A step brings her back. Move the view while she knocks, and she waves to you first.\n- When you turn and stop, her next stroll leads to where you look.\n- He stops, and she comes to his side where the camera sees her. She walks through shallow water after him.\n- When the camera turns quickly, she is far less often cut off in a straight line at the edge of the screen.\n\n**Known limits**\n- DirectX 12 version of the game only.\n- With FSR, or with no upscaler, she is drawn over the finished picture: over the game's interface too, and thin leaves in front of her may shimmer.\n- The star's tail can fade for a moment now and then with frame generation.\n- Below about 70 % of her size she cannot keep up with a running Geralt on foot: she falls behind, then flies along as a star until he stops.\n- On a slow processor her effect can take over a minute to prepare at the very first start. If DLSS or XeSS is chosen and she is still drawn over the game's interface, restart the game once.\n- Not tried on Linux: only her effect was compiled with Wine's shader compiler, the game was not run there.\n- She does not come up to the camera to knock everywhere: the ground before it has to be even and no lower than Geralt's feet, and the camera not tilted far down. Below 100 % of her size she hardly ever does. The camera sways a little with Geralt: at times only the top"
+      },
+      "publisher": {
+        "account": "mihailinl",
+        "repo_id": 1412685270,
+        "repo_owner_id": 193032699
+      },
+      "review": "unchecked",
+      "schema": 1,
+      "schema_digests": {
+        "astra/context.json": "75601cbfe9c45558628d220a3b8ed8738cdafca95517e0cabd477f473701b5b5",
+        "astra/events/goal_reached.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/player_died.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/player_hurt.json": "e3b5e15f81721ae0d772c8e1b484971241f35d7d6f454357f8aa65d0324b7ece",
+        "astra/events/session_started.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344"
+      },
+      "sdk": null,
+      "shares_other_players": false,
+      "source": {
+        "asset": "astra-gi.zip",
+        "commit": "6fd87138a9947cc7f38ee7245a4f402f01b9e095",
+        "event": "release",
+        "host": "github.com",
+        "release_tag": "witcher3-v0.1.2",
+        "repo": "mihailinl/astra-reshade",
+        "repo_id": 1412685270,
+        "repo_owner_id": 193032699,
+        "sha256": "0b5bbc653c2c9f6601e5ef68dd21913166910fac5b3b00d70dfdcf30decadea3",
+        "size": 3229588,
+        "workflow_path": "first-party.json"
+      },
+      "supersedes": [],
+      "target": {
+        "exe": "bin/x64_dx12/witcher3.exe",
+        "id": 292030,
+        "store": "steam"
+      },
+      "version": "0.1.2"
+    },
+    "meta": {
+      "accepted_at": 1798448898,
+      "files": {
+        "LICENSES/ReShade-BSD-3-Clause.md": "237ded5b8344f820113efab1e65e91e1f159d9202c5b4856606a0590d3ffdab0",
+        "LICENSES/astra-reshade-MIT.txt": "8151fc9c7805b589ccd74ac34383e09fca275cf331bc99cea16d0893a3229ef4",
+        "LICENSES/generic_depth.addon64-BSD-3-Clause.md": "237ded5b8344f820113efab1e65e91e1f159d9202c5b4856606a0590d3ffdab0",
+        "LICENSES/minecraft-in-death-stranding-MIT.txt": "e847b87908bd5862fdd401bfbdf5e29475b2fd1a93b1996bf31f6e214562d84c",
+        "LICENSES/universal-modder-MIT.txt": "1ed1271ce16c501b07bb712dc816864f354b93b6f95620203697e2f5bc2d5023",
+        "astra-gi.toml": "82a1d99e7f7b1a4a688cd297a8f73ac2c99337f041a369b648792e6a5ce51a5b",
+        "astra/SKILL.md": "b4cd27c63d8d075cba91da3e03f499d1835d727acbf5de2b0f9069a9db450454",
+        "astra/context.json": "75601cbfe9c45558628d220a3b8ed8738cdafca95517e0cabd477f473701b5b5",
+        "astra/events/goal_reached.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/player_died.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "astra/events/player_hurt.json": "e3b5e15f81721ae0d772c8e1b484971241f35d7d6f454357f8aa65d0324b7ece",
+        "astra/events/session_started.json": "91e1556fb053be7728bab4ce7b2823ca64807c5ffa117a3e8fbba79c683a2344",
+        "game/bin/x64_dx12/dsound.dll": "a326cf374736e80043058caa35e575daa7a156c2c01a2449d36ef10ef27a5b70",
+        "game/mods/modAstra/content/scripts/local/astra.ws": "68721698c6f82fe017094502f88ef91e794c51e71054a1a5cedf684b1d9638de",
+        "reshade/AstraW3.addon64": "70aa929dc829a80609435a00229a3bd859a3a598272dd48a1b94296a6eeaeb5c",
+        "reshade/astra-reshade/Shaders/AstraGame.fxh": "a8f2c85ca57309113e8cd52908f973a1dce021043d161d3b762ddf01d0d6256b",
+        "reshade/astra-reshade/Shaders/AstraPassthrough.fx": "220b18cadc6fbcd0bd52c3e179be60542bb40cbb78a6f8f5020e947a781c3813",
+        "reshade/astra-reshade/Shaders/ReShade.fxh": "6dabfbbaf968c3871905d2ea17f96572ff7b1cec01310b5d0e5252b66b30174f",
+        "reshade/astra.addon64": "1e57a24f0a9e2c522001f715722da66562caac54e8a3464c27d02a882b2ae10c",
+        "reshade/d3d_ReShade64.dll": "df86e94e6ed75c8cc19866a33064ca6467e6122f8bcdb595f8d234241540852b",
+        "reshade/generic_depth.addon64": "48d680a48bca3cbaae3a716abc794cade11b2baabb1ccb5be372737bded8c908"
+      },
+      "first_party": true,
+      "github_prerelease": false,
+      "manifest_id": "astra.witcher3",
+      "online": [],
+      "probe": {
+        "name": "gi-probe",
+        "notices": [
+          "check:link-schemas-unvalidated",
+          "check:loader-other"
+        ],
+        "ran": [
+          "check"
+        ],
+        "source_tree_sha256": "5914647f2ed6144abc3b9cd153760105332d4ffcdca731ae7d718a21712717e5",
+        "version": "0.9.1"
+      },
+      "released_at": 1798446158,
+      "status": "listed"
+    }
   }
 ]
